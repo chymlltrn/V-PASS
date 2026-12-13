@@ -1,4 +1,4 @@
-name: Test V-PASS V2 on synthetic fixtures
+name: Test V-PASS on synthetic fixtures
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read

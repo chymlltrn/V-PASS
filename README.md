@@ -10,6 +10,14 @@ V3.2 将研究问题、数据源、统计方案、两次人工审核和报告关
 
 [查看疫苗模拟记录](validation/rounds/)　·　[本地参考资料定位](validation/books.json)　·　[报告模板来源](third_party/README.md)　·　[自身对照报告](examples/VAX_ROTA_OUT_INTUSS_all.html)
 
+## 团队协作
+
+[从克隆到提交修改](CONTRIBUTING.md)　·　[反馈问题](https://github.com/chymlltrn/V-PASS/issues)　·　[查看合并请求](https://github.com/chymlltrn/V-PASS/pulls)
+
+下载或克隆后在电脑上打开 `index.html` 即可浏览合成示例。运行新分析请按下方说明启动本机服务。修改交互界面请从 [主界面源文件](vpass/server/static/index.html) 开始。
+
+![V-PASS 疫苗与疾病矩阵的合成演示](validation/matrix.png)
+
 ## 交叉分析
 
 1. 点击 [离线回放](batch.html) 选择组合。若要做新的计算，请在解压后双击 [start_batch.cmd](start_batch.cmd)，使用与主工作台同一套 Python 依赖。若该服务已在运行，可直接访问本机的 `http://127.0.0.1:8773/batch`。在离线页点击“带入本机演示服务”只会预选已登记的演示变量，无需传输病例数据。

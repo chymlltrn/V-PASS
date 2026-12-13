@@ -26,3 +26,14 @@ dist/
 **/datasets_registry.json
 *.log
 tmp*/
+*.pem
+*.pfx
+*.dta
+*.jsonl
+*.tsv
+*.xls
+*.pdf
+*.zip
+.vpass-v*/
+V-PASS_本地知识库/
+参考资料/
