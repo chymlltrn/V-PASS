@@ -1,7 +1,7 @@
 {
-  "code": "3d3fdbf513563813859e49f98e4b38c0da502f4c9df0c7c1130f97b5bc7eca70",
+  "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
   "pinned_versions_matched": 31,
-  "tests": 76,
+  "tests": 125,
   "html_reports": 20,
   "results": 9,
   "verified_runs": 20,
@@ -11,5 +11,10 @@
   "reader_verified": true,
   "template_matched": true,
   "fields": 753356,
-  "pages": 5290
+  "pages": 5290,
+  "version": "3.2.1",
+  "agent_rubric": "VPASS-synthetic-1",
+  "agent_cases": 50,
+  "agent_score": 100.0,
+  "live_model": false
 }

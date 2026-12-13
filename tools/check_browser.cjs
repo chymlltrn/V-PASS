@@ -62,6 +62,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    assert.ok(await pg.isDisabled('#submit'));
    await pg.fill('#query','流感疫苗与心脑血管事件');await click('#plan');
    assert.equal(await pg.inputValue('#vx'),'VAX_FLU');
+   await pg.fill('#query','改为女性，65至80岁，优先疾控报告');await click('#follow');
+   assert.equal(await pg.inputValue('#sex'),'2');assert.equal(await pg.inputValue('#max'),'80');
+   await pg.reload();await ready();await click('#resume');
+   assert.equal(await pg.inputValue('#min'),'65');assert.match(await pg.innerText('#hint'),/疾控报告/);
+   await click('#forget');assert.ok(await pg.isHidden('#memory'));assert.ok(await pg.isDisabled('#submit'));
+   record.memory='follow-up, restore across reload and forget verified';
+   await pg.fill('#query','流感疫苗与心脑血管事件');await click('#plan');
    assert.ok(await pg.locator('#cov input:checked').count()>0);
    const sexField=pg.locator('#cov input[value="person.gender_source_value"]');
    await pg.selectOption('#sex','1');assert.ok(await sexField.isDisabled());assert.ok(!await sexField.isChecked());

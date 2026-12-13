@@ -10,12 +10,16 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-team.txt
       - run: python -m pip check
       - run: python -B -m team --check-catalog
+      - run: node tools/check_scripts.cjs
       - run: python -B -m unittest discover -s tests -v
+      - run: python -B tools/score_agent.py
       - run: python -B tools/check_local.py

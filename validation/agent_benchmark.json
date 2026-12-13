@@ -1,0 +1,115 @@
+{
+  "rubric": "VPASS-synthetic-1",
+  "synthetic": true,
+  "live_model": false,
+  "environment": {
+    "version": "3.2.1",
+    "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sqlite": "3.45.3"
+  },
+  "limitations": [
+    "Regression scenarios with predetermined answers",
+    "No clinical or open-ended model accuracy claim",
+    "Scale and browser tests are separate"
+  ],
+  "score": 100.0,
+  "passed": 50,
+  "total": 50,
+  "gate": "PASS",
+  "sections": {
+    "context": {
+      "possible": 20,
+      "earned": 20.0,
+      "passed": 8,
+      "total": 8,
+      "cases": {
+        "tests.test_harness.Questions.test_followups": true,
+        "tests.test_harness.Questions.test_does_not_drop_constraints": true,
+        "tests.test_harness.Memory.test_resume_scope_forget": true,
+        "tests.test_harness.Memory.test_expiry_and_tamper": true,
+        "tests.test_harness.Memory.test_stale_source_and_confirmation": true,
+        "tests.test_harness.Memory.test_http_permissions": true,
+        "tests.test_v2_workflow.WorkTests.test_mapping_changed": true,
+        "tests.test_v2_workflow.WorkTests.test_source_changed": true
+      }
+    },
+    "model_contracts": {
+      "possible": 15,
+      "earned": 15.0,
+      "passed": 4,
+      "total": 4,
+      "cases": {
+        "tests.test_adviser.Contracts.test_providers": true,
+        "tests.test_adviser.Contracts.test_no_untrusted_network": true,
+        "tests.test_adviser.Contracts.test_rejects_unsafe_completion": true,
+        "tests.test_adviser.Contracts.test_unavailable_fallback": true
+      }
+    },
+    "skills_mcp": {
+      "possible": 15,
+      "earned": 15.0,
+      "passed": 10,
+      "total": 10,
+      "cases": {
+        "tests.test_tool_audit.Catalog.test_supported_vs_reference": true,
+        "tests.test_tool_audit.Catalog.test_all_registered_pairs_have_only_reviewable_plans": true,
+        "tests.test_tool_audit.Catalog.test_matching_and_mutation": true,
+        "tests.test_tool_audit.Catalog.test_custom_document_isolation": true,
+        "tests.test_tool_audit.Transport.test_legacy_lifecycle": true,
+        "tests.test_tool_audit.Transport.test_modern_discovery": true,
+        "tests.test_tool_audit.Transport.test_protocol_errors_and_tool_errors": true,
+        "tests.test_tool_audit.Transport.test_no_private_kb_or_untrusted_instructions": true,
+        "tests.test_tool_audit.Transport.test_real_host_routes_without_shell": true,
+        "tests.test_harness.Memory.test_stdio_crosscheck": true
+      }
+    },
+    "statistics": {
+      "possible": 35,
+      "earned": 35.0,
+      "passed": 20,
+      "total": 20,
+      "cases": {
+        "tests.test_method_audit.DesignAudit.test_unsupported_is_distinct_from_unspecified_question": true,
+        "tests.test_method_audit.DesignAudit.test_bilingual_designs": true,
+        "tests.test_method_audit.DesignAudit.test_binary_outcome_cannot_produce_mean_or_slope": true,
+        "tests.test_method_audit.DesignAudit.test_special_codes_are_numeric_across_formats": true,
+        "tests.test_method_audit.DesignAudit.test_panel_checks_subject_not_row_counts": true,
+        "tests.test_method_audit.DesignAudit.test_adjustment_without_support": true,
+        "tests.test_method_audit.IndependentInference.test_closed_form_four_cell_inference": true,
+        "tests.test_method_audit.IndependentInference.test_rate_hc0_by_derivative_of_weighted_log_rates": true,
+        "tests.test_vaccine_audit.VaccineAudit.test_window_endpoints_and_exact_interval": true,
+        "tests.test_vaccine_audit.VaccineAudit.test_scri_history_only_while_observed": true,
+        "tests.test_vaccine_audit.VaccineAudit.test_invalid_exposure_date_stops_misclassification": true,
+        "tests.test_vaccine_audit.VaccineAudit.test_invalid_outcome_date_stops_estimation": true,
+        "tests.test_vaccine_audit.VaccineAudit.test_short_complete_cohort_and_calendar_age": true,
+        "tests.test_vaccine_audit.RateAudit.test_rate_variance_drops_unmatched_and_respects_weight_scale": true,
+        "tests.test_vaccine_audit.StratifiedBreslowAudit.test_small_strata_and_person_sandwich": true,
+        "tests.test_v2_breslow.ScoreTests.test_weighted_cox_and_individual_se": true,
+        "tests.test_v2_breslow.ScoreTests.test_scale_and_order": true,
+        "tests.test_v3_agent.Methods.test_all_formats_same_rr": true,
+        "tests.test_v3_agent.Methods.test_all_effects": true,
+        "tests.test_v32_batch.FamilyTests.test_independent_holm": true
+      }
+    },
+    "report_replay": {
+      "possible": 15,
+      "earned": 15.0,
+      "passed": 8,
+      "total": 8,
+      "cases": {
+        "tests.test_harness.Memory.test_signed_replay": true,
+        "tests.test_v2_workflow.WorkTests.test_ledger_changed": true,
+        "tests.test_v2_workflow.WorkTests.test_sign_and_replay": true,
+        "tests.test_v32_batch.FamilyTests.test_no_gate_bypass": true,
+        "tests.test_v32_batch.FamilyTests.test_restart_and_recompute": true,
+        "tests.test_v32_batch.FamilyTests.test_transaction_rollback": true,
+        "tests.test_vaccine_audit.VaccineAudit.test_sparse_month_is_not_revealed_by_cumulative_statistics": true,
+        "tests.test_vaccine_audit.VaccineAudit.test_sparse_suppression_respects_selected_threshold": true
+      }
+    }
+  }
+}

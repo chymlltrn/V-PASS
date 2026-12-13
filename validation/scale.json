@@ -1,8 +1,8 @@
 {
   "synthetic": true,
   "environment": {
-    "version": "3.2.0",
-    "code": "3d3fdbf513563813859e49f98e4b38c0da502f4c9df0c7c1130f97b5bc7eca70",
+    "version": "3.2.1",
+    "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
     "python": "3.12.7",
     "numpy": "1.26.4",
     "pandas": "2.3.3",
@@ -14,10 +14,10 @@
     "columns": 14,
     "catalog": 8,
     "input_csv_bytes": 11547847,
-    "import_s": 8.96,
-    "profile_s": 1.06,
-    "single_analysis_s": 7.85,
-    "process_peak_MiB": 531.1,
+    "import_s": 6.95,
+    "profile_s": 0.98,
+    "single_analysis_s": 9.48,
+    "process_peak_MiB": 535.9,
     "design": "COHORT_TTE",
     "adjusted": 7,
     "expected": [
@@ -33,9 +33,10 @@
       4116
     ],
     "agree": true,
-    "independent_crude_irr": 0.971,
-    "engine_crude_irr": 0.971,
-    "repeat_s": 7.36,
+    "independent_crude_irr": 0.9713808942785481,
+    "irr_abs_difference": 2.2315482794965646e-14,
+    "engine_crude_irr": 0.9713808942785258,
+    "repeat_s": 9.35,
     "repeat_agreement": {
       "primary_effect": true,
       "primary_ci": true,
@@ -48,8 +49,8 @@
   },
   "independent_metadata": {
     "rows": 150000,
-    "build_s": 1.195,
-    "four_queries_ms": 9.34,
+    "build_s": 1.279,
+    "four_queries_ms": 9.12,
     "hits": {
       "收缩压": [
         "f149999"
@@ -68,15 +69,15 @@
     "distinct_field_ids": 150000,
     "selected_id": "f149999",
     "correct_baselines": 150000,
-    "stage_s": 0.82,
+    "stage_s": 0.93,
     "rows": 150000,
     "columns": 15,
     "catalog": 9,
     "input_csv_bytes": 12126668,
-    "import_s": 6.73,
-    "profile_s": 1.19,
-    "single_analysis_s": 7.9,
-    "process_peak_MiB": 656.4,
+    "import_s": 7.4,
+    "profile_s": 1.25,
+    "single_analysis_s": 10.37,
+    "process_peak_MiB": 667.1,
     "design": "COHORT_TTE",
     "adjusted": 8,
     "expected": [
@@ -92,9 +93,10 @@
       4116
     ],
     "agree": true,
-    "independent_crude_irr": 0.971,
-    "engine_crude_irr": 0.971,
-    "repeat_s": 8.2,
+    "independent_crude_irr": 0.9713808942785481,
+    "irr_abs_difference": 2.2315482794965646e-14,
+    "engine_crude_irr": 0.9713808942785258,
+    "repeat_s": 10.44,
     "repeat_agreement": {
       "primary_effect": true,
       "primary_ci": true,

@@ -253,7 +253,9 @@ def render_brief(run: dict, audience: str) -> str:
             for k in ("python", "numpy", "scipy", "sqlite")
             if k in safeenv
         )
-        provenance += f'<p>V-PASS 3.2.0 · 种子 {int(info["random_seed"])} · {details}</p>'
+        from vpass import __version__
+
+        provenance += f'<p>V-PASS {__version__} · 种子 {int(info["random_seed"])} · {details}</p>'
     threshold = f"最小披露单元 {k}" if k is not None else "披露阈值待核实"
     from vpass.reporting.trace import trace_html, article
 

@@ -21,6 +21,22 @@ class Question(Fields):
     query: str = Field(min_length=2, max_length=180)
 
 
+class Draft(Question):
+    dataset_id: str = Field(min_length=1, max_length=128)
+    source_sha: str = Field(pattern=r"^[a-f0-9]{64}$")
+    context_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
+    revision: int | None = Field(default=None, ge=1)
+
+
+class Cursor(Fields):
+    context_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    revision: int = Field(ge=1)
+
+
+class Confirmation(Cursor):
+    binding: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
 class Proposal(Fields):
     dataset_id: str
     source_sha: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -136,7 +152,12 @@ def create_app(data_dir=None, mode="demo"):
 
     @app.get("/api/health")
     def health():
-        return dict(version=__version__, mode=mode, local_only=True, k=K)
+        remote_demo = (
+            mode == "demo" and harness.adviser.allow_remote_demo
+            and harness.adviser.provider in {"openai", "responses", "anthropic", "deepseek"}
+            and harness.adviser.status(mode) == "configured"
+        )
+        return dict(version=__version__, mode=mode, local_only=not remote_demo, k=K)
 
     @app.get("/api/bootstrap")
     def bootstrap(role=Depends(identity)):
@@ -153,6 +174,30 @@ def create_app(data_dir=None, mode="demo"):
     @app.post("/api/plan")
     def plan(data: Question, role=Depends(identity)):
         return resolve_query(data.query)
+
+    from vpass.runtime.harness import Harness
+
+    harness = app.state.harness = Harness(service)
+
+    def account(req: Request):
+        who = getattr(req.state, "who", None)
+        return who[0] if who else None
+
+    @app.post("/api/agent/plan")
+    def draft(data: Draft, req: Request, role=Depends(identity)):
+        return harness.plan(role, account(req), **data.model_dump())
+
+    @app.post("/api/agent/resume")
+    def resume(data: Cursor, req: Request, role=Depends(identity)):
+        return harness.resume(role, account(req), **data.model_dump())
+
+    @app.post("/api/agent/forget")
+    def forget(data: Cursor, req: Request, role=Depends(identity)):
+        return harness.forget(role, account(req), **data.model_dump())
+
+    @app.post("/api/agent/submit")
+    def submit(data: Confirmation, req: Request, role=Depends(identity)):
+        return harness.submit(role, account(req), **data.model_dump())
 
     from vpass.workflow.batches import BatchRunner
 

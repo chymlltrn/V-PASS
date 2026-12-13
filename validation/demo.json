@@ -1,23 +1,23 @@
 {
   "synthetic": true,
   "environment": {
-    "version": "3.2.0",
-    "code": "3d3fdbf513563813859e49f98e4b38c0da502f4c9df0c7c1130f97b5bc7eca70",
+    "version": "3.2.1",
+    "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
     "python": "3.12.7",
     "numpy": "1.26.4",
     "pandas": "2.3.3",
     "scipy": "1.13.1",
     "sqlite": "3.45.3"
   },
-  "html_sha256": "6c2f7c85b79350c45e2933cc423093202094a7e3b278d6e0600278d57bd7c6f5",
+  "html_sha256": "31ae79111a2ad634a1194eb9875490eddac2ef4123b85b3bcf43c67f5425338f",
   "verified": [
     {
-      "id": "ffcc091f3db541e3a88ee697c17671bd",
-      "protocol_sha256": "8ac09417836a8d18daeda0e41ed2206cf92e4108f2b87919605f27163b77cc34",
-      "result_sha256": "c2ede5c5783a1b1e9feee9dda93d7a53022df7674d4c4837f47a05ac098baa01",
+      "id": "8b6ff9f7584b481da16837ce103e9c16",
+      "protocol_sha256": "80effe8258664843bcf67956a5d18b71d39ec751c756f0ff45503d1f146d1fc2",
+      "result_sha256": "9fabad551252558719d44e0600850464ffe15d9ca927a9fc4cb6d83a2c109614",
       "summary": {
-        "run_id": "ffcc091f3db541e3a88ee697c17671bd",
-        "computed_at": "2026-12-13T04:57:19+00:00",
+        "run_id": "8b6ff9f7584b481da16837ce103e9c16",
+        "computed_at": "2026-12-13T16:00:24+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
@@ -27,59 +27,59 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。",
-        "primary_effect": 0.6484808042915081,
+        "primary_effect": 0.6484819104033681,
         "primary_ci": [
-          0.5447953014517974,
-          0.7718997436540278
+          0.5447962882152166,
+          0.7719009788008614
         ],
-        "primary_p": 1.1012182147867904e-06,
-        "max_smd_post": 0.0051,
+        "primary_p": 1.1013087533265132e-06,
+        "max_smd_post": 0.0052,
         "mdrr": null,
         "e_value": null,
         "brief": "流感疫苗与心肌梗死或脑梗死编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.64848（95% CI 0.5448–0.7719，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,996</td><td>9,004</td></tr><tr><td>进入随访</td><td>7,996</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>246</td><td>1,507,187</td><td>4,126.45</td><td>596.15</td></tr><tr><td>参照</td><td>3,655</td><td>274</td><td>1,257,704</td><td>3,443.41</td><td>795.72</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (246 ÷ 1,507,187) ÷ (274 ÷ 1,257,704) = 0.7492</div><p>粗率差为每万人年 -199.57 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,176 人，观察到随访上限 2,919 人。</p><p>参照组无事件者中，提前结束观察 992 人，观察到随访上限 2,389 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.423</td><td>0.555</td><td>0.680</td><td>4,249.5</td><td>97.9%</td></tr><tr><td>参照</td><td>0.413</td><td>0.528</td><td>0.658</td><td>3,553.4</td><td>97.2%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5429　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 13 次，最终最大绝对梯度 2.4e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.745 / 0.881 / 0.974 / 1.091 / 1.474。原始评分位于两组取值范围交集内的个体占 100.0%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.069</td><td>0.2184</td><td>0.0051</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0404</td><td>-0.0005</td></tr><tr><td>常住户籍比例</td><td>0.876</td><td>0.843</td><td>0.0953</td><td>0.0021</td></tr><tr><td>高血压比例</td><td>0.555</td><td>0.455</td><td>0.2004</td><td>0.0027</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.216</td><td>0.1298</td><td>0.0041</td></tr><tr><td>吸烟史比例</td><td>0.188</td><td>0.182</td><td>0.0142</td><td>-0.0006</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0051。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.433123　SE = 0.088889　z = -4.8726　HR = exp(β) = 0.6485</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5448, 0.7719]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.169，P = 0.2423。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.749</td><td>0.631–0.890</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.646</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.649</td><td>0.545–0.772</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.648</td><td>0.545–0.772</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.653</td><td>0.548–0.777</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,441 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.006253　σ = 0.000218　校准 HR = exp(β − μ) = 0.6525</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,996</td><td>9,004</td></tr><tr><td>进入随访</td><td>7,996</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>246</td><td>1,507,187</td><td>4,126.45</td><td>596.15</td></tr><tr><td>参照</td><td>3,655</td><td>274</td><td>1,257,704</td><td>3,443.41</td><td>795.72</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (246 ÷ 1,507,187) ÷ (274 ÷ 1,257,704) = 0.7492</div><p>粗率差为每万人年 -199.57 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,176 人，观察到随访上限 2,919 人。</p><p>参照组无事件者中，提前结束观察 992 人，观察到随访上限 2,389 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.423</td><td>0.555</td><td>0.680</td><td>4,249.5</td><td>97.9%</td></tr><tr><td>参照</td><td>0.413</td><td>0.528</td><td>0.658</td><td>3,553.4</td><td>97.2%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5429　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 13 次，最终最大绝对梯度 2.4e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.745 / 0.881 / 0.974 / 1.092 / 1.474。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.069</td><td>0.2184</td><td>0.0052</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0404</td><td>-0.0005</td></tr><tr><td>常住户籍比例</td><td>0.876</td><td>0.843</td><td>0.0953</td><td>0.0021</td></tr><tr><td>高血压比例</td><td>0.555</td><td>0.455</td><td>0.2004</td><td>0.0027</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.216</td><td>0.1298</td><td>0.0041</td></tr><tr><td>吸烟史比例</td><td>0.188</td><td>0.182</td><td>0.0142</td><td>-0.0006</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0052。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.433121　SE = 0.088889　z = -4.8726　HR = exp(β) = 0.6485</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5448, 0.7719]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.169，P = 0.2423。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.749</td><td>0.631–0.890</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.658</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.649</td><td>0.545–0.772</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.648</td><td>0.545–0.772</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.653</td><td>0.548–0.777</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,441 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.006255　σ = 0.000218　校准 HR = exp(β − μ) = 0.6526</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 0.749,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 0.7491966847177132,
             "ci": [
-              0.631,
-              0.89
+              0.6309102223094373,
+              0.8896601331603065
             ],
-            "p_value": 0.0009993818474577465
+            "p_value": 0.0009892999322086817
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 0.646,
+            "estimate": 0.6582952200062786,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 6项协变量)",
-            "estimate": 0.649,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 6项协变量)",
+            "estimate": 0.649012385074286,
             "ci": [
-              0.545,
-              0.772
+              0.5454113125484863,
+              0.7722925181211157
             ],
-            "p_value": 1.1040851716045067e-06
+            "p_value": 1.1041770004099203e-06
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 0.6484808042915081,
+            "estimate": 0.6484819104033681,
             "ci": [
-              0.5447953014517974,
-              0.7718997436540278
+              0.5447962882152166,
+              0.7719009788008614
             ],
-            "p_value": 1.1012182147867904e-06
+            "p_value": 1.1013087533265132e-06
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
@@ -89,14 +89,14 @@
               0.548,
               0.777
             ],
-            "p_value": 1.5687678895524916e-06
+            "p_value": 1.5690592532618897e-06
           }
         ],
         "balance": [
           {
             "covariate_id": "derived.age_years",
             "smd_raw": 0.2184,
-            "smd_iptw": 0.0051
+            "smd_iptw": 0.0052
           },
           {
             "covariate_id": "person.gender_source_value",
@@ -127,12 +127,12 @@
       }
     },
     {
-      "id": "ad885c7e18b84bd892d0ed35719b6d13",
-      "protocol_sha256": "a660ca0dc6709bbe9a91c47defd9b92bcd039ff71aa07239237ab8b67f7841af",
-      "result_sha256": "65fecc1422a91b5f691db6c412684119f97bb3afec22b11c58c5e8e16e6c4949",
+      "id": "f6965eea0e4d4a93b521ff680840949c",
+      "protocol_sha256": "28adfaae46983342ff3a41e1d7dd29b192aa2d5418f6231d79aa1792d6ebf4b4",
+      "result_sha256": "7ffbffbf7f810b404aa1d24b6c9840ad1b437b881ee10253852b113f6a2450c3",
       "summary": {
-        "run_id": "ad885c7e18b84bd892d0ed35719b6d13",
-        "computed_at": "2026-12-13T04:57:35+00:00",
+        "run_id": "f6965eea0e4d4a93b521ff680840949c",
+        "computed_at": "2026-12-13T16:00:42+00:00",
         "design_code": "SCCS",
         "effect_metric_name": "RI",
         "filter_summary": "全人群 · 全观察期",
@@ -142,7 +142,7 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查",
+          "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查。需复核事件是否影响后续接种、观察终止或入组",
           "不足三项可估计负对照，未执行经验校准",
           "部分人员的可见病史不足完整回溯期，需核对研究适用范围。"
         ],
@@ -196,12 +196,12 @@
       }
     },
     {
-      "id": "02b1faa84551421cbb0ce23d9ae12cd1",
-      "protocol_sha256": "a8ec181d579c008873323ec35534187eb8141cfc742cc0b3c709eac3406a5386",
-      "result_sha256": "5478506c00e39aebf5a1fffe35e90f373b0bafcb8c43e56aff3dea732a702092",
+      "id": "b69597746b9f40489e0963cf7fd19d53",
+      "protocol_sha256": "0e3a8748900bc5385a5220c92c21ef6eee7eac11135e476c25c10b5cac9b8bfd",
+      "result_sha256": "079cb50286338ba39e27fa424dd76c6ddacb2d885b7a0f0fd6f2eb68309b30c9",
       "summary": {
-        "run_id": "02b1faa84551421cbb0ce23d9ae12cd1",
-        "computed_at": "2026-12-13T04:57:46+00:00",
+        "run_id": "b69597746b9f40489e0963cf7fd19d53",
+        "computed_at": "2026-12-13T16:00:54+00:00",
         "design_code": "SCCS",
         "effect_metric_name": "RI",
         "filter_summary": "全人群 · 全观察期",
@@ -211,7 +211,7 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查",
+          "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查。需复核事件是否影响后续接种、观察终止或入组",
           "不足三项可估计负对照，未执行经验校准"
         ],
         "finding": "风险窗相对对照窗的事件发生率较高。这项观察性关联仍需验证。",
@@ -244,12 +244,12 @@
       }
     },
     {
-      "id": "e27f8bba339741f09f0a3109c17d6177",
-      "protocol_sha256": "c9bee3230140991bb55746284d6f1eb56fdbb5f55b3e04b03fb5ff1dd7098689",
-      "result_sha256": "49e99fe0b8a96a2b8e9a39bd27af3ae6b0c20ead1fd7c328439a7e2f4e6d0cde",
+      "id": "9c70647fbcb24acc95c4f24ccfcf0dab",
+      "protocol_sha256": "e87e1a89ad88fbb36a22572383f614871677812fd7fa1f79bb4433ac49b38ee0",
+      "result_sha256": "d0829217d840316cd448466a4c6493cbebc52ce676dcf5002ada1bf2da2bb35f",
       "summary": {
-        "run_id": "e27f8bba339741f09f0a3109c17d6177",
-        "computed_at": "2026-12-13T04:57:20+00:00",
+        "run_id": "9c70647fbcb24acc95c4f24ccfcf0dab",
+        "computed_at": "2026-12-13T16:00:26+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
@@ -259,59 +259,59 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。",
-        "primary_effect": 0.5010186001048473,
+        "primary_effect": 0.5010215636760948,
         "primary_ci": [
-          0.3638789980497376,
-          0.689843709025245
+          0.36388098784467976,
+          0.6898480977400957
         ],
-        "primary_p": 2.2812548745852453e-05,
+        "primary_p": 2.2816830239504983e-05,
         "max_smd_post": 0.0052,
         "mdrr": null,
         "e_value": null,
-        "brief": "流感疫苗与流感诊断编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.50102（95% CI 0.36388–0.68984，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 J10、J11　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 180 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,999</td><td>9,001</td></tr><tr><td>进入随访</td><td>7,999</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>62</td><td>1,534,173</td><td>4,200.34</td><td>147.61</td></tr><tr><td>参照</td><td>3,658</td><td>102</td><td>1,282,145</td><td>3,510.32</td><td>290.57</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (62 ÷ 1,534,173) ÷ (102 ÷ 1,282,145) = 0.5080</div><p>粗率差为每万人年 -142.96 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,250 人，观察到随访上限 3,029 人。</p><p>参照组无事件者中，提前结束观察 1,060 人，观察到随访上限 2,496 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.423</td><td>0.555</td><td>0.680</td><td>4,249.3</td><td>97.9%</td></tr><tr><td>参照</td><td>0.413</td><td>0.528</td><td>0.658</td><td>3,556.1</td><td>97.2%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5427　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 13 次，最终最大绝对梯度 2.3e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.746 / 0.881 / 0.974 / 1.092 / 1.474。原始评分位于两组取值范围交集内的个体占 100.0%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.068</td><td>0.2185</td><td>0.0052</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0413</td><td>-0.0006</td></tr><tr><td>常住户籍比例</td><td>0.876</td><td>0.844</td><td>0.0942</td><td>0.0021</td></tr><tr><td>高血压比例</td><td>0.555</td><td>0.455</td><td>0.2011</td><td>0.0027</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.216</td><td>0.1302</td><td>0.0042</td></tr><tr><td>吸烟史比例</td><td>0.188</td><td>0.182</td><td>0.0139</td><td>-0.0006</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0052。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.691112　SE = 0.163174　z = -4.2354　HR = exp(β) = 0.5010</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.3639, 0.6898]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = 1.275，P = 0.2024。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.508</td><td>0.371–0.696</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.458</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.501</td><td>0.364–0.690</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.501</td><td>0.364–0.690</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.504</td><td>0.366–0.694</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,441 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.005532　σ = 0.000196　校准 HR = exp(β − μ) = 0.5038</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "brief": "流感疫苗与流感诊断编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.50102（95% CI 0.36388–0.68985，P < 0.001）。",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 J10、J11　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 180 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,999</td><td>9,001</td></tr><tr><td>进入随访</td><td>7,999</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>62</td><td>1,534,173</td><td>4,200.34</td><td>147.61</td></tr><tr><td>参照</td><td>3,658</td><td>102</td><td>1,282,145</td><td>3,510.32</td><td>290.57</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (62 ÷ 1,534,173) ÷ (102 ÷ 1,282,145) = 0.5080</div><p>粗率差为每万人年 -142.96 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,250 人，观察到随访上限 3,029 人。</p><p>参照组无事件者中，提前结束观察 1,060 人，观察到随访上限 2,496 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.423</td><td>0.555</td><td>0.680</td><td>4,249.2</td><td>97.9%</td></tr><tr><td>参照</td><td>0.413</td><td>0.528</td><td>0.658</td><td>3,556.1</td><td>97.2%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5427　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 13 次，最终最大绝对梯度 2.3e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.746 / 0.881 / 0.974 / 1.092 / 1.474。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.068</td><td>0.2185</td><td>0.0052</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0413</td><td>-0.0005</td></tr><tr><td>常住户籍比例</td><td>0.876</td><td>0.844</td><td>0.0942</td><td>0.0021</td></tr><tr><td>高血压比例</td><td>0.555</td><td>0.455</td><td>0.2011</td><td>0.0027</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.216</td><td>0.1302</td><td>0.0042</td></tr><tr><td>吸烟史比例</td><td>0.188</td><td>0.182</td><td>0.0139</td><td>-0.0006</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0052。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.691106　SE = 0.163175　z = -4.2354　HR = exp(β) = 0.5010</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.3639, 0.6898]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = 1.275，P = 0.2024。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.508</td><td>0.371–0.696</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.448</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.501</td><td>0.364–0.690</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.501</td><td>0.364–0.690</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.504</td><td>0.366–0.694</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,442 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.005535　σ = 0.000196　校准 HR = exp(β − μ) = 0.5038</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 0.508,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 0.5079890202836881,
             "ci": [
-              0.371,
-              0.696
+              0.37052929069354357,
+              0.6964438472482625
             ],
-            "p_value": 2.5850910746382395e-05
+            "p_value": 2.5850910746382693e-05
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 0.458,
+            "estimate": 0.4480655312623211,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 6项协变量)",
-            "estimate": 0.501,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 6项协变量)",
+            "estimate": 0.5011816573062237,
             "ci": [
-              0.364,
-              0.69
+              0.36397414965160796,
+              0.6901123441338971
             ],
-            "p_value": 2.309835646907799e-05
+            "p_value": 2.3102665960894432e-05
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 0.5010186001048473,
+            "estimate": 0.5010215636760948,
             "ci": [
-              0.3638789980497376,
-              0.689843709025245
+              0.36388098784467976,
+              0.6898480977400957
             ],
-            "p_value": 2.2812548745852453e-05
+            "p_value": 2.2816830239504983e-05
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
@@ -321,7 +321,7 @@
               0.366,
               0.694
             ],
-            "p_value": 2.6513811418933534e-05
+            "p_value": 2.6520877759826724e-05
           }
         ],
         "balance": [
@@ -333,7 +333,7 @@
           {
             "covariate_id": "person.gender_source_value",
             "smd_raw": -0.0413,
-            "smd_iptw": -0.0006
+            "smd_iptw": -0.0005
           },
           {
             "covariate_id": "person.domicile_type",
@@ -359,12 +359,12 @@
       }
     },
     {
-      "id": "890704afd0444a7ca9bd2909dda09bf3",
-      "protocol_sha256": "43c2829ab62b1d44dcc86651abdcee2284da3e05675002abc9aeda192616d242",
-      "result_sha256": "d03f3140f0ebf4653df0c485cd948d795b67c949fc2eb70a0e26164460e9a7d3",
+      "id": "5d2707d07b424cd2add972064193ac86",
+      "protocol_sha256": "79986c5835a820e921c6f3a18a9ebef31e335a43da8ed71d0c10feabef004c86",
+      "result_sha256": "4ef619d8a866d612bb8eddd64ff77416a15fd0f19ab7f350e91f8ed5c8e268ae",
       "summary": {
-        "run_id": "890704afd0444a7ca9bd2909dda09bf3",
-        "computed_at": "2026-12-13T04:57:26+00:00",
+        "run_id": "5d2707d07b424cd2add972064193ac86",
+        "computed_at": "2026-12-13T16:00:31+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
@@ -374,59 +374,59 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较高。这项观察性关联仍需验证。",
-        "primary_effect": 1.3374706738521054,
+        "primary_effect": 1.3374621129996322,
         "primary_ci": [
-          1.1304326453101492,
-          1.582427587203673
+          1.1304254927599755,
+          1.5824173421124892
         ],
-        "primary_p": 0.000701969280963675,
+        "primary_p": 0.0007021564678901597,
         "max_smd_post": 0.0051,
         "mdrr": null,
         "e_value": null,
         "brief": "流感疫苗与急性上呼吸道感染编码。接种组相对参照组的瞬时发生风险较高。这项观察性关联仍需验证。HR = 1.3375（95% CI 1.1304–1.5824，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 J06　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 90 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,998</td><td>9,002</td></tr><tr><td>进入随访</td><td>7,998</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>355</td><td>1,480,472</td><td>4,053.31</td><td>875.83</td></tr><tr><td>参照</td><td>3,657</td><td>230</td><td>1,258,163</td><td>3,444.66</td><td>667.70</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (355 ÷ 1,480,472) ÷ (230 ÷ 1,258,163) = 1.3117</div><p>粗率差为每万人年 +208.13 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,182 人，观察到随访上限 2,804 人。</p><p>参照组无事件者中，提前结束观察 1,000 人，观察到随访上限 2,427 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.423</td><td>0.555</td><td>0.680</td><td>4,249.2</td><td>97.9%</td></tr><tr><td>参照</td><td>0.413</td><td>0.528</td><td>0.658</td><td>3,555.0</td><td>97.2%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5428　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 13 次，最终最大绝对梯度 2.4e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.746 / 0.880 / 0.974 / 1.092 / 1.476。原始评分位于两组取值范围交集内的个体占 100.0%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.068</td><td>0.2186</td><td>0.0051</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0415</td><td>-0.0005</td></tr><tr><td>常住户籍比例</td><td>0.876</td><td>0.843</td><td>0.0951</td><td>0.0021</td></tr><tr><td>高血压比例</td><td>0.555</td><td>0.455</td><td>0.2009</td><td>0.0026</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.216</td><td>0.1301</td><td>0.0041</td></tr><tr><td>吸烟史比例</td><td>0.188</td><td>0.182</td><td>0.0138</td><td>-0.0006</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0051。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = 0.290780　SE = 0.085806　z = 3.3888　HR = exp(β) = 1.3375</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [1.1304, 1.5824]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = 0.512，P = 0.6088。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>1.312</td><td>1.111–1.548</td><td>0.001346</td></tr><tr><td>匹配后 IRR¹</td><td>1.361</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>1.338</td><td>1.131–1.583</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>1.337</td><td>1.130–1.582</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>1.345</td><td>1.137–1.592</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,440 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.005819　σ = 0.000196　校准 HR = exp(β − μ) = 1.3453</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 J06　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 90 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,998</td><td>9,002</td></tr><tr><td>进入随访</td><td>7,998</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>355</td><td>1,480,472</td><td>4,053.31</td><td>875.83</td></tr><tr><td>参照</td><td>3,657</td><td>230</td><td>1,258,163</td><td>3,444.66</td><td>667.70</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (355 ÷ 1,480,472) ÷ (230 ÷ 1,258,163) = 1.3117</div><p>粗率差为每万人年 +208.13 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,182 人，观察到随访上限 2,804 人。</p><p>参照组无事件者中，提前结束观察 1,000 人，观察到随访上限 2,427 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.423</td><td>0.555</td><td>0.680</td><td>4,249.2</td><td>97.9%</td></tr><tr><td>参照</td><td>0.413</td><td>0.528</td><td>0.658</td><td>3,555.0</td><td>97.2%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5428　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 13 次，最终最大绝对梯度 4e-06。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.746 / 0.881 / 0.974 / 1.092 / 1.476。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.068</td><td>0.2186</td><td>0.0051</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0415</td><td>-0.0005</td></tr><tr><td>常住户籍比例</td><td>0.876</td><td>0.843</td><td>0.0951</td><td>0.0021</td></tr><tr><td>高血压比例</td><td>0.555</td><td>0.455</td><td>0.2009</td><td>0.0026</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.216</td><td>0.1301</td><td>0.0041</td></tr><tr><td>吸烟史比例</td><td>0.188</td><td>0.182</td><td>0.0138</td><td>-0.0006</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0051。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = 0.290774　SE = 0.085806　z = 3.3887　HR = exp(β) = 1.3375</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [1.1304, 1.5824]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = 0.512，P = 0.6089。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>1.312</td><td>1.111–1.548</td><td>0.001345</td></tr><tr><td>匹配后 IRR¹</td><td>1.361</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>1.338</td><td>1.131–1.583</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>1.337</td><td>1.130–1.582</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>1.345</td><td>1.137–1.592</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,440 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.005822　σ = 0.000196　校准 HR = exp(β − μ) = 1.3453</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 1.312,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 1.3117081843698744,
             "ci": [
-              1.111,
-              1.548
+              1.1112231754458795,
+              1.54836436006883
             ],
-            "p_value": 0.0013461849379798128
+            "p_value": 0.0013450473155096183
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 1.361,
+            "estimate": 1.3613482384245548,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 6项协变量)",
-            "estimate": 1.338,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 6项协变量)",
+            "estimate": 1.33755050724648,
             "ci": [
-              1.131,
-              1.583
+              1.1305061174646778,
+              1.5825136474692396
             ],
-            "p_value": 0.0006997306492772039
+            "p_value": 0.0006999177164339112
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 1.3374706738521054,
+            "estimate": 1.3374621129996322,
             "ci": [
-              1.1304326453101492,
-              1.582427587203673
+              1.1304254927599755,
+              1.5824173421124892
             ],
-            "p_value": 0.000701969280963675
+            "p_value": 0.0007021564678901597
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
@@ -436,7 +436,7 @@
               1.137,
               1.592
             ],
-            "p_value": 0.0005469958930297402
+            "p_value": 0.0005470921457198936
           }
         ],
         "balance": [
@@ -474,12 +474,12 @@
       }
     },
     {
-      "id": "51b48d5706cb4cb2a3af2b751d9421e5",
-      "protocol_sha256": "b184a8589500ea7218c951526e02ed18a8c589bb2606abcb397af73c36525886",
-      "result_sha256": "4e43fc8d3442cffdcc7116d87e551e23a2645562eb50d91b3d3a33a6492a41b2",
+      "id": "5dc676e8e3c7419abf8fb2c1afb08394",
+      "protocol_sha256": "9d8381514e0991845a31f912934d17aac6a5664296f81d5787d0f46468be976c",
+      "result_sha256": "bf65f444451cb765bdea368731fc20450f274cf1236cfb8928b9baaf4e89caf0",
       "summary": {
-        "run_id": "51b48d5706cb4cb2a3af2b751d9421e5",
-        "computed_at": "2026-12-13T04:57:36+00:00",
+        "run_id": "5dc676e8e3c7419abf8fb2c1afb08394",
+        "computed_at": "2026-12-13T16:00:43+00:00",
         "design_code": "SCCS",
         "effect_metric_name": "RI",
         "filter_summary": "全人群 · 全观察期",
@@ -489,7 +489,7 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查",
+          "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查。需复核事件是否影响后续接种、观察终止或入组",
           "不足三项可估计负对照，未执行经验校准",
           "部分人员的可见病史不足完整回溯期，需核对研究适用范围。"
         ],
@@ -543,12 +543,12 @@
       }
     },
     {
-      "id": "5ceb22ad58f34a8489990113a2d713b0",
-      "protocol_sha256": "15f9f28bdaf81cad6c8782de51461ed256e3647094dbcfd4d788fbbf90369666",
-      "result_sha256": "85cb276be189c4eae450b2721fc05897aab452b7a9b5eb6146b4aa4797626950",
+      "id": "9e7931cec4864b5d971352acc4a756b4",
+      "protocol_sha256": "443ade6769e755ed8a4d137d44efebdf69ba89e234629a5397d063b3351d5eb9",
+      "result_sha256": "f48a03d97ee8b0368f2f242343e8a4071112022137699481cc6f58676995919b",
       "summary": {
-        "run_id": "5ceb22ad58f34a8489990113a2d713b0",
-        "computed_at": "2026-12-13T04:57:51+00:00",
+        "run_id": "9e7931cec4864b5d971352acc4a756b4",
+        "computed_at": "2026-12-13T16:00:59+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "仅男性 · 全观察期",
@@ -558,59 +558,59 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。",
-        "primary_effect": 0.6463189858533475,
+        "primary_effect": 0.6463155685314915,
         "primary_ci": [
-          0.504544703121418,
-          0.8279310611927561
+          0.5045419128858257,
+          0.8279268846802686
         ],
-        "primary_p": 0.0005512756085075483,
+        "primary_p": 0.0005511969835301407,
         "max_smd_post": 0.0055,
         "mdrr": null,
         "e_value": null,
         "brief": "流感疫苗与心肌梗死或脑梗死编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.64632（95% CI 0.50454–0.82793，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　男，按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>3,813</td><td>13,187</td></tr><tr><td>进入随访</td><td>3,813</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,030</td><td>120</td><td>702,617</td><td>1,923.66</td><td>623.81</td></tr><tr><td>参照</td><td>1,783</td><td>139</td><td>611,610</td><td>1,674.50</td><td>830.10</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (120 ÷ 702,617) ÷ (139 ÷ 611,610) = 0.7515</div><p>粗率差为每万人年 -206.29 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 556 人，观察到随访上限 1,354 人。</p><p>参照组无事件者中，提前结束观察 483 人，观察到随访上限 1,161 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.409</td><td>0.552</td><td>0.677</td><td>1,979.1</td><td>97.5%</td></tr><tr><td>参照</td><td>0.391</td><td>0.515</td><td>0.656</td><td>1,728.8</td><td>97.0%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5324　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 10 次，最终最大绝对梯度 3.4e-06。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.735 / 0.871 / 0.965 / 1.102 / 1.495。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.322</td><td>70.000</td><td>0.2270</td><td>0.0051</td></tr><tr><td>常住户籍比例</td><td>0.883</td><td>0.847</td><td>0.1050</td><td>0.0033</td></tr><tr><td>高血压比例</td><td>0.563</td><td>0.449</td><td>0.2293</td><td>0.0026</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.223</td><td>0.1130</td><td>0.0055</td></tr><tr><td>吸烟史比例</td><td>0.350</td><td>0.331</td><td>0.0396</td><td>-0.0005</td></tr></tbody></table></div><p>本模型使用 5 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0055。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.436462　SE = 0.126345　z = -3.4545　HR = exp(β) = 0.6463</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5045, 0.8279]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.797，P = 0.07229。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.751</td><td>0.589–0.959</td><td>0.02178</td></tr><tr><td>匹配后 IRR¹</td><td>0.624</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.646</td><td>0.505–0.828</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.646</td><td>0.505–0.828</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.710</td><td>0.554–0.909</td><td>0.006699</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 1,627 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.093880　σ = 0.000471　校准 HR = exp(β − μ) = 0.7099</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　男，按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>3,813</td><td>13,187</td></tr><tr><td>进入随访</td><td>3,813</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,030</td><td>120</td><td>702,617</td><td>1,923.66</td><td>623.81</td></tr><tr><td>参照</td><td>1,783</td><td>139</td><td>611,610</td><td>1,674.50</td><td>830.10</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (120 ÷ 702,617) ÷ (139 ÷ 611,610) = 0.7515</div><p>粗率差为每万人年 -206.29 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 556 人，观察到随访上限 1,354 人。</p><p>参照组无事件者中，提前结束观察 483 人，观察到随访上限 1,161 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.409</td><td>0.552</td><td>0.677</td><td>1,979.1</td><td>97.5%</td></tr><tr><td>参照</td><td>0.391</td><td>0.515</td><td>0.656</td><td>1,728.8</td><td>97.0%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5324　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 10 次，最终最大绝对梯度 3.4e-06。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.735 / 0.871 / 0.965 / 1.102 / 1.495。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.321</td><td>69.999</td><td>0.2270</td><td>0.0051</td></tr><tr><td>常住户籍比例</td><td>0.883</td><td>0.847</td><td>0.1050</td><td>0.0033</td></tr><tr><td>高血压比例</td><td>0.563</td><td>0.449</td><td>0.2293</td><td>0.0026</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.223</td><td>0.1130</td><td>0.0055</td></tr><tr><td>吸烟史比例</td><td>0.350</td><td>0.331</td><td>0.0396</td><td>-0.0005</td></tr></tbody></table></div><p>本模型使用 5 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0055。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.436467　SE = 0.126345　z = -3.4546　HR = exp(β) = 0.6463</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5045, 0.8279]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.797，P = 0.07229。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.751</td><td>0.589–0.959</td><td>0.0217</td></tr><tr><td>匹配后 IRR¹</td><td>0.629</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.646</td><td>0.505–0.828</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.646</td><td>0.505–0.828</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.710</td><td>0.554–0.909</td><td>0.006698</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 1,627 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.093880　σ = 0.000472　校准 HR = exp(β − μ) = 0.7099</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 0.751,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 0.7514885536409239,
             "ci": [
-              0.589,
-              0.959
+              0.5888182283739608,
+              0.9590991226831761
             ],
-            "p_value": 0.02178471267331937
+            "p_value": 0.021702160261839878
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 0.624,
+            "estimate": 0.6291739014646852,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 5项协变量)",
-            "estimate": 0.646,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 5项协变量)",
+            "estimate": 0.6464560648835814,
             "ci": [
-              0.505,
-              0.828
+              0.5048251863020825,
+              0.827822095973426
             ],
-            "p_value": 0.0005450089862130889
+            "p_value": 0.0005449306968830868
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 0.6463189858533475,
+            "estimate": 0.6463155685314915,
             "ci": [
-              0.504544703121418,
-              0.8279310611927561
+              0.5045419128858257,
+              0.8279268846802686
             ],
-            "p_value": 0.0005512756085075483
+            "p_value": 0.0005511969835301407
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
@@ -620,7 +620,7 @@
               0.554,
               0.909
             ],
-            "p_value": 0.006698862780264117
+            "p_value": 0.006698034155094162
           }
         ],
         "balance": [
@@ -653,12 +653,12 @@
       }
     },
     {
-      "id": "bd896e31df524df4aa72a6bdf335c655",
-      "protocol_sha256": "5664784508d60046513a78916cc694e7f144024dc53b9ec31ce0bf58dd22d659",
-      "result_sha256": "354bd340cc1cc306729a4e45360b536a32b205b20bbf9f07cc1009ded35bd58b",
+      "id": "7e742d5415ea4499bf54987020f5d16f",
+      "protocol_sha256": "bc4c7c078701877ce9a25cd6f32881829ca58e2a97a77711168c18deaf1e0361",
+      "result_sha256": "ea2503ecaaa330a0ca1cc8b3cd61c7dbd1b50765aac729516ba69acd52ad79c5",
       "summary": {
-        "run_id": "bd896e31df524df4aa72a6bdf335c655",
-        "computed_at": "2026-12-13T04:57:55+00:00",
+        "run_id": "7e742d5415ea4499bf54987020f5d16f",
+        "computed_at": "2026-12-13T16:01:03+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "仅女性 · 全观察期",
@@ -668,59 +668,59 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。",
-        "primary_effect": 0.649261310809643,
+        "primary_effect": 0.6492612618327791,
         "primary_ci": [
-          0.5080376355552386,
-          0.8297421691083002
+          0.5080374924783646,
+          0.8297422776029554
         ],
-        "primary_p": 0.0005576466480070806,
+        "primary_p": 0.0005576513979090217,
         "max_smd_post": 0.0046,
         "mdrr": null,
         "e_value": null,
         "brief": "流感疫苗与心肌梗死或脑梗死编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.64926（95% CI 0.50804–0.82974，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　女，按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>4,183</td><td>12,817</td></tr><tr><td>进入随访</td><td>4,183</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,311</td><td>126</td><td>804,570</td><td>2,202.79</td><td>572.00</td></tr><tr><td>参照</td><td>1,872</td><td>135</td><td>646,094</td><td>1,768.91</td><td>763.18</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (126 ÷ 804,570) ÷ (135 ÷ 646,094) = 0.7495</div><p>粗率差为每万人年 -191.18 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 620 人，观察到随访上限 1,565 人。</p><p>参照组无事件者中，提前结束观察 509 人，观察到随访上限 1,228 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.438</td><td>0.562</td><td>0.678</td><td>2,270.4</td><td>98.2%</td></tr><tr><td>参照</td><td>0.430</td><td>0.538</td><td>0.663</td><td>1,824.5</td><td>97.5%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5525　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 10 次，最终最大绝对梯度 7.5e-06。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.751 / 0.892 / 0.977 / 1.089 / 1.453。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.371</td><td>70.135</td><td>0.2100</td><td>0.0046</td></tr><tr><td>常住户籍比例</td><td>0.870</td><td>0.839</td><td>0.0880</td><td>0.0015</td></tr><tr><td>高血压比例</td><td>0.548</td><td>0.462</td><td>0.1741</td><td>0.0029</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.210</td><td>0.1459</td><td>0.0025</td></tr><tr><td>吸烟史比例</td><td>0.045</td><td>0.040</td><td>0.0245</td><td>-0.0007</td></tr></tbody></table></div><p>本模型使用 5 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0046。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.431920　SE = 0.125143　z = -3.4514　HR = exp(β) = 0.6493</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5080, 0.8297]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = 0.156，P = 0.8759。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.749</td><td>0.588–0.955</td><td>0.01969</td></tr><tr><td>匹配后 IRR¹</td><td>0.687</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.650</td><td>0.509–0.830</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.649</td><td>0.508–0.830</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.603</td><td>0.472–0.771</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 1,800 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = 0.073147　σ = 0.000371　校准 HR = exp(β − μ) = 0.6035</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　女，按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>4,183</td><td>12,817</td></tr><tr><td>进入随访</td><td>4,183</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,311</td><td>126</td><td>804,570</td><td>2,202.79</td><td>572.00</td></tr><tr><td>参照</td><td>1,872</td><td>135</td><td>646,094</td><td>1,768.91</td><td>763.18</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (126 ÷ 804,570) ÷ (135 ÷ 646,094) = 0.7495</div><p>粗率差为每万人年 -191.18 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 620 人，观察到随访上限 1,565 人。</p><p>参照组无事件者中，提前结束观察 509 人，观察到随访上限 1,228 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.438</td><td>0.562</td><td>0.678</td><td>2,270.4</td><td>98.2%</td></tr><tr><td>参照</td><td>0.430</td><td>0.538</td><td>0.663</td><td>1,824.5</td><td>97.5%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5525　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 10 次，最终最大绝对梯度 7.5e-06。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.751 / 0.892 / 0.977 / 1.089 / 1.453。原始评分位于两组取值范围交集内的个体占 99.8%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.370</td><td>70.135</td><td>0.2100</td><td>0.0046</td></tr><tr><td>常住户籍比例</td><td>0.870</td><td>0.839</td><td>0.0880</td><td>0.0015</td></tr><tr><td>高血压比例</td><td>0.548</td><td>0.462</td><td>0.1741</td><td>0.0029</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.210</td><td>0.1459</td><td>0.0025</td></tr><tr><td>吸烟史比例</td><td>0.045</td><td>0.040</td><td>0.0245</td><td>-0.0007</td></tr></tbody></table></div><p>本模型使用 5 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0046。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.431920　SE = 0.125143　z = -3.4514　HR = exp(β) = 0.6493</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5080, 0.8297]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = 0.156，P = 0.8758。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.749</td><td>0.588–0.955</td><td>0.01963</td></tr><tr><td>匹配后 IRR¹</td><td>0.687</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.650</td><td>0.509–0.830</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.649</td><td>0.508–0.830</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.603</td><td>0.472–0.771</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 1,800 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = 0.073142　σ = 0.000371　校准 HR = exp(β − μ) = 0.6035</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 0.749,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 0.7494948440367738,
             "ci": [
-              0.588,
-              0.955
+              0.5882625240246332,
+              0.954918082142158
             ],
-            "p_value": 0.01968576951926389
+            "p_value": 0.01963430218651272
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 0.687,
+            "estimate": 0.6868758176086759,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 5项协变量)",
-            "estimate": 0.65,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 5项协变量)",
+            "estimate": 0.6499664289897065,
             "ci": [
-              0.509,
-              0.83
+              0.5088418448518716,
+              0.8302311672826593
             ],
-            "p_value": 0.0005611513664162825
+            "p_value": 0.0005611568952380295
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 0.649261310809643,
+            "estimate": 0.6492612618327791,
             "ci": [
-              0.5080376355552386,
-              0.8297421691083002
+              0.5080374924783646,
+              0.8297422776029554
             ],
-            "p_value": 0.0005576466480070806
+            "p_value": 0.0005576513979090217
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
@@ -730,7 +730,7 @@
               0.472,
               0.771
             ],
-            "p_value": 5.439099010678642e-05
+            "p_value": 5.44005502200952e-05
           }
         ],
         "balance": [
@@ -763,12 +763,12 @@
       }
     },
     {
-      "id": "233bae5adc9e40c792beef6a6a222a97",
-      "protocol_sha256": "78be2a5b05f4d55b239f1f4737637fdaf8058415dc82754db2d116b30c5c9a1b",
-      "result_sha256": "5dd42b87107da91056b578515bc526412fad2f5e3da11711ca8cf529c48934d2",
+      "id": "71953a30f1c64790810a81403b4daf4d",
+      "protocol_sha256": "6d51439081a068d2c9a56a15462fcd51b7ff8c5f02ca46bc40c15a2b8ff5617a",
+      "result_sha256": "c91e34e05473233309e48d1023dd5110ca93178bcb0ea38e58d9bde4645f38a4",
       "summary": {
-        "run_id": "233bae5adc9e40c792beef6a6a222a97",
-        "computed_at": "2026-12-13T04:57:58+00:00",
+        "run_id": "71953a30f1c64790810a81403b4daf4d",
+        "computed_at": "2026-12-13T16:01:07+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "年龄>=70岁 · 全观察期",
@@ -778,91 +778,91 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。",
-        "primary_effect": 0.7016433547518651,
+        "primary_effect": 0.705365112316386,
         "primary_ci": [
-          0.5689166165353281,
-          0.8653348890836642
+          0.5717444196910464,
+          0.8702139007180226
         ],
-        "primary_p": 0.0009264871805438138,
+        "primary_p": 0.0011246173173607502,
         "max_smd_post": 0.0046,
         "mdrr": null,
         "e_value": null,
-        "brief": "流感疫苗与心肌梗死或脑梗死编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.70164（95% CI 0.56892–0.86533，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　年龄&gt;=70 岁，按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>4,371</td><td>12,629</td></tr><tr><td>进入随访</td><td>4,371</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,546</td><td>188</td><td>876,870</td><td>2,400.74</td><td>783.09</td></tr><tr><td>参照</td><td>1,825</td><td>170</td><td>618,657</td><td>1,693.79</td><td>1,003.67</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (188 ÷ 876,870) ÷ (170 ÷ 618,657) = 0.7802</div><p>粗率差为每万人年 -220.57 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 718 人，观察到随访上限 1,640 人。</p><p>参照组无事件者中，提前结束观察 502 人，观察到随访上限 1,153 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.477</td><td>0.593</td><td>0.704</td><td>2,504.8</td><td>98.4%</td></tr><tr><td>参照</td><td>0.457</td><td>0.573</td><td>0.691</td><td>1,770.7</td><td>97.0%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5825　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 12 次，最终最大绝对梯度 1.3e-06。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.723 / 0.886 / 0.981 / 1.087 / 1.456。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>75.389</td><td>74.757</td><td>0.1700</td><td>0.0035</td></tr><tr><td>男性比例</td><td>0.467</td><td>0.486</td><td>-0.0389</td><td>-0.0000</td></tr><tr><td>常住户籍比例</td><td>0.877</td><td>0.833</td><td>0.1231</td><td>0.0020</td></tr><tr><td>高血压比例</td><td>0.617</td><td>0.521</td><td>0.1947</td><td>0.0029</td></tr><tr><td>糖尿病比例</td><td>0.295</td><td>0.236</td><td>0.1347</td><td>0.0046</td></tr><tr><td>吸烟史比例</td><td>0.186</td><td>0.185</td><td>0.0025</td><td>-0.0010</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0046。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.354330　SE = 0.106985　z = -3.3119　HR = exp(β) = 0.7016</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5689, 0.8653]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -0.306，P = 0.7598。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.780</td><td>0.634–0.960</td><td>0.01887</td></tr><tr><td>匹配后 IRR¹</td><td>0.719</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.702</td><td>0.570–0.866</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.702</td><td>0.569–0.865</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.785</td><td>0.636–0.968</td><td>0.02362</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 1,793 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.112191　σ = 0.000334　校准 HR = exp(β − μ) = 0.7849</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "brief": "流感疫苗与心肌梗死或脑梗死编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.70537（95% CI 0.57174–0.87021，P = 0.00112462）。",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　年龄&gt;=70 岁，按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>4,369</td><td>12,631</td></tr><tr><td>进入随访</td><td>4,369</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,545</td><td>188</td><td>876,731</td><td>2,400.36</td><td>783.22</td></tr><tr><td>参照</td><td>1,824</td><td>169</td><td>618,313</td><td>1,692.85</td><td>998.32</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (188 ÷ 876,731) ÷ (169 ÷ 618,313) = 0.7845</div><p>粗率差为每万人年 -215.10 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 717 人，观察到随访上限 1,640 人。</p><p>参照组无事件者中，提前结束观察 502 人，观察到随访上限 1,153 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.477</td><td>0.594</td><td>0.704</td><td>2,503.8</td><td>98.4%</td></tr><tr><td>参照</td><td>0.456</td><td>0.573</td><td>0.691</td><td>1,769.6</td><td>97.0%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5825　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 12 次，最终最大绝对梯度 1.2e-06。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.723 / 0.885 / 0.980 / 1.087 / 1.457。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>75.391</td><td>74.759</td><td>0.1699</td><td>0.0035</td></tr><tr><td>男性比例</td><td>0.466</td><td>0.486</td><td>-0.0398</td><td>-0.0000</td></tr><tr><td>常住户籍比例</td><td>0.877</td><td>0.833</td><td>0.1232</td><td>0.0020</td></tr><tr><td>高血压比例</td><td>0.617</td><td>0.521</td><td>0.1949</td><td>0.0028</td></tr><tr><td>糖尿病比例</td><td>0.295</td><td>0.236</td><td>0.1347</td><td>0.0046</td></tr><tr><td>吸烟史比例</td><td>0.186</td><td>0.185</td><td>0.0014</td><td>-0.0010</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0046。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.349040　SE = 0.107155　z = -3.2573　HR = exp(β) = 0.7054</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5717, 0.8702]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -0.252，P = 0.801。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.785</td><td>0.638–0.965</td><td>0.02185</td></tr><tr><td>匹配后 IRR¹</td><td>0.741</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.706</td><td>0.572–0.871</td><td>0.001138</td></tr><tr><td>加权 HR · 主分析</td><td>0.705</td><td>0.572–0.870</td><td>0.001125</td></tr><tr><td>校准 HR · 敏感性</td><td>0.789</td><td>0.640–0.974</td><td>0.02728</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 1,793 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = -0.112501　σ = 0.000334　校准 HR = exp(β − μ) = 0.7894</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 0.78,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 0.7845365103890951,
             "ci": [
-              0.634,
-              0.96
+              0.637571179956101,
+              0.9653785420098159
             ],
-            "p_value": 0.01887130958082399
+            "p_value": 0.021851526212253985
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 0.719,
+            "estimate": 0.7411706062542505,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 6项协变量)",
-            "estimate": 0.702,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 6项协变量)",
+            "estimate": 0.7060263123073338,
             "ci": [
-              0.57,
-              0.866
+              0.5724775715847216,
+              0.8707295768643458
             ],
-            "p_value": 0.0009372867658060511
+            "p_value": 0.001138187648753247
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 0.7016433547518651,
+            "estimate": 0.705365112316386,
             "ci": [
-              0.5689166165353281,
-              0.8653348890836642
+              0.5717444196910464,
+              0.8702139007180226
             ],
-            "p_value": 0.0009264871805438138
+            "p_value": 0.0011246173173607502
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
             "method_label": "经验校准后 HR（敏感性分析）",
-            "estimate": 0.785,
+            "estimate": 0.789,
             "ci": [
-              0.636,
-              0.968
+              0.64,
+              0.974
             ],
-            "p_value": 0.023618211265134074
+            "p_value": 0.027283231873793258
           }
         ],
         "balance": [
           {
             "covariate_id": "derived.age_years",
-            "smd_raw": 0.17,
+            "smd_raw": 0.1699,
             "smd_iptw": 0.0035
           },
           {
             "covariate_id": "person.gender_source_value",
-            "smd_raw": -0.0389,
+            "smd_raw": -0.0398,
             "smd_iptw": -0.0
           },
           {
             "covariate_id": "person.domicile_type",
-            "smd_raw": 0.1231,
+            "smd_raw": 0.1232,
             "smd_iptw": 0.002
           },
           {
             "covariate_id": "person.baseline_hypertension",
-            "smd_raw": 0.1947,
-            "smd_iptw": 0.0029
+            "smd_raw": 0.1949,
+            "smd_iptw": 0.0028
           },
           {
             "covariate_id": "person.baseline_diabetes",
@@ -871,19 +871,19 @@
           },
           {
             "covariate_id": "person.smoke_flag",
-            "smd_raw": 0.0025,
+            "smd_raw": 0.0014,
             "smd_iptw": -0.001
           }
         ]
       }
     },
     {
-      "id": "3c4648868f014564a0edeeb36b0b8e38",
-      "protocol_sha256": "804e229c52006c3f151253bc8501ed469e7872c9786d8e1a8b69458fefc0823f",
-      "result_sha256": "ac6e26e26dee6243825b80b76c728e3f5383944617e0db2ef8a7aabfccd9e931",
+      "id": "aacc2e9d68aa481e9dd8c234f7f80e7a",
+      "protocol_sha256": "d6d70642106fd6db543c876bd0e6abc1e9005b9d1b97fb536168a07f134acdef",
+      "result_sha256": "1c6fa1ab0f121ad9b792a6bf4d27ae7d7033c1b89a16b15a489e177210414bef",
       "summary": {
-        "run_id": "3c4648868f014564a0edeeb36b0b8e38",
-        "computed_at": "2026-12-13T04:58:02+00:00",
+        "run_id": "aacc2e9d68aa481e9dd8c234f7f80e7a",
+        "computed_at": "2026-12-13T16:01:11+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
@@ -893,59 +893,59 @@
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。",
-        "primary_effect": 0.6913844475462418,
+        "primary_effect": 0.6913853567506176,
         "primary_ci": [
-          0.5814233308952156,
-          0.8221418524310468
+          0.5814241161425742,
+          0.8221429043922945
         ],
-        "primary_p": 2.9666268493532234e-05,
+        "primary_p": 2.9668096493057794e-05,
         "max_smd_post": 0.004,
         "mdrr": null,
         "e_value": null,
-        "brief": "流感疫苗与心肌梗死或脑梗死编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.69138（95% CI 0.58142–0.82214，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,996</td><td>9,004</td></tr><tr><td>进入随访</td><td>7,996</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>246</td><td>1,507,187</td><td>4,126.45</td><td>596.15</td></tr><tr><td>参照</td><td>3,655</td><td>274</td><td>1,257,704</td><td>3,443.41</td><td>795.72</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (246 ÷ 1,507,187) ÷ (274 ÷ 1,257,704) = 0.7492</div><p>粗率差为每万人年 -199.57 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,176 人，观察到随访上限 2,919 人。</p><p>参照组无事件者中，提前结束观察 992 人，观察到随访上限 2,389 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.456</td><td>0.548</td><td>0.641</td><td>4,296.5</td><td>99.0%</td></tr><tr><td>参照</td><td>0.453</td><td>0.537</td><td>0.628</td><td>3,604.9</td><td>98.6%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5429　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 7 次，最终最大绝对梯度 8.3e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.811 / 0.917 / 0.989 / 1.067 / 1.301。原始评分位于两组取值范围交集内的个体占 100.0%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.069</td><td>0.2184</td><td>0.0040</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0404</td><td>-0.0007</td></tr></tbody></table></div><p>本模型使用 2 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0040。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.369059　SE = 0.088376　z = -4.1760　HR = exp(β) = 0.6914</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5814, 0.8221]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.022，P = 0.3068。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.749</td><td>0.631–0.890</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.689</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.692</td><td>0.582–0.822</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.691</td><td>0.581–0.822</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.685</td><td>0.576–0.814</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,569 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = 0.009859　σ = 0.000214　校准 HR = exp(β − μ) = 0.6846</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "brief": "流感疫苗与心肌梗死或脑梗死编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.69139（95% CI 0.58142–0.82214，P < 0.001）。",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,996</td><td>9,004</td></tr><tr><td>进入随访</td><td>7,996</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>246</td><td>1,507,187</td><td>4,126.45</td><td>596.15</td></tr><tr><td>参照</td><td>3,655</td><td>274</td><td>1,257,704</td><td>3,443.41</td><td>795.72</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (246 ÷ 1,507,187) ÷ (274 ÷ 1,257,704) = 0.7492</div><p>粗率差为每万人年 -199.57 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,176 人，观察到随访上限 2,919 人。</p><p>参照组无事件者中，提前结束观察 992 人，观察到随访上限 2,389 人。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.456</td><td>0.548</td><td>0.641</td><td>4,296.5</td><td>99.0%</td></tr><tr><td>参照</td><td>0.453</td><td>0.537</td><td>0.628</td><td>3,604.9</td><td>98.6%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5429　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 7 次，最终最大绝对梯度 8.2e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.811 / 0.917 / 0.989 / 1.067 / 1.301。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.069</td><td>0.2184</td><td>0.0040</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0404</td><td>-0.0007</td></tr></tbody></table></div><p>本模型使用 2 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0040。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.369058　SE = 0.088376　z = -4.1760　HR = exp(β) = 0.6914</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.5814, 0.8221]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.022，P = 0.3068。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.749</td><td>0.631–0.890</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.696</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.692</td><td>0.582–0.822</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.691</td><td>0.581–0.822</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.685</td><td>0.576–0.814</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,568 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = 0.009855　σ = 0.000215　校准 HR = exp(β − μ) = 0.6846</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 0.749,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 0.7491966847177132,
             "ci": [
-              0.631,
-              0.89
+              0.6309102223094373,
+              0.8896601331603065
             ],
-            "p_value": 0.0009993818474577465
+            "p_value": 0.0009892999322086817
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 0.689,
+            "estimate": 0.6961586363151506,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 2项协变量)",
-            "estimate": 0.692,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 2项协变量)",
+            "estimate": 0.6918705603373481,
             "ci": [
-              0.582,
-              0.822
+              0.5820018389857886,
+              0.822479999540353
             ],
-            "p_value": 2.9785020204045302e-05
+            "p_value": 2.9786883184611178e-05
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 0.6913844475462418,
+            "estimate": 0.6913853567506176,
             "ci": [
-              0.5814233308952156,
-              0.8221418524310468
+              0.5814241161425742,
+              0.8221429043922945
             ],
-            "p_value": 2.9666268493532234e-05
+            "p_value": 2.9668096493057794e-05
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
@@ -955,7 +955,7 @@
               0.576,
               0.814
             ],
-            "p_value": 1.8064780161950564e-05
+            "p_value": 1.8069284644995612e-05
           }
         ],
         "balance": [
@@ -973,74 +973,74 @@
       }
     },
     {
-      "id": "914b56cd8db74ff7aabe574a3731551b",
-      "protocol_sha256": "81301705ba566e37aa946a6b8a16a3505f8d6d0b942ded1b7894a04d4c02feff",
-      "result_sha256": "344b69288cfbbe577bdfc996afb14b5d41c49c438b004100244458547b418bf5",
+      "id": "b1930d3e3729477aa7a8a806b01416bd",
+      "protocol_sha256": "4d77faa96eb5f2733755c9b085149f6849f76c3c89cd382e1c5fa1e3c20d3e06",
+      "result_sha256": "f10459da6865d8fca3a47c224dcfb60513e679e61e7d096ca696e4a2bfc2b24d",
       "summary": {
-        "run_id": "914b56cd8db74ff7aabe574a3731551b",
-        "computed_at": "2026-12-13T04:58:05+00:00",
+        "run_id": "b1930d3e3729477aa7a8a806b01416bd",
+        "computed_at": "2026-12-13T16:01:15+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
         "vaccine": "重组乙型肝炎疫苗",
-        "outcome": "肝脏恶性肿瘤或肝硬化编码",
+        "outcome": "肝或肝内胆管恶性肿瘤、肝纤维化或肝硬化编码",
         "redacted": false,
         "limitations": [
           "探索性关联，需独立复核，不能作因果或监管结论",
-          "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+          "按接种日期分布分配参照索引日，未建立逐日序贯风险集。参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ],
         "finding": "接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。",
-        "primary_effect": 0.482864757601152,
+        "primary_effect": 0.48286376425101035,
         "primary_ci": [
-          0.3442964294006539,
-          0.6772024169379215
+          0.3442957323674205,
+          0.6772010016605079
         ],
-        "primary_p": 2.4568125095538735e-05,
-        "max_smd_post": 0.0006,
+        "primary_p": 2.4566781927506273e-05,
+        "max_smd_post": 0.0007,
         "mdrr": null,
         "e_value": null,
         "brief": "乙肝疫苗与肝脏恶性肿瘤或肝硬化编码。接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。HR = 0.48286（95% CI 0.3443–0.6772，P < 0.001）。",
-        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成成人乙肝队列　·　疫苗代码 020101　·　结局前缀 C22、K74　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 1825 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>研究人群、日历范围和有效观察</td><td>5,000</td><td>12,000</td></tr><tr><td>既往病史筛查后</td><td>5,000</td><td>0</td></tr><tr><td>进入随访</td><td>5,000</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,607</td><td>51</td><td>4,708,502</td><td>12,891.18</td><td>39.56</td></tr><tr><td>参照</td><td>2,393</td><td>99</td><td>4,285,562</td><td>11,733.23</td><td>84.38</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (51 ÷ 4,708,502) ÷ (99 ÷ 4,285,562) = 0.4689</div><p>粗率差为每万人年 -44.81 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组删失细分不披露。仅凭观察终止日无法区分死亡、失访与行政截止。</p><p>参照组删失细分不披露。仅凭观察终止日无法区分死亡、失访与行政截止。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.492</td><td>0.522</td><td>0.553</td><td>2,603.8</td><td>99.9%</td></tr><tr><td>参照</td><td>0.488</td><td>0.521</td><td>0.551</td><td>2,389.5</td><td>99.9%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5214　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 8 次，最终最大绝对梯度 1.9e-08。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.924 / 0.974 / 0.999 / 1.025 / 1.088。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>42.966</td><td>43.375</td><td>-0.0724</td><td>-0.0006</td></tr><tr><td>男性比例</td><td>0.540</td><td>0.545</td><td>-0.0098</td><td>-0.0001</td></tr><tr><td>常住户籍比例</td><td>0.882</td><td>0.878</td><td>0.0119</td><td>0.0004</td></tr></tbody></table></div><p>本模型使用 3 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0006。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.728019　SE = 0.172568　z = -4.2187　HR = exp(β) = 0.4829</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.3443, 0.6772]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.570，P = 0.1165。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.469</td><td>0.335–0.657</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.496</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.483</td><td>0.344–0.677</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.483</td><td>0.344–0.677</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.345</td><td>0.246–0.484</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 2,373 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = 0.335823　σ = 0.000324　校准 HR = exp(β − μ) = 0.3451</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
+        "method_html": "<div class=\"vp-trace\"><div class=\"vp-step\"><h3><span>01</span>研究对象与纳排流程</h3><p>合成成人乙肝队列　·　疫苗代码 020101　·　结局前缀 C22、K74　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 1825 天中的最早日期。</p><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">纳排节点</th><th scope=\"col\">保留人数</th><th scope=\"col\">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>研究人群、日历范围和有效观察</td><td>5,000</td><td>12,000</td></tr><tr><td>既往病史筛查后</td><td>5,000</td><td>0</td></tr><tr><td>进入随访</td><td>5,000</td><td>0</td></tr></tbody></table></div><p class=\"vp-source\">诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class=\"vp-step\"><h3><span>02</span>事件与人时核算</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">人数</th><th scope=\"col\">首发事件¹</th><th scope=\"col\">人日</th><th scope=\"col\">人年</th><th scope=\"col\">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>2,607</td><td>51</td><td>4,708,502</td><td>12,891.18</td><td>39.56</td></tr><tr><td>参照</td><td>2,393</td><td>99</td><td>4,285,562</td><td>11,733.23</td><td>84.38</td></tr></tbody></table></div><div class=\"vp-math\">人年 = 人日 ÷ 365.25　　粗 IRR = (51 ÷ 4,708,502) ÷ (99 ÷ 4,285,562) = 0.4689</div><p>粗率差为每万人年 -44.81 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组删失细分不披露。仅凭观察终止日无法区分死亡、失访与行政截止。</p><p>参照组删失细分不披露。仅凭观察终止日无法区分死亡、失访与行政截止。</p><p class=\"vp-source\">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class=\"vp-step\"><h3><span>03</span>倾向评分与有效样本量</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">组别</th><th scope=\"col\">PS 第 5 百分位</th><th scope=\"col\">中位数</th><th scope=\"col\">第 95 百分位</th><th scope=\"col\">有效样本量</th><th scope=\"col\">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.492</td><td>0.522</td><td>0.553</td><td>2,603.8</td><td>99.9%</td></tr><tr><td>参照</td><td>0.488</td><td>0.521</td><td>0.551</td><td>2,389.5</td><td>99.9%</td></tr></tbody></table></div><div class=\"vp-math\">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5214　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 10 次，最终最大绝对梯度 1.5e-09。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.924 / 0.974 / 0.999 / 1.025 / 1.088。原始评分位于两组取值范围交集内的个体占 99.9%，该范围不能证明局部可比性。</p><p class=\"vp-source\">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class=\"vp-step\"><h3><span>04</span>调整前后的基线平衡</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">基线变量</th><th scope=\"col\">接种组</th><th scope=\"col\">参照组</th><th scope=\"col\">原始 SMD</th><th scope=\"col\">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>42.965</td><td>43.374</td><td>-0.0724</td><td>-0.0007</td></tr><tr><td>男性比例</td><td>0.540</td><td>0.545</td><td>-0.0098</td><td>-0.0001</td></tr><tr><td>常住户籍比例</td><td>0.882</td><td>0.878</td><td>0.0119</td><td>0.0004</td></tr></tbody></table></div><p>本模型使用 3 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0007。0.10 仅为本项目复核提示线。</p><p class=\"vp-source\">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class=\"vp-step\"><h3><span>05</span>主模型与比例风险诊断</h3><div class=\"vp-math\">β = -0.728021　SE = 0.172568　z = -4.2187　HR = exp(β) = 0.4829</div><div class=\"vp-math\">95% CI = exp(β ± 1.96 × SE) = [0.3443, 0.6772]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.570，P = 0.1165。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class=\"vp-source\">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class=\"vp-step\"><h3><span>06</span>估计结果与敏感性分析</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">分析方法</th><th scope=\"col\">估计值</th><th scope=\"col\">95% CI</th><th scope=\"col\">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.469</td><td>0.335–0.657</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.491</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.483</td><td>0.344–0.677</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.483</td><td>0.344–0.677</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.345</td><td>0.246–0.484</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 2,374 对。匹配估计未给出配对方差，仅作描述。</p><div class=\"vp-math\">探索性校准　μ = 0.335823　σ = 0.000323　校准 HR = exp(β − μ) = 0.3451</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class=\"vp-source\">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class=\"vp-step\"><h3><span>07</span>教材与方法依据</h3><div class=\"vp-grid\"><table><thead><tr><th scope=\"col\">核查主题</th><th scope=\"col\">文献及定位</th><th scope=\"col\">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class=\"vp-source\">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div>",
         "calibrated": false,
         "calibration_sensitivity": true,
         "estimates": [
           {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
-            "estimate": 0.469,
+            "method_label": "粗发生率比（个体稳健方差）",
+            "estimate": 0.46887816073472177,
             "ci": [
-              0.335,
-              0.657
+              0.33450217089276274,
+              0.6572355839342393
             ],
-            "p_value": 1.1026271227290848e-05
+            "p_value": 1.1026271227291012e-05
           },
           {
             "method_id": "PSM_1TO1",
             "method_label": "匹配后粗 IRR（仅描述）",
-            "estimate": 0.496,
+            "estimate": 0.49108117274578594,
             "ci": null,
             "p_value": null
           },
           {
             "method_id": "SIPTW_POISSON",
-            "method_label": "稳定化逆概率加权发生率模型 (sIPTW IRR · 3项协变量)",
-            "estimate": 0.483,
+            "method_label": "加权发生率比（个体稳健方差）(sIPTW IRR · 3项协变量)",
+            "estimate": 0.48292148620226855,
             "ci": [
-              0.344,
-              0.677
+              0.34444840955037664,
+              0.677062675772639
             ],
-            "p_value": 2.420577397362093e-05
+            "p_value": 2.420445127046754e-05
           },
           {
             "method_id": "SIPTW_BRESLOW_COX",
             "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
-            "estimate": 0.482864757601152,
+            "estimate": 0.48286376425101035,
             "ci": [
-              0.3442964294006539,
-              0.6772024169379215
+              0.3442957323674205,
+              0.6772010016605079
             ],
-            "p_value": 2.4568125095538735e-05
+            "p_value": 2.4566781927506273e-05
           },
           {
             "method_id": "CALIBRATED_PRIMARY",
@@ -1050,14 +1050,14 @@
               0.246,
               0.484
             ],
-            "p_value": 7.05949435045145e-10
+            "p_value": 7.058868183451268e-10
           }
         ],
         "balance": [
           {
             "covariate_id": "derived.age_years",
             "smd_raw": -0.0724,
-            "smd_iptw": -0.0006
+            "smd_iptw": -0.0007
           },
           {
             "covariate_id": "person.gender_source_value",

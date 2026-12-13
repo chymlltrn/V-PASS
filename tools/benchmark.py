@@ -1,7 +1,7 @@
 """Synthetic narrow cohort, field dictionary and linked sparse events. No database or person data retained."""
 
 from pathlib import Path
-import gc, time, tempfile, sys, json
+import gc, time, tempfile, sys, json, math
 import numpy as np
 import pandas as pd
 
@@ -144,7 +144,7 @@ def large(p, linked=False):
         days = events * 101 + (int(arm.sum()) - events) * 365
         return events / (days / 365.25)
 
-    check_irr = round(incidence(tr) / incidence(~tr), 3)
+    check_irr = incidence(tr) / incidence(~tr)
     assert stats["adjusted_covariates_count"] == (8 if linked else 7)
     extra = (
         {
@@ -173,6 +173,7 @@ def large(p, linked=False):
         actual=observed,
         agree=ref == observed,
         independent_crude_irr=check_irr,
+        irr_abs_difference=abs(check_irr - x["estimators"][0]["estimate"]),
         engine_crude_irr=x["estimators"][0]["estimate"],
         repeat_s=round(t4 - t3, 2),
         repeat_agreement=repeated,
@@ -216,14 +217,14 @@ if __name__ == "__main__":
         print(r, flush=True)
         assert (
             r["agree"]
-            and r["independent_crude_irr"] == r["engine_crude_irr"]
+            and math.isclose(r["independent_crude_irr"], r["engine_crude_irr"], rel_tol=1e-12)
             and all(r["repeat_agreement"].values())
         )
         result = dict(synthetic=True, environment=environment(), cohort=r, independent_metadata=dictionary(p))
         linked = large(p, True)
         assert (
             linked["agree"]
-            and linked["independent_crude_irr"] == linked["engine_crude_irr"]
+            and math.isclose(linked["independent_crude_irr"], linked["engine_crude_irr"], rel_tol=1e-12)
             and all(linked["repeat_agreement"].values())
         )
         result["linked_sparse"] = linked

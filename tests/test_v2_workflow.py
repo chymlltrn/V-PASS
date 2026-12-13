@@ -213,5 +213,5 @@ class WorkTests(unittest.TestCase):
         r = ExternalMCPClientHost().probe_server_tools()
         self.assertEqual(
             {t["name"] for t in r["tools"]},
-            {"draft_question", "list_definitions", "suggest_method", "locate_method"},
+            {"draft_question", "list_definitions", "suggest_method", "locate_method", "list_skills", "route_study"},
         )

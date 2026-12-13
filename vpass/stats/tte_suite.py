@@ -28,43 +28,62 @@ def _weighted_smd(x: np.ndarray, trt: np.ndarray, w: np.ndarray) -> float:
 
 
 def _weighted_poisson_rr(y: np.ndarray, py: np.ndarray, trt: np.ndarray, w: np.ndarray) -> dict:
-    w1 = w * (trt == 1)
-    w0 = w * (trt == 0)
-    ev1, ev0 = float(np.sum(w1 * y)), float(np.sum(w0 * y))
-    raw1, raw0 = float(np.sum(y[trt == 1])), float(np.sum(y[trt == 0]))
-    py1, py0 = float(np.sum(w1 * py)), float(np.sum(w0 * py))
+    """Two weighted rates with one independent record per person.
 
+    Fixed-weight sandwich variance uses derivatives of the fitted rates
+    with respect to log individual weights. Matched and cloned contrasts
+    must suppress these uncertainty estimates, since rows are dependent.
+    """
+    y, py, trt, w = (np.asarray(a, float) for a in (y, py, trt, w))
+    if (
+        y.ndim != 1
+        or any(a.shape != y.shape or not np.isfinite(a).all() for a in (y, py, trt, w))
+        or (w < 0).any()
+        or (py <= 0).any()
+        or (y < 0).any()
+        or not np.isin(trt, [0, 1]).all()
+    ):
+        raise ValueError("发生率模型需要有效的非负事件、正人时、二分类暴露与非负权重")
+    w1, w0 = w * (trt == 1), w * (trt == 0)
+    ev1, ev0 = float(w1 @ y), float(w0 @ y)
+    py1, py0 = float(w1 @ py), float(w0 @ py)
     if min(py1, py0) <= 0:
         raise ValueError("两组均须有正观察人时")
-    r1 = (ev1 if ev1 > 0 else 0.5) / py1
-    r0 = (ev0 if ev0 > 0 else 0.5) / py0
-    log_rr = math.log(r1 / r0)
-
-    res1 = w1 * (y - r1 * py)
-    res0 = w0 * (y - r0 * py)
-    var1 = max(float(np.sum(res1**2)) / max(ev1**2, 1.0), 1.0 / max(raw1 + 0.5, 0.5))
-    var0 = max(float(np.sum(res0**2)) / max(ev0**2, 1.0), 1.0 / max(raw0 + 0.5, 0.5))
-    se = math.sqrt(var1 + var0)
-    p = float(2.0 * norm.sf(abs(log_rr / se)))
+    r1, r0 = ev1 / py1, ev0 / py0
     rd = (r1 - r0) * 1000.0
+    out = dict(
+        log_rr=None,
+        se_log_rr=None,
+        rr=None,
+        ci=None,
+        p_value=None,
+        rd_per_1000py=rd,
+        rd_ci=None,
+        events_vax=mask_small_cell(int(y[w1 > 0].sum())),
+        events_unvax=mask_small_cell(int(y[w0 > 0].sum())),
+        py_vax=round(float(py[w1 > 0].sum()), 1),
+        py_unvax=round(float(py[w0 > 0].sum()), 1),
+    )
+    if min(ev1, ev0) <= 0:
+        return out
+    log_rr = math.log(r1 / r0)
+    out.update(log_rr=log_rr, rr=r1 / r0)
+    var1 = float(np.sum((w1 * (y - r1 * py) / ev1) ** 2))
+    var0 = float(np.sum((w0 * (y - r0 * py) / ev0) ** 2))
+    se = math.sqrt(var1 + var0)
+    if se <= 1e-12 or not math.isfinite(se) or abs(log_rr) + 1.96 * se > 700:
+        return out
     se_rd = math.sqrt((r1**2) * var1 + (r0**2) * var0) * 1000.0
-
-    return {
-        "log_rr": log_rr,
-        "se_log_rr": se,
-        "rr": round(math.exp(log_rr), 3),
-        "ci": [round(math.exp(log_rr - 1.96 * se), 3), round(math.exp(log_rr + 1.96 * se), 3)],
-        "p_value": p,
-        "rd_per_1000py": round(rd, 2),
-        "rd_ci": [round(rd - 1.96 * se_rd, 2), round(rd + 1.96 * se_rd, 2)],
-        "events_vax": mask_small_cell(int(raw1)),
-        "events_unvax": mask_small_cell(int(raw0)),
-        "py_vax": round(float(np.sum(py[trt == 1])), 1),
-        "py_unvax": round(float(np.sum(py[trt == 0])), 1),
-    }
+    out.update(
+        se_log_rr=se,
+        ci=[math.exp(log_rr - 1.96 * se), math.exp(log_rr + 1.96 * se)],
+        p_value=float(2 * norm.sf(abs(log_rr / se))),
+        rd_ci=[rd - 1.96 * se_rd, rd + 1.96 * se_rd],
+    )
+    return out
 
 
-def _weighted_breslow_cox_ph(time_days, event, trt, w):
+def _weighted_breslow_cox_ph(time_days, event, trt, w, *, strata=None):
     """One record per person, binary exposure, fixed positive case weights.
 
     Solve the Breslow score. Individual influence functions are derivatives
@@ -84,36 +103,59 @@ def _weighted_breslow_cox_ph(time_days, event, trt, w):
         or not np.isin(z, [0, 1]).all()
     ):
         raise ValueError("Cox 输入必须包含正随访、正权重和有效的二分类暴露与事件")
-    _, idx = np.unique(t, return_inverse=True)
+    if strata is None:
+        groups = [slice(None)]
+    else:
+        labels = np.asarray(strata, dtype=object)
+        if labels.shape != t.shape or any(
+            value is None or str(value).strip().lower() in ("", "nan", "<na>") for value in labels
+        ):
+            raise ValueError("每人必须有一个有效分层标签")
+        order = np.argsort(labels.astype(str), kind="stable")
+        ordered = labels[order].astype(str)
+        groups = np.split(order, np.flatnonzero(ordered[1:] != ordered[:-1]) + 1)
 
-    def summed(a):
-        return np.bincount(idx, weights=a)
+    def prepare(t, y, z, w):
+        # Compute risk sets strictly within a stratum, including censorings
+        # on the failure day. One failure with both arms at risk contributes.
+        _, idx = np.unique(t, return_inverse=True)
 
-    def risk(a):
-        return np.cumsum(summed(a)[::-1])[::-1]
+        def summed(a):
+            return np.bincount(idx, weights=a)
 
-    r0, r1 = risk(w * (1 - z)), risk(w * z)
-    d, d1 = summed(w * y), summed(w * y * z)
+        def risk(a):
+            return np.cumsum(summed(a)[::-1])[::-1]
 
-    def mean(beta):
-        x = math.exp(beta) * r1
-        return x / (r0 + x)
+        r0, r1 = risk(w * (1 - z)), risk(w * z)
+        d, d1 = summed(w * y), summed(w * y * z)
+
+        def terms(beta, variance=False):
+            hr = math.exp(beta)
+            denom = r0 + hr * r1
+            m = hr * r1 / denom
+            if not variance:
+                return float(np.sum(d1 - d * m))
+            information = float(np.sum(d * m * (1 - m)))
+            dh = d / denom
+            comp = z * np.cumsum(dh)[idx] - np.cumsum(m * dh)[idx]
+            u = w * (y * (z - m[idx]) - np.exp(beta * z) * comp)
+            return information, float(np.dot(u, u))
+
+        return terms
+
+    parts = [prepare(t[g], y[g], z[g], w[g]) for g in groups if y[g].any() and z[g].min() != z[g].max()]
 
     def score(beta):
-        return float(np.sum(d1 - d * mean(beta)))
+        return math.fsum(terms(beta) for terms in parts)
 
     if not score(-24) > 0 > score(24):
         raise ValueError("风险集缺乏重叠或效应不可估计，停止计算")
     beta = brentq(score, -24, 24, xtol=1e-13)
     hr = math.exp(beta)
-    m = mean(beta)
-    info = float(np.sum(d * m * (1 - m)))
+    info, meat = map(math.fsum, zip(*(terms(beta, True) for terms in parts)))
     if not info > 1e-10:
         raise ValueError("风险集信息不足")
-    dh = d / (r0 + r1 * hr)
-    comp = z * np.cumsum(dh)[idx] - np.cumsum(m * dh)[idx]
-    u = w * (y * (z - m[idx]) - np.exp(beta * z) * comp)
-    se = math.sqrt(float(np.dot(u, u))) / info
+    se = math.sqrt(meat) / info
     if not math.isfinite(se) or se <= 0 or abs(beta) + 1.96 * se > 700:
         raise ValueError("无法估计稳定的个体稳健方差")
     return dict(
@@ -563,6 +605,8 @@ def run_route_a_study(omop_db_path: Path, study_key: str, registry) -> dict:
         if min(y_nc[trt == 1].sum(), y_nc[trt == 0].sum()) < 5:
             continue
         e_nc = _weighted_poisson_rr(y_nc, py_nc, trt, sw)
+        if e_nc["se_log_rr"] is None:
+            continue
         nc_list.append(
             {
                 "nc_id": nc["nc_id"],

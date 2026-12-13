@@ -1,8 +1,8 @@
 {
   "synthetic": true,
   "environment": {
-    "version": "3.2.0",
-    "code": "3d3fdbf513563813859e49f98e4b38c0da502f4c9df0c7c1130f97b5bc7eca70",
+    "version": "3.2.1",
+    "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
     "python": "3.12.7",
     "numpy": "1.26.4",
     "pandas": "2.3.3",

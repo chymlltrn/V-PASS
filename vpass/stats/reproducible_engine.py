@@ -73,8 +73,8 @@ KNOWN_VACCINE_GROUPS: List[Dict[str, Any]] = [
 KNOWN_DISEASE_OUTCOMES: List[Dict[str, Any]] = [
     {
         "id": "OUT_MACE",
-        "label": "首发主要不良心脑血管事件 (MACE)",
-        "short_label": "心脑MACE",
+        "label": "急性心肌梗死或脑梗死编码候选",
+        "short_label": "心肌梗死或脑梗死",
         "phecode": "411.2",
         "icd_prefixes": ["I21", "I63"],
         "default_design": "COHORT_TTE",
@@ -84,7 +84,7 @@ KNOWN_DISEASE_OUTCOMES: List[Dict[str, Any]] = [
     {
         "id": "OUT_FLU_CONF",
         "label": "流感诊断编码候选（未核验化验）",
-        "short_label": "确诊流感",
+        "short_label": "流感编码",
         "phecode": "481.1",
         "icd_prefixes": ["J10", "J11"],
         "default_design": "COHORT_TTE",
@@ -93,8 +93,8 @@ KNOWN_DISEASE_OUTCOMES: List[Dict[str, Any]] = [
     },
     {
         "id": "OUT_HCC",
-        "label": "原发性肝细胞癌与失代偿期肝硬化",
-        "short_label": "肝癌肝硬",
+        "label": "肝或肝内胆管恶性肿瘤、肝纤维化或肝硬化编码候选",
+        "short_label": "肝病复合编码",
         "phecode": "155.1",
         "icd_prefixes": ["C22", "K74"],
         "default_design": "COHORT_TTE",
@@ -114,7 +114,7 @@ KNOWN_DISEASE_OUTCOMES: List[Dict[str, Any]] = [
     {
         "id": "OUT_FEBRILE_SZ",
         "label": "惊厥诊断编码候选",
-        "short_label": "热性惊厥",
+        "short_label": "惊厥编码",
         "phecode": "345.3",
         "icd_prefixes": ["R56"],
         "default_design": "SCCS",
@@ -134,7 +134,7 @@ KNOWN_DISEASE_OUTCOMES: List[Dict[str, Any]] = [
     {
         "id": "OUT_URI",
         "label": "急性上呼吸道感染 (就医倾向参照)",
-        "short_label": "门诊上感",
+        "short_label": "上感编码",
         "phecode": "465.0",
         "icd_prefixes": ["J06"],
         "default_design": "COHORT_TTE",
@@ -143,7 +143,7 @@ KNOWN_DISEASE_OUTCOMES: List[Dict[str, Any]] = [
     },
     {
         "id": "OUT_MS",
-        "label": "多发性硬化与中枢脱髓鞘",
+        "label": "多发性硬化编码候选",
         "short_label": "多发硬化",
         "phecode": "335.0",
         "icd_prefixes": ["G35"],
@@ -209,17 +209,13 @@ def normalize_where_rules(filters: Optional[Dict[str, Any]]) -> Tuple[List[Dict[
     age_v = str(flt.get("age_group", "ALL")).upper()
     if age_v != "ALL" and "derived.age_years" not in existing_vids:
         if age_v == "0-17":
-            rules.append(
-                {"var_id": "derived.age_years", "op": "<=", "value": 17.9, "label": "<18岁青少年儿童"}
-            )
+            rules.append({"var_id": "derived.age_years", "op": "<", "value": 18, "label": "<18岁青少年儿童"})
         elif age_v == "18-59":
-            rules.append(
-                {
-                    "var_id": "derived.age_years",
-                    "op": "BETWEEN",
-                    "value": [18.0, 59.9],
-                    "label": "18–59岁成年",
-                }
+            rules.extend(
+                [
+                    {"var_id": "derived.age_years", "op": ">=", "value": 18, "label": "≥18岁"},
+                    {"var_id": "derived.age_years", "op": "<", "value": 60, "label": "<60岁"},
+                ]
             )
         elif age_v == "60+":
             rules.append({"var_id": "derived.age_years", "op": ">=", "value": 60.0, "label": "≥60岁老年"})
@@ -530,65 +526,8 @@ def _stratified_weighted_breslow_cox_ph(
     weights: np.ndarray,
     strata_arr: np.ndarray,
 ) -> Dict[str, Any]:
-    """
-    多中心按数据源分层的加权 Breslow Cox 比例风险回归 (Batch-Stratified Weighted Cox PH)：
-    允许 A/B/C 每个来源项目拥有各自独立的基线风险函数 h_{0s}(t)，对各中心偏似然求梯度与海森矩阵之和：
-    l(beta) = sum_{s in {A,B,C}} l_s(beta)，彻底消除不同医院/社区队列基线发病率差异引发的多中心辛普森悖论！
-    """
-    uniq_s = list(dict.fromkeys(strata_arr.tolist()))
-    if len(uniq_s) <= 1:
-        return _weighted_breslow_cox_ph(time_arr, event_arr, trt_arr, weights)
-
-    beta = 0.0
-    for _ in range(35):
-        grad_tot = 0.0
-        hess_tot = 0.0
-        for s_val in uniq_s:
-            m = strata_arr == s_val
-            if (
-                int(np.sum(event_arr[m])) < 2
-                or int(np.sum(trt_arr[m] == 1)) < 2
-                or int(np.sum(trt_arr[m] == 0)) < 2
-            ):
-                continue
-            t_s, e_s, x_s, w_s = time_arr[m], event_arr[m], trt_arr[m], weights[m]
-            order = np.argsort(-t_s)
-            t_ord, e_ord, x_ord, w_ord = t_s[order], e_s[order], x_s[order], w_s[order]
-            exp_bx = np.exp(np.clip(beta * x_ord, -15.0, 15.0))
-            w_exp = w_ord * exp_bx
-            s0 = np.cumsum(w_exp)
-            s1 = np.cumsum(w_exp * x_ord)
-            s2 = s1  # since x_ord in {0, 1}, x^2 == x
-            # Handle tied event times via group end index
-            ev_idx = np.where(e_ord == 1)[0]
-            for idx_e in ev_idx:
-                # find last index with same time
-                tie_end = idx_e
-                while tie_end + 1 < len(t_ord) and t_ord[tie_end + 1] == t_ord[idx_e]:
-                    tie_end += 1
-                denom = max(s0[tie_end], 1e-12)
-                mean_x = s1[tie_end] / denom
-                var_x = max(0.0, (s2[tie_end] / denom) - (mean_x**2))
-                grad_tot += w_ord[idx_e] * (x_ord[idx_e] - mean_x)
-                hess_tot += w_ord[idx_e] * var_x
-        if hess_tot <= 1e-10:
-            break
-        step = np.clip(grad_tot / hess_tot, -1.0, 1.0)
-        beta += float(step)
-        if abs(step) < 1e-6:
-            break
-
-    se = math.sqrt(1.0 / max(hess_tot, 1e-6))
-    hr = math.exp(beta)
-    ci = [round(math.exp(beta - 1.96 * se), 3), round(math.exp(beta + 1.96 * se), 3)]
-    p_val = float(2.0 * norm.sf(abs(beta / max(se, 1e-9))))
-    return {
-        "hr": round(hr, 3),
-        "log_rr": round(beta, 6),
-        "se_log_rr": round(se, 6),
-        "ci": ci,
-        "p_value": p_val,
-    }
+    """Common log HR, separate baseline hazards and person-level sandwich variance."""
+    return _weighted_breslow_cox_ph(time_arr, event_arr, trt_arr, weights, strata=strata_arr)
 
 
 def _match_psm_1to1(
@@ -606,6 +545,22 @@ def _parse_ymd_to_ord(s: str, default_ord: int) -> int:
         return datetime.strptime(s[:10], "%Y-%m-%d").toordinal()
     except ValueError:
         return default_ord
+
+
+def _age_at_index(birth_ord, index_ord):
+    """Fractional calendar age; Feb 29 anniversaries fall on Feb 28 in common years."""
+    birth = datetime.fromordinal(birth_ord)
+    index = datetime.fromordinal(index_ord)
+
+    def anniversary(year):
+        try:
+            return birth.replace(year=year)
+        except ValueError:
+            return birth.replace(year=year, day=28)
+
+    year = index.year - int(index < anniversary(index.year))
+    last = anniversary(year)
+    return year - birth.year + (index - last) / (anniversary(year + 1) - last)
 
 
 def _eval_rule_on_feature(val: Any, op: str, target: Any) -> bool:
@@ -793,9 +748,11 @@ def _finalize(result, snapshot, vaccine, outcome):
     result["limitations"] = [
         "探索性关联，需独立复核，不能作因果或监管结论",
         (
-            "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查"
+            "固定窗口，未调整年龄或季节变化。既往病史仅在可观察的洗脱期内核查。"
+            "需复核事件是否影响后续接种、观察终止或入组"
             if result["design_code"] == "SCCS"
-            else "按接种日期分布分配参照索引日，未建立逐日序贯风险集"
+            else "按接种日期分布分配参照索引日，未建立逐日序贯风险集。"
+            "参照组要求全库无目标接种记录，使用了索引日后的信息，可能存在选择偏倚"
         ),
     ]
     if result.get("omitted_covariates"):
@@ -990,8 +947,9 @@ def run_reproducible_stratified_analysis(
             f"FROM drug_exposure WHERE exposure_class='VACCINE' AND standard_code IN ({ph}) ORDER BY exposure_start_date ASC"
         )
         for pid_v, vdt_s, dose_s, free_s, corp_s, batch_s in cur.execute(v_sql, vcodes).fetchall():
-            if pid_v is None or not vdt_s or len(str(vdt_s)) < 10:
-                continue
+            if pid_v is None or not _parse_ymd_to_ord(str(vdt_s or ""), 0):
+                conn.close()
+                raise ValueError("目标疫苗记录缺少有效人员标识或接种日期，无法区分暴露与参照")
             v_ymd = str(vdt_s)[:10]
             exposed_any.add(int(pid_v))
             dose_days.setdefault(int(pid_v), set()).add(_parse_ymd_to_ord(v_ymd, 0))
@@ -1037,7 +995,7 @@ def run_reproducible_stratified_analysis(
             raise ValueError("观察期缺失、无效或起止倒置，须先复核数据")
         eff_s = max(obs_s, win_start_ord)
         eff_e = min(obs_e, win_end_ord)
-        if eff_e <= eff_s + 7:
+        if eff_e <= eff_s:
             continue
 
         if pid not in vax_map and (pid in exposed_any or design == "SCCS"):
@@ -1078,7 +1036,7 @@ def run_reproducible_stratified_analysis(
         if feat["_birth_ord"]:
             if idx_o < feat["_birth_ord"]:
                 continue
-            feat["derived.age_years"] = round((idx_o - feat["_birth_ord"]) / 365.25, 2)
+            feat["derived.age_years"] = _age_at_index(feat["_birth_ord"], idx_o)
         feat["derived.visit_count_raw"] = v_pre
         feat["derived.high_visit_utilization"] = 1 if v_pre >= 2 else 0
         feat["derived.concomitant_drug"] = 1 if d_pre >= 1 else 0
@@ -1122,7 +1080,7 @@ def run_reproducible_stratified_analysis(
     all_ev_by_pid: Dict[int, List[Tuple[int, str, str]]] = {}
     for pid_c, cdt_s, poa, sdom in cur.execute(ev_sql).fetchall():
         pid_i = int(pid_c)
-        if pid_i not in eligible_persons or not cdt_s or len(str(cdt_s)) < 10:
+        if pid_i not in eligible_persons:
             continue
         sdom_str = str(sdom)
         skip_dom = False
@@ -1135,8 +1093,10 @@ def run_reproducible_stratified_analysis(
         if skip_dom:
             continue
         c_ord = _parse_ymd_to_ord(str(cdt_s), 0)
-        if c_ord > 0:
-            all_ev_by_pid.setdefault(pid_i, []).append((c_ord, str(cdt_s)[:10], str(poa)))
+        if not c_ord:
+            conn.close()
+            raise ValueError("符合条件的目标结局日期缺失或无效，无法确定病史与风险窗")
+        all_ev_by_pid.setdefault(pid_i, []).append((c_ord, str(cdt_s)[:10], str(poa)))
 
     nc_like = " OR ".join(f"icd10_code LIKE '{p[0]}%'" for p in NEGATIVE_CONTROL_PREFIXES)
     nc_rows = cur.execute(
@@ -1159,8 +1119,9 @@ def run_reproducible_stratified_analysis(
             continue
 
         evs = sorted(all_ev_by_pid.get(pid, []), key=lambda x: x[0])
+        obs_start = _parse_ymd_to_ord(feat["obs_start_ymd"], 0)
         has_history = any(
-            idx_ord - washout_days <= eo <= (idx_ord - 15 if design == "SCCS" else idx_ord)
+            max(obs_start, idx_ord - washout_days) <= eo <= (idx_ord - 15 if design == "SCCS" else idx_ord)
             for eo, _, poa in evs
         )
         if has_history:
@@ -1173,7 +1134,7 @@ def run_reproducible_stratified_analysis(
         if design == "SCCS" and any(-63 <= dt - idx_ord <= 63 and dt != idx_ord for dt in dose_days[pid]):
             n_overlap += 1
             continue
-        if design == "SCCS" and idx_ord - _parse_ymd_to_ord(feat["obs_start_ymd"], 0) < washout_days:
+        if design == "SCCS" and idx_ord - obs_start < washout_days:
             n_partial_history += 1
         if end_cap <= idx_ord:
             continue
@@ -1265,33 +1226,45 @@ def run_reproducible_stratified_analysis(
         r[0]: (r[1], r[2], min(eligible_persons[r[0]][2], r[2] + followup_days)) for r in clean_records
     }
     nc_by_pfx = {}
+    invalid_controls = set()
     for pfx, pid_n, cdt_n in nc_rows:
         pid_n = int(pid_n)
         if pid_n not in pid_to_trt:
             continue
         _, start, end = pid_to_trt[pid_n]
         day = _parse_ymd_to_ord(str(cdt_n), 0)
+        if not day:
+            invalid_controls.add(pfx)
+            continue
+        if design == "SCCS" and not (1 <= day - start <= 7 or 22 <= day - start <= 63):
+            continue
         if start < day <= end:
             times = nc_by_pfx.setdefault(str(pfx), {})
+            if design == "SCCS" and pid_n in times and times[pid_n] != day:
+                invalid_controls.add(pfx)
             times[pid_n] = min(times.get(pid_n, day), day)
     nc_estimates = []
 
     def fit_controls(weights=None):
         for pfx, name in NEGATIVE_CONTROL_PREFIXES:
             times = nc_by_pfx.get(pfx, {})
-            if len(times) < 10 or any(icd.startswith(pfx) for icd in icds):
+            if (
+                pfx in invalid_controls
+                or len(times) < 2 * k_anonymity
+                or any(icd.startswith(pfx) or pfx.startswith(icd) for icd in icds)
+            ):
                 continue
             if design == "SCCS":
                 offsets = [day - pid_to_trt[pid][1] for pid, day in times.items()]
                 c1 = sum(1 <= d <= 7 for d in offsets)
                 c0 = sum(22 <= d <= 63 for d in offsets)
-                if min(c1, c0) < 5:
+                if min(c1, c0) < k_anonymity:
                     continue
                 lr = math.log(6 * c1 / c0)
                 se = math.sqrt(1 / c1 + 1 / c0)
             else:
                 y = np.array([int(r[0] in times) for r in clean_records])
-                if min(y[trt_arr == arm].sum() for arm in (0, 1)) < 5:
+                if min(y[trt_arr == arm].sum() for arm in (0, 1)) < k_anonymity:
                     continue
                 ts = np.array(
                     [times.get(r[0], pid_to_trt[r[0]][2]) - r[2] for r in clean_records], dtype=float
@@ -1349,7 +1322,6 @@ def run_reproducible_stratified_analysis(
         vm_np = np.array(vax_months, dtype=int) if vax_months else np.zeros(0, dtype=int)
         n_r1 = int(((off_np >= 1) & (off_np <= 7)).sum())
         n_ctrl = int(((off_np >= 22) & (off_np <= 63)).sum())
-        pwr = compute_power_and_mdrr(max(n_r1, 1.0), max(n_ctrl, 1.0), alpha=0.05, target_power=0.80)
 
         if recurrent:
             raise ValueError("主比较窗口内同一人有多个事件日，请先复核独立事件定义或更换分析设计")
@@ -1361,7 +1333,7 @@ def run_reproducible_stratified_analysis(
                 dataset_name,
                 vaccine_spec,
                 outcome_spec,
-                "自身对照病例系列分析 (SCCS)",
+                "自身对照风险区间分析 (SCRI)",
                 "SCCS",
                 filter_summary,
                 normalized_filters_out,
@@ -1373,11 +1345,10 @@ def run_reproducible_stratified_analysis(
                 random_seed,
                 n_r1,
                 n_ctrl,
-                pwr,
-                nc_estimates,
                 snapshot,
             )
 
+        pwr = compute_power_and_mdrr(n_r1, n_ctrl, alpha=0.05, target_power=0.80)
         fit_controls()
         sccs_fit = _fit_sccs_conditional_poisson_with_season(off_np, vm_np)
         p17 = sccs_fit["primary_1_7d"]
@@ -1414,22 +1385,26 @@ def run_reproducible_stratified_analysis(
         nd = cal_bundle["null_distribution"]
 
         p0_binom = 7.0 / 49.0
-        sorted_months = sorted(monthly_buckets.keys()) or [
-            "2025-01",
-            "2025-02",
-            "2025-03",
-            "2025-04",
-            "2025-05",
-            "2025-06",
-        ]
+        # Adjacent cumulative looks disclose monthly counts by differencing.
+        # Never expose a sparse trajectory through an LLR, alert date or CV.
+        disclose_series = not any(
+            0 < count < k_anonymity
+            for risk, total in monthly_buckets.values()
+            for count in (risk, total - risk)
+        )
+        sorted_months = sorted(monthly_buckets) if disclose_series else []
         cum_tot_list, running_t = [], 0
         for m in sorted_months:
             running_t += monthly_buckets.get(m, [0, 0])[1]
             cum_tot_list.append(running_t)
-        cv_exact = solve_exact_maxsprt_cv(cum_tot_list, p0=p0_binom, alpha=0.05, min_events=3)
+        cv_exact = (
+            solve_exact_maxsprt_cv(cum_tot_list, p0=p0_binom, alpha=0.05, min_events=3)
+            if disclose_series
+            else None
+        )
         cum_r, cum_t = 0, 0
         seq_points = []
-        first_alert_month = "未越界"
+        first_alert_month = "未越界" if disclose_series else None
         for m in sorted_months:
             dr, dt_m = monthly_buckets.get(m, [0, 0])
             cum_r += dr
@@ -1450,6 +1425,11 @@ def run_reproducible_stratified_analysis(
                 }
             )
 
+        sequence_note = (
+            f"回顾性 MaxSPRT 临界值 {cv_exact:.4f}（首次越界月份为{first_alert_month}）"
+            if disclose_series
+            else "月度计数未满足披露阈值，不展示序贯检验"
+        )
         estimators_table = [
             {
                 "method_id": "SCCS_BUFFER",
@@ -1494,7 +1474,7 @@ def run_reproducible_stratified_analysis(
                 "ci": alt["ci_calibrated"],
                 "se_log": round(math.sqrt(p17["se_log_rr"] ** 2 + (nd["sigma_sys"] or 0) ** 2), 4),
                 "p_value": alt["p_calibrated"],
-                "events_info": f"E-Value = {cal0['e_value_point']}",
+                "events_info": "负对照经验校准，仅用作敏感性分析",
             },
         ]
 
@@ -1562,7 +1542,7 @@ def run_reproducible_stratified_analysis(
                 "icd_prefixes": icds,
             },
             "design_code": "SCCS",
-            "design_label": "自身对照病例系列分析 (SCCS 固定窗口)",
+            "design_label": "自身对照风险区间分析 (SCRI 固定窗口)",
             "effect_metric_name": "RI",
             "filters": normalized_filters_out,
             "filter_summary": filter_summary,
@@ -1588,14 +1568,14 @@ def run_reproducible_stratified_analysis(
             "workflow_steps": _build_transparent_steps(
                 vaccine_spec,
                 outcome_spec,
-                "自身对照病例系列分析 (SCCS)",
+                "自身对照风险区间分析 (SCRI)",
                 filter_summary,
                 washout_days,
                 attrition_steps,
-                f"核心风险窗 [1,7]d RI = {p17['ri']:.3f}，MaxSPRT 临界值 cv = {cv_exact}（首次越界：{first_alert_month}）",
+                f"核心风险窗 [1,7]d RI = {p17['ri']:.3f}，{sequence_note}",
                 cal_bundle.get("reason")
-                or f"系统误差 EASE = {nd['ease']:.4f}，校准 RI = {alt['rr_calibrated']:.3f}，E-Value = {cal0['e_value_point']}",
-                result_sha256,
+                or f"系统误差 EASE = {nd['ease']:.4f}，校准 RI = {alt['rr_calibrated']:.3f}",
+                cal_bundle["available"],
             ),
             "reproducibility": {
                 "input_data_sha256": input_data_sha256,
@@ -1605,9 +1585,9 @@ def run_reproducible_stratified_analysis(
                 "attrition_steps": attrition_steps,
                 "intermediate_statistics": {
                     "n_vaccinated_cohort": n_vax,
-                    "window_buffer_m14_m1d_events": mask_small_cell(pbuf["raw_n"]),
+                    "window_buffer_m14_m1d_events": mask_small_cell(pbuf["raw_n"], k_anonymity),
                     "window_risk_1_7d_events": mask_small_cell(n_r1),
-                    "window_risk_8_21d_events": mask_small_cell(p821["raw_n"]),
+                    "window_risk_8_21d_events": mask_small_cell(p821["raw_n"], k_anonymity),
                     "window_control_22_63d_events": mask_small_cell(n_ctrl),
                     "raw_log_ri_1_7d": p17["log_rr"],
                     "raw_se_log_ri": p17["se_log_rr"],
@@ -1624,9 +1604,13 @@ def run_reproducible_stratified_analysis(
     # ==================== 分支 B：动态多协变量目标试验模拟队列设计 (COHORT_TTE) ====================
     e1_raw = int(np.sum(ev_arr[trt_arr == 1]))
     e0_raw = int(np.sum(ev_arr[trt_arr == 0]))
-    pwr = compute_power_and_mdrr(max(e1_raw, 1.0), max(e0_raw, 1.0), alpha=0.05, target_power=0.80)
+    pwr = (
+        compute_power_and_mdrr(e1_raw, e0_raw, alpha=0.05, target_power=0.80)
+        if min(e1_raw, e0_raw) >= k_anonymity
+        else None
+    )
 
-    if min(e1_raw, e0_raw) < k_anonymity or pwr["mdrr_harm_upper"] > 4.5 or n_vax < 10 or n_unvax < 15:
+    if pwr is None or pwr["mdrr_harm_upper"] > 4.5 or n_vax < 10 or n_unvax < 15:
         return _pack_insufficient_power_result(
             run_id,
             ts_str,
@@ -1646,8 +1630,6 @@ def run_reproducible_stratified_analysis(
             random_seed,
             e1_raw,
             e0_raw,
-            pwr,
-            nc_estimates,
             snapshot,
         )
 
@@ -1661,7 +1643,11 @@ def run_reproducible_stratified_analysis(
                 missing_covariates.add(vid)
                 return None
             if vid == "person.gender_source_value":
-                vals.append(1.0 if str(v) in ("1", "M", "MALE") else 0.0)
+                code = str(v).strip().upper()
+                if code not in ("1", "M", "MALE", "2", "F", "FEMALE"):
+                    missing_covariates.add(vid)
+                    return None
+                vals.append(float(code in ("1", "M", "MALE")))
             elif vid == "person.domicile_type":
                 vals.append(1.0 if str(v) == "1" else 0.0)
             else:
@@ -1707,7 +1693,9 @@ def run_reproducible_stratified_analysis(
     # 检测当前数据集是否为 A+B+C 多项目合并数据集 (`ext.batch_source` 含 >=2 个来源批次)
     batch_labels_arr = np.array([str(r[6].get("ext.batch_source") or "SINGLE_SOURCE") for r in clean_records])
     uniq_batches = list(dict.fromkeys(batch_labels_arr.tolist()))
-    is_multi_batch = len(uniq_batches) >= 2 and "SINGLE_SOURCE" not in uniq_batches
+    if len(uniq_batches) > 1 and "SINGLE_SOURCE" in uniq_batches:
+        raise ValueError("多来源队列存在缺失的分层标签，请先核实数据来源")
+    is_multi_batch = len(uniq_batches) >= 2
 
     # 若为多源合并数据集，自动在倾向评分模型中加入来源中心固定效应指标，防止跨中心招募比例差异造成混杂
     ps_cols_with_batch = list(active_X_cols)
@@ -1771,12 +1759,16 @@ def run_reproducible_stratified_analysis(
         per_site_ests = []
         for b_name in uniq_batches:
             bm = batch_labels_arr == b_name
-            if (
-                int(np.sum(ev_arr[bm])) >= 4
-                and int(np.sum(trt_arr[bm] == 1)) >= 5
-                and int(np.sum(trt_arr[bm] == 0)) >= 5
+            if all(
+                int(np.sum(bm & (trt_arr == arm) & (ev_arr == event))) >= k_anonymity
+                for arm in (0, 1)
+                for event in (0, 1)
             ):
-                s_cox = _weighted_breslow_cox_ph(fu_arr[bm], ev_arr[bm], trt_arr[bm], sw_iptw[bm])
+                try:
+                    s_cox = _weighted_breslow_cox_ph(fu_arr[bm], ev_arr[bm], trt_arr[bm], sw_iptw[bm])
+                except ValueError:
+                    # The common coefficient may be estimable despite separation at one site.
+                    continue
                 per_site_ests.append(
                     {
                         "dataset_id": b_name,
@@ -1821,12 +1813,12 @@ def run_reproducible_stratified_analysis(
     estimators_table = [
         {
             "method_id": "CRUDE_IRR",
-            "method_label": "未调整粗发生率比 (Crude Poisson IRR)",
+            "method_label": "粗发生率比（个体稳健方差）",
             "estimate": est_crude["rr"],
             "ci": est_crude["ci"],
             "se_log": est_crude["se_log_rr"],
             "p_value": est_crude["p_value"],
-            "events_info": f"接种 {est_crude['events_vax']} / 对照 {est_crude['events_unvax']} 例 (RD {est_crude['rd_per_1000py']}/千人年)",
+            "events_info": f"接种 {est_crude['events_vax']} / 对照 {est_crude['events_unvax']} 例 (发生率差 {est_crude['rd_per_1000py']:.2f}/千人年)",
         },
         {
             "method_id": "PSM_1TO1",
@@ -1835,11 +1827,11 @@ def run_reproducible_stratified_analysis(
             "ci": est_psm["ci"],
             "se_log": est_psm["se_log_rr"],
             "p_value": est_psm["p_value"],
-            "events_info": f"RD {est_psm['rd_per_1000py']}/千人年",
+            "events_info": f"发生率差 {est_psm['rd_per_1000py']:.2f}/千人年" if est_psm["rr"] else "",
         },
         {
             "method_id": "SIPTW_POISSON",
-            "method_label": f"稳定化逆概率加权发生率模型 (sIPTW IRR · {len(active_X_cols)}项协变量)",
+            "method_label": f"加权发生率比（个体稳健方差）(sIPTW IRR · {len(active_X_cols)}项协变量)",
             "estimate": est_iptw_pois["rr"],
             "ci": est_iptw_pois["ci"],
             "se_log": est_iptw_pois["se_log_rr"],
@@ -1848,12 +1840,13 @@ def run_reproducible_stratified_analysis(
         },
         {
             "method_id": "SIPTW_BRESLOW_COX",
-            "method_label": "稳定化逆概率加权 Cox 模型 (校准前 HR)",
+            "method_label": ("按来源分层的" if is_multi_batch else "")
+            + "稳定化逆概率加权 Cox 模型 (校准前 HR)",
             "estimate": est_cox["hr"],
             "ci": est_cox["ci"],
             "se_log": est_cox["se_log_rr"],
             "p_value": est_cox["p_value"],
-            "events_info": "精确离散时间 Breslow 偏似然",
+            "events_info": "Breslow 近似处理并列事件，固定权重个体稳健方差",
         },
         {
             "method_id": "CALIBRATED_PRIMARY",
@@ -1862,7 +1855,7 @@ def run_reproducible_stratified_analysis(
             "ci": alt["ci_calibrated"],
             "se_log": round(math.sqrt(est_cox["se_log_rr"] ** 2 + (nd["sigma_sys"] or 0) ** 2), 4),
             "p_value": alt["p_calibrated"],
-            "events_info": f"EASE = {nd['ease']} · E-Value = {cal0['e_value_point']}",
+            "events_info": f"EASE = {nd['ease']}",
         },
     ]
 
@@ -1915,6 +1908,8 @@ def run_reproducible_stratified_analysis(
     diag = cohort_diagnostics(
         fu_arr, ev_arr, trt_arr, sw_iptw, ps, fit_diag, est_cox, followup_days, k_anonymity
     )
+    if is_multi_batch:
+        diag["ph"] = {"p": None, "reason": "分层模型未实施分层比例风险检验。"}
     diag.update(dropped=dropped, missing=missing)
     tte_out = {
         "method_trace": diag,
@@ -1936,7 +1931,8 @@ def run_reproducible_stratified_analysis(
             "icd_prefixes": icds,
         },
         "design_code": "COHORT_TTE",
-        "design_label": f"探索性观察队列研究 (sIPTW Cox PH · 动态控制 {len(active_X_cols)} 项协变量)",
+        "design_label": ("按来源分层的" if is_multi_batch else "")
+        + f"探索性观察队列研究 (sIPTW Cox PH · 纳入 {len(active_X_cols)} 项协变量)",
         "effect_metric_name": "HR",
         "filters": normalized_filters_out,
         "filter_summary": filter_summary,
@@ -1953,7 +1949,7 @@ def run_reproducible_stratified_analysis(
         "max_smd_post": max_smd_post,
         "evidence_grade": grade,
         "direction": direction,
-        "headline": f"{vaccine_spec['label']} × {outcome_spec['label']}（{filter_summary}）：探索性未校准风险比 HR = {cal0['rr_calibrated']:.3f} (95% CI {cal0['ci_calibrated'][0]:.3f}–{cal0['ci_calibrated'][1]:.3f}, P = {cal0['p_calibrated']:.4g})",
+        "headline": f"{vaccine_spec['label']} × {outcome_spec['label']}（{filter_summary}）：探索性未校准瞬时风险比 HR = {cal0['rr_calibrated']:.3f} (95% CI {cal0['ci_calibrated'][0]:.3f}–{cal0['ci_calibrated'][1]:.3f}, P = {cal0['p_calibrated']:.4g})",
         "estimators": estimators_table,
         "covariate_balance": cov_balance,
         "unadjusted_imbalanced_vars": unadjusted_imbalanced,
@@ -1966,10 +1962,10 @@ def run_reproducible_stratified_analysis(
             filter_summary,
             washout_days,
             attrition_steps,
-            f"已调协变量最大 |SMD| = {max_smd_post:.4f}，原始 Cox HR = {est_cox['hr']:.3f} (SE = {est_cox['se_log_rr']:.4f})",
+            f"已调协变量最大 |SMD| = {max_smd_post:.4f}，加权 Cox HR = {est_cox['hr']:.3f} (SE[log HR] = {est_cox['se_log_rr']:.4f})",
             cal_bundle.get("reason")
-            or f"系统误差 EASE = {nd['ease']:.4f}，校准 HR = {alt['rr_calibrated']:.3f}，E-Value = {cal0['e_value_point']}",
-            result_sha256,
+            or f"系统误差 EASE = {nd['ease']:.4f}，校准 HR = {alt['rr_calibrated']:.3f}",
+            cal_bundle["available"],
         ),
         "reproducibility": {
             "input_data_sha256": input_data_sha256,
@@ -2166,7 +2162,7 @@ def _build_transparent_steps(
     attrition_steps: List[Dict[str, Any]],
     model_detail: str,
     cal_detail: str,
-    result_sha256: str,
+    calibration_available: bool,
 ) -> List[Dict[str, str]]:
     return [
         {
@@ -2177,20 +2173,20 @@ def _build_transparent_steps(
         },
         {
             "step_no": "步骤 2",
-            "title": "多维动态纳排与样本把握度核查",
+            "title": "纳排与事件数核查",
             "status": "已完成",
             "detail": f"{filter_summary} · 净纳入 {attrition_steps[-1]['count']:,} 人",
         },
         {
             "step_no": "步骤 3",
-            "title": "动态协变量参数估计与残余混杂扫描",
+            "title": "效应估计与模型诊断",
             "status": "已完成",
             "detail": model_detail,
         },
         {
             "step_no": "步骤 4",
             "title": "阴性对照系统偏倚校准与敏感度分析",
-            "status": "已完成",
+            "status": "已完成" if calibration_available else "未实施",
             "detail": cal_detail,
         },
         {
@@ -2221,15 +2217,14 @@ def _pack_insufficient_power_result(
     random_seed: int,
     e1_raw: int,
     e0_raw: int,
-    pwr: Dict[str, Any],
-    nc_estimates: List[Dict[str, Any]],
     snapshot: str,
 ) -> Dict[str, Any]:
+    k = filters["k_anonymity"]
+    counts = f"{mask_small_cell(e1_raw, k)} vs {mask_small_cell(e0_raw, k)}"
     core_numbers = {
         "design_code": design_code,
         "insufficient_power": True,
         "n_clean": attrition_steps[-1]["count"],
-        "mdrr_harm": pwr["mdrr_harm_upper"],
     }
     result_sha256 = hashlib.sha256(json.dumps(core_numbers, sort_keys=True).encode()).hexdigest()
     ins_out = {
@@ -2262,10 +2257,10 @@ def _pack_insufficient_power_result(
         "raw_ci": None,
         "e_value": None,
         "ease": None,
-        "mdrr": pwr["mdrr_harm_upper"],
+        "mdrr": None,
         "evidence_grade": "样本、有效事件或完整观察期不足，未推断",
         "direction": "INSUFFICIENT_POWER",
-        "headline": f"{vaccine_spec['label']} × {outcome_spec['label']}（{filter_summary}）：有效事件数 ({mask_small_cell(e1_raw)} vs {mask_small_cell(e0_raw)}) 未满足预设分析条件 (MDRR = {pwr['mdrr_harm_upper']})，判定为样本把握度不足",
+        "headline": f"{vaccine_spec['label']} × {outcome_spec['label']}（{filter_summary}）：有效事件数 ({counts})，未满足预设分析条件，未估计效应",
         "estimators": [],
         "covariate_balance": [],
         "unadjusted_imbalanced_vars": [],
@@ -2280,15 +2275,15 @@ def _pack_insufficient_power_result(
             },
             {
                 "step_no": "步骤 2",
-                "title": "多维动态纳排与样本把握度核查",
-                "status": "把握度拦截",
-                "detail": f"事件数 {mask_small_cell(e1_raw)} vs {mask_small_cell(e0_raw)}，MDRR 上限 = {pwr['mdrr_harm_upper']}",
+                "title": "纳排与可估计性核查",
+                "status": "未满足预设要求",
+                "detail": f"事件数 {counts}，样本、有效事件或完整观察期未达到预设要求",
             },
             {
                 "step_no": "步骤 3",
                 "title": "统计模型参数估计与均衡诊断",
                 "status": "已跳过",
-                "detail": "遵循预设生物统计规范，稀有低把握度样本不强行做显著性推断",
+                "detail": "遵循预设生物统计规范，本次不做显著性推断",
             },
             {
                 "step_no": "步骤 4",
@@ -2304,12 +2299,8 @@ def _pack_insufficient_power_result(
             "executed_sql": executed_sql,
             "attrition_steps": attrition_steps,
             "intermediate_statistics": {
-                "events_exposed_masked": mask_small_cell(e1_raw),
-                "events_control_masked": mask_small_cell(e0_raw),
-                "mdrr_harm_80pct_power": pwr["mdrr_harm_upper"],
-                "mdrr_protective_80pct_power": pwr["mdrr_protective_lower"],
-                "alpha_two_sided": 0.05,
-                "target_power": 0.80,
+                "events_exposed_masked": mask_small_cell(e1_raw, k),
+                "events_control_masked": mask_small_cell(e0_raw, k),
             },
             "repro_python_script": "",
         },

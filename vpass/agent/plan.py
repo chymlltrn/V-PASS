@@ -1,6 +1,7 @@
 """Study design drives the estimand. Storage format only affects decoding."""
 
-import csv, io, math, re, json, hashlib, zipfile, warnings
+import csv, io, math, re, json, hashlib, zipfile, unicodedata
+from copy import deepcopy
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -235,7 +236,13 @@ def load(payload, fmt):
         raise ValueError("无法无损读取表格，请核对格式、字段名、列数和编码。Excel 需单表且无公式。") from ex
 
 
-UNSUPPORTED = r"复杂抽样|加权调查|竞争风险|(?<!非)匹配病例|多状态|中介分析|复发时间|因果效应|预测模型|多中心聚类|病例交叉|嵌套病例|自身对照|有序多分类|纵向二分类|cluster|survey|competing risks|matched case"
+UNSUPPORTED = (
+    r"复杂抽样|加权调查|调查权重|竞争风险|竞争事件|多状态|中介分析|复发时间|因果效应|预测模型|"
+    r"聚类抽样|多中心聚类|病例交叉|嵌套病例|巢式病例|自身对照|自我对照|(?<![a-z])(?:sccs|scri)(?![a-z])|"
+    r"有序多分类|时变暴露|时间依赖暴露|"
+    r"左截断|区间删失|左删失|复发事件生存|cluster|survey|competing risk|nested case|case[- ]?crossover|"
+    r"self[- ]controlled|time[- ](?:varying|dependent) exposure|left[- ]truncat|interval[- ]censor"
+)
 SOURCE_NOTES = {
     "mimic": "复核患者、住院与 ICU 记录的层级及测量相对入组的时间。不得直接用住院号假定个体独立。",
     "eicu": "时间多为 ICU 相对分钟。核对医院内聚类、再入科记录以及随访结局的可得性。",
@@ -251,27 +258,72 @@ def origin_notes(source):
     )
 
 
-def candidates(question, df=None):
-    q = question.lower()
-    if re.search(UNSUPPORTED, q) or (re.search("重复测量|纵向", q) and re.search("二分类|binary|阳性", q)):
-        return []
-    if "非匹配病例" in q or "病例对照" in q or "case-control" in q:
-        return ["case_control"]
-    if re.search("配对|前后|paired", q):
-        return ["paired_binary"] if re.search("二分类|阳性|binary", q) else ["paired", "paired_binary"]
-    if re.search("纵向|重复测量|轨迹|斜率|gee", q):
+def _intent(question):
+    """Separate unspecified questions from incompatible or unsupported designs."""
+    original = unicodedata.normalize("NFKC", question)
+    q = re.sub(r"[‐‑–—]", "-", original.casefold())
+    q = re.sub(r"(?:非|未|不)(?:匹配|配对)|\b(?:unmatched|unpaired)\b", "", q)
+    q = re.sub(r"(?:无|没有|不存在|未发生)删失|\bno censoring\b", "", q)
+
+    def has(pattern):
+        return bool(re.search(pattern, q))
+
+    if has(UNSUPPORTED):
+        raise ValueError("问题涉及未支持的设计，须先完成专项方法评估")
+    case = has(r"病例[- ]?对照|case[- ]?control")
+    paired = has(r"配对|前后|成对|前测.*后测|\bpaired\b|before[- ]and[- ]after|pre[- ]post|mcnemar")
+    if has(r"匹配|配比|\bmatched\b|matching|(?<![无非])条件\s*(?:logistic|逻辑回归)") or (case and paired):
+        raise ValueError("匹配或配对病例对照需按匹配集分析，不能使用普通非匹配模型")
+    repeated = has(r"纵向|重复测量|轨迹|斜率|longitudinal|repeated measures|(?<![a-z])gee(?![a-z])")
+    binary = has(r"二分类|二值|二元|阳性|binary|dichotomous|mcnemar")
+    continuous = has(r"均数|平均值|连续结局|连续型结局|均值|continuous outcome|mean difference")
+    if (repeated and binary) or (binary and continuous):
+        raise ValueError("结局与设计有冲突或为未支持的纵向二分类，请核对时间点和目标效应")
+
+    cohort = has(r"队列|cohort")
+    risks = has(r"累积发病|累积风险|相对危险度|相对风险|risk ratio|relative risk|(?<![a-z])rr(?![a-z])")
+    cross = has(r"横断面|患病率|cross[- ]sectional|prevalence ratio|(?<![a-z])pr(?![a-z])")
+    survival = has(r"生存|删失|cox|至事件|time[- ]to[- ]event|survival|hazard ratio|(?<![a-z])hr(?![a-z])")
+    rate = has(
+        r"人时|人年|人月|人日|发生率比|发病率比|person[- ](?:time|years?)|rate ratio|(?<![a-z])irr(?![a-z])"
+    )
+    odds = has(r"比值比|优势比|odds ratio|logistic") or bool(
+        re.search(r"(?<![A-Za-z])OR(?![A-Za-z])", original)
+    )
+    if paired and odds:
+        if continuous:
+            raise ValueError("连续配对差值与配对 OR 的结局类型不一致")
+        binary = True
+    if odds and not (case or paired):
+        raise ValueError("需明确优势比的抽样设计，不能从 OR 直接推定病例对照")
+    if sum([case, risks, cross, survival, rate, paired, repeated]) > 1 or (
+        (cohort and (case or cross)) or (continuous and (case or risks or survival or rate))
+    ):
+        raise ValueError("问题包含多个设计或效应目标，请分开拟定方案")
+    if paired:
+        return ["paired_binary"] if binary else ["paired"] if continuous else ["paired", "paired_binary"]
+    if repeated:
         return ["panel"]
-    if re.search("生存|删失|cox|至事件|风险比hr", q):
+    if case:
+        return ["case_control"]
+    if survival:
         return ["survival"]
-    if re.search("人时|人年|发生率比|irr", q):
+    if rate:
         return ["rate"]
-    if re.search("均数|平均值|连续结局|均值", q):
+    if continuous:
         return ["continuous"]
-    if re.search("横断面|患病率", q):
+    if cross:
         return ["cross"]
-    if re.search("队列|累积发病|累积风险", q):
+    if risks or cohort:
         return ["cohort"]
     return []
+
+
+def candidates(question, df=None):
+    try:
+        return _intent(question)
+    except ValueError:
+        return []
 
 
 def profile(df, q=""):
@@ -309,11 +361,8 @@ def selection(df, spec):
     q = spec.get("question", "")
     if not isinstance(q, str) or len(q) > 180:
         raise ValueError("问题描述过长")
-    if re.search(UNSUPPORTED, q.lower()) or (
-        re.search("重复测量|纵向", q) and re.search("二分类|binary|阳性", q)
-    ):
-        raise ValueError("问题涉及未支持的设计，须先完成专项方法评估")
-    if candidates(q) and design not in candidates(q):
+    intent = _intent(q)
+    if intent and design not in intent:
         raise ValueError("问题与设计不一致，请明确目标后重新提交")
     source = spec.get("source", "local")
     if not isinstance(source, str) or source not in SOURCES:
@@ -355,13 +404,25 @@ def selection(df, spec):
     if not isinstance(codes, dict) or not set(codes) <= set(cols) or m["id"] in codes:
         raise ValueError("缺失编码须逐字段提供")
     for role, col in zip(list(x.columns)[1:], cols[1:]):
+        markers = []
         if col in codes:
             if not isinstance(codes[col], list) or len(codes[col]) > 32:
                 raise ValueError("特殊编码格式不正确")
-            x[role] = x[role].mask(x[role].astype(str).isin([str(i) for i in codes[col]]))
+            for marker in codes[col]:
+                if type(marker) not in (int, float, str) or len(str(marker)) > 96:
+                    raise ValueError("缺失编码须为单个数值或文本")
+                if isinstance(marker, float) and not math.isfinite(marker):
+                    raise ValueError("数值缺失编码须为有限数")
+                markers.append(str(marker).strip())
+            x[role] = x[role].mask(x[role].astype(str).str.strip().isin(markers))
         a = pd.to_numeric(x[role], errors="coerce")
         if (x[role].notna() & a.isna()).any() or np.isinf(a).any():
             raise ValueError("存在无效数值或特殊编码，须先核定数据字典")
+        # Excel, Stata and Parquet may represent -9 as -9.0. Numeric study
+        # fields use numeric equality after removing any literal sentinels.
+        if markers:
+            numbers = pd.to_numeric(pd.Series(markers, dtype=str), errors="coerce").dropna()
+            a = a.mask(a.isin(numbers))
         x[role] = a.astype(float)
     if "wave" in x and x.wave.isna().any() or x.duplicated(key).any():
         raise ValueError("重复的个体或个体时点键，请复核分析单位，禁止自动去重")
@@ -390,6 +451,20 @@ def selection(df, spec):
     clean = x.dropna().reset_index(drop=True)
     if len(clean) < 30 or clean.id.nunique() < 15:
         raise ValueError("样本量低于本模块演练门槛")
+    if design in ("continuous", "paired", "panel") and clean.y.isin([0, 1]).all():
+        raise ValueError("结局只有 0/1，不可按连续结局分析。请确认二分类设计和效应尺度")
+    if design.startswith("paired") and (
+        set(clean.wave) != {0.0, 1.0} or (clean.groupby("id").size() != 2).any()
+    ):
+        raise ValueError("配对设计要求每人恰好有 0 和 1 两期")
+    if design == "panel":
+        per = clean.groupby("id")
+        if (per.size() < 2).any() or (per.x.nunique() != 1).any():
+            raise ValueError("每人至少两次观察且暴露在个体内须固定")
+        if min(clean.loc[clean.x == k, "id"].nunique() for k in (0, 1)) < 20:
+            raise ValueError("纵向组别至少需 20 个独立个体")
+        if len(set(clean.wave[clean.x == 0]).intersection(clean.wave[clean.x == 1])) < 2:
+            raise ValueError("组间缺少至少两个共同时间点")
     return clean, dict(
         rows=len(x),
         people=x.id.nunique(),
@@ -422,12 +497,18 @@ def references(design, base=kb.BASE):
     return out
 
 
-def plan(payload, fmt, spec, base=kb.BASE):
-    data = load(payload, fmt)
-    frame, flow = selection(data, spec)
+def rule_for(spec):
     rule = routes()[spec["design"]]
     if spec.get("adjust") and spec["design"] == "continuous":
         rule["method"] = "线性回归 · HC3 稳健标准误"
+    return rule
+
+
+def plan(payload, fmt, spec, base=kb.BASE):
+    spec = deepcopy(spec)
+    data = load(payload, fmt)
+    frame, flow = selection(data, spec)
+    rule = rule_for(spec)
     if any(r in frame and min((frame[r] == i).sum() for i in (0, 1)) < 10 for r in ["x"]):
         raise ValueError("两组都至少需要 10 人次")
     origin = spec.get("source", "local")

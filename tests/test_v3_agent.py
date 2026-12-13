@@ -136,9 +136,15 @@ class Methods(unittest.TestCase):
             compute(b + b"\n", plan(b, "csv", s))
 
     def test_no_snippet_in_mcp(self):
-        x = VPassMCPServer().handle_jsonrpc(
+        server = VPassMCPServer()
+        server.handle_jsonrpc(dict(jsonrpc="2.0", id=0, method="initialize", params={
+            "protocolVersion":"2025-11-25", "clientInfo":{"name":"test","version":"1"}, "capabilities":{}
+        }))
+        server.handle_jsonrpc(dict(jsonrpc="2.0", method="notifications/initialized"))
+        x = server.handle_jsonrpc(
             dict(
-                id=1, method="tools/call", params=dict(name="suggest_method", arguments={"query": "病例对照"})
+                jsonrpc="2.0", id=1, method="tools/call",
+                params=dict(name="suggest_method", arguments={"query": "病例对照"})
             )
         )
         self.assertIn("OR", str(x))

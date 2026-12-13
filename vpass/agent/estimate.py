@@ -7,7 +7,7 @@ import statsmodels.api as sm
 from statsmodels.duration.hazard_regression import PHReg
 from vpass.stats.protocol import exact_window, ph_diagnostic
 from vpass.stats.tte_suite import _weighted_breslow_cox_ph
-from .plan import source_hash, load, selection, env, digest
+from .plan import source_hash, load, selection, env, rule_for
 
 
 def need(ok, why):
@@ -41,14 +41,35 @@ def matrix(a, cols):
         v = a[col].to_numpy()
         need(np.std(v) > 1e-10, "调整项为常量")
         if len(np.unique(v)) == 2:
-            for group in (0, 1):
-                counts = np.unique(v[a.x == group], return_counts=True)[1]
-                need(len(counts) == 2 and min(counts) >= 5, "二值调整项存在稀疏组合或无共同支撑")
+            # A person with many visits still counts once within a cell.
+            support = a.groupby(["x", col]).id.nunique()
+            need(len(support) == 4 and support.min() >= 5, "二值调整项存在稀疏组合或无共同支撑")
+        else:
+            left, right = v[a.x == 0], v[a.x == 1]
+            need(
+                left.size and right.size and min(left.max(), right.max()) >= max(left.min(), right.min()),
+                "调整项在两组中取值范围完全不重叠，停止外推",
+            )
         space.append((v - v.mean()) / v.std())
     X = np.column_stack([np.ones(len(a)), *space])
     need(np.linalg.matrix_rank(X) == X.shape[1] and np.linalg.cond(X) < 1e6, "调整矩阵奇异或共线性过强")
     need(len(a) >= 10 * X.shape[1], "估计参数相对于样本过多")
     return X
+
+
+def crude_variance(design, a, groups):
+    """Independent scalar check for log-ratios from a two-group HC0 GLM."""
+    if design == "case_control":
+        return sum(1 / events + 1 / (total - events) for events, total in groups)
+    if design == "rate":
+        # Fixed offset: influence for log(rate_g) is (y_i - rate_g * t_i) / events_g.
+        variance = 0.0
+        for k, (events, person_time) in zip((1, 0), groups):
+            subset = a[a.x == k]
+            residual = subset.y.to_numpy() - events / person_time * subset.offset.to_numpy()
+            variance += np.square(residual / events).sum()
+        return variance
+    return sum(1 / events - 1 / total for events, total in groups)
 
 
 def compute(payload, p):
@@ -60,6 +81,7 @@ def compute(payload, p):
     d = s["design"]
     rule = p["rule"]
     a, flow = selection(load(payload, p["format"]), s)
+    need(rule == rule_for(s), "协议的研究设计、模型或效应尺度不一致")
     need(flow == p["flow"], "纳排结果不一致")
     cols = [c for c in a if c.startswith("z")]
     y = a.y.to_numpy()
@@ -76,7 +98,6 @@ def compute(payload, p):
     if s.get("source", "local") != "local":
         warnings_out.append("来源标签由分析员指定，需核验数据版本、提取清单、抽样设计、原始编码和分析单位。")
     if d.startswith("paired"):
-        need(set(a.wave) == {0.0, 1.0} and (a.groupby("id").size() == 2).all(), "每人必须恰好有 0、1 两期")
         pairs = a.pivot(index="id", columns="wave", values="y")
         b = pairs[0].to_numpy()
         f = pairs[1].to_numpy()
@@ -127,7 +148,6 @@ def compute(payload, p):
                 text = f"事件 {v.sum():.0f}，人时 {sub.offset.sum():.6g}，每千单位人时 {1000*v.sum()/sub.offset.sum():.5g}"
             elif d == "panel":
                 n = sub.id.nunique()
-                need(n >= 20, "纵向组别至少需 20 个独立个体")
                 text = f"共 {len(sub)} 次记录，{describe(v)}"
             else:
                 text = describe(v)
@@ -178,12 +198,7 @@ def compute(payload, p):
                 if ph["p"] < 0.05:
                     warnings_out.append("发现时间趋势，整体 HR 可能掩盖时变关联。")
         elif d == "panel":
-            per = a.groupby("id")
-            need(
-                (per.size() >= 2).all() and per.x.nunique().max() == 1, "每人至少两次观察且暴露在个体内须固定"
-            )
             t = a.wave.to_numpy()
-            need(len(set(t[z == 0]).intersection(t[z == 1])) >= 2, "组间缺少至少两个共同时间点")
             tc = t - t.mean()
             G = np.column_stack((X, tc, z * tc))
             need(np.linalg.matrix_rank(G) == G.shape[1] and np.linalg.cond(G) < 1e6, "时间交互不可识别")
@@ -237,7 +252,14 @@ def compute(payload, p):
             ]
             if not cols:
                 need(np.isclose(out["estimate"], crude, rtol=1e-6), "原始分母与模型不一致")
-                checks.append("直接计算的未调整比值与模型估计一致。")
+                var = crude_variance(d, a, event_groups)
+                need(np.isclose(out["se"] ** 2, var, rtol=1e-6, atol=1e-15), "分组方差与 HC0 模型不一致")
+                formula = {
+                    "case_control": "四格计数倒数之和",
+                    "rate": "逐组计算 Σ(事件数ᵢ − 组内率 × 人时ᵢ)² / 组内事件总数²，再合计",
+                }.get(d, "逐组计算 1 / 事件数 − 1 / 人数，再合计")
+                steps.append(f"独立复核 log 效应的 HC0 方差为 {var:.7g}。{formula}。")
+                checks.append("未调整比值及其对数方差均与分组公式一致。")
             if d in ("cohort", "cross"):
                 extra.append(f"未调整比例差为 {100*(u/m-v/n):+.3f} 个百分点。")
                 if fit.fittedvalues.max() > 1 + 1e-7:

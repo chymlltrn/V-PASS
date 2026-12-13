@@ -1,6 +1,12 @@
 # V-PASS V3.2 · 疫苗人群研究工作台
 
-**本地研究原型　｜　3.2.0　｜　2026 年 12 月 13 日**
+**本地研究原型　｜　3.2.1　｜　2026 年 12 月 14 日**
+
+[后端复盘与配置](BACKEND_REVIEW.md)　·　[50 项合成场景评分](validation/agent_benchmark.json)　·　[15 万人规模验证](validation/scale.json)
+
+本地服务的“识别研究条件”会生成待确认草案。可输入“流感疫苗与心脑血管事件”，再输入“改为女性，65至80岁，优先疾控报告”点“追加条件”。同一浏览器标签页可在 24 小时内恢复最近的草案。清除草案不删除已提交的研究。静态网页只展示合成案例。
+
+升级会改变统计代码和技能指纹。复核升级前签发的项目，请保留原始工作区与匹配的[旧版代码](https://github.com/chymlltrn/V-PASS/tree/f80de83404243921adb5a82f58c9a78c3ca8c2a0)和依赖。
 
 ## 直接在 GitHub 上协作
 
@@ -106,7 +112,7 @@ python -B -m vpass.cli serve --mode research --port 8774 --open
 - 推荐主列为 `pid,sex,birth_date,obs_start,obs_end,vaccine_code,exposure_date,dose,IF_EFFEC,icd10_code,condition_date`。人员键应使用授权的假名键。按人重复的行要求基线一致，并先去重接种与诊断事件，防止多对多连接重复计数。对照者无目标接种记录时留空。不得填造接种日期。
 - 性别使用 1 或 2。日期示例为 `2025-01-01`、`20250101` 或 `20250101120000`。出生日期泛化到出生年，精细年龄特别是婴幼儿月份不能据此判定。疫苗有效性字段 1 为有效，2 为无效，0 或未确认值待核查。整列缺失时标注记录接种，无法确认均为有效接种。
 - 质检状态 `BLOCKED` 阻断分析，`WARN` 需要人工复核。结果因缺少合格参照、事件过少、未能调整或披露受限而被隐藏时，禁止签发。源库或字段映射更改后应重新立项。
-- 保留了简化的 OMOP 参照分析表。公卫与住院明细入库前需独立定义人员关联、诊断粒度、入院病情、死亡、失访、剂次与暴露策略。外部 DSN、原始 SQLite 上传、任意 SQL 和公网模型均未开放。
+- 保留了简化的 OMOP 参照分析表。公卫与住院明细入库前需独立定义人员关联、诊断粒度、入院病情、死亡、失访、剂次与暴露策略。外部 DSN、原始 SQLite 上传、任意 SQL 均未开放。研究模式禁用内置公网模型适配器。模型默认关闭，合成演练的可选连接见[后端配置](BACKEND_REVIEW.md)。
 
 ### 从十几万候选字段选列
 
@@ -138,6 +144,7 @@ python -B -m vpass.cli baseline --mode research --input people.parquet --events 
 
 ```powershell
 python -B -m unittest discover -s tests -v
+python -B tools/score_agent.py
 python -B tools/check_overview.py
 python -B tools/check_restart.py
 python -B tools/benchmark.py

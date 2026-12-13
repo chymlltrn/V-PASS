@@ -181,7 +181,9 @@ button.cell:hover,button.cell[aria-pressed=true]{background:#123f55;color:#fff;b
 <div id="upload" hidden><label for="file">导入已授权的最小化数据</label><input id="file" type="file" accept=".csv,.parquet,.xlsx"><button class="full" id="ingest">导入并检查质量</button></div>
 <div id="form" hidden>
 <label for="query">研究问题</label><input id="query" maxlength="180" placeholder="流感疫苗与心脑血管事件">
-<button id="plan" class="full">识别研究条件</button><p class="muted" id="hint">仅提取支持的条件，请核对下方协议。</p>
+<button id="plan" class="full">识别研究条件</button>
+<div class="row" id="memory" hidden><button id="follow">追加条件</button><button id="resume">恢复草案</button><button id="forget">清除草案</button></div>
+<p class="muted" id="hint" aria-live="polite">仅保存结构化草案 24 小时。识别会新建草案，追加可输入“改为女性，优先疾控报告”。</p>
 <label for="vx">疫苗</label><select id="vx"></select>
 <label for="ox">结局</label><select id="ox"></select><p class="muted" id="design"></p>
 <details open><summary>人群与时间范围</summary><div class="two"><div><label for="min">最低年龄</label><input type="number" min="0" max="120" id="min" placeholder="不限"></div>
@@ -192,7 +194,7 @@ button.cell:hover,button.cell[aria-pressed=true]{background:#123f55;color:#fff;b
 <button class="main full" id="submit" disabled>冻结快照并提交协议</button></div></section>
 <section id="dir" hidden><h3>项目字段目录</h3><p class="muted">检索已建索引的元数据。结果仅供选列，需核对来源与时点。</p><input id="term" placeholder="字段、中文名或别名"><button class="full" id="find">检索候选变量</button><div id="hits"></div></section>
 <section id="archive" hidden></section><section id="ledger" hidden></section></aside>
-<article id="result"></article></main><div class="end">V-PASS 3.2.0　·　离线研究原型　|　代码与数据版本绑定　|　仅供方法验证</div></div>
+<article id="result"></article></main><div class="end">V-PASS 3.2.1　·　离线研究原型　|　代码与数据版本绑定　|　仅供方法验证</div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText" hidden>
  <div id="light"></div>
  <section id="tip"><i id="pointer"></i>
@@ -251,6 +253,7 @@ function display(j){
  let html='<section><div class="row"><span class="kicker">'+(DEMO?'SYNTHETIC STUDY':'STUDY '+e(j.id.slice(0,8)))+'</span><span class="tag">'+(DEMO?'合成示例 · 已重算':e(stages[j.stage]))+'</span></div><h2 class="sp">'+e(p.vaccine.label)+' 与 '+e(p.outcome.label)+'</h2><p class="muted">'+e(design(f.design))+'　/　'+e(p.dataset.label)+'</p>';
  if(!DEMO&&j.stage!=='REJECTED')html+='<div class="steps">'+['协议提交','审核计算','复核签发'].map((a,i)=>'<span class="'+(idx>=i?'ok':'')+'">'+(idx>=i?'● ':'○ ')+a+'</span>').join('<i></i>')+'</div>';
  html+='<details class="sep" '+(!DEMO&&!signed?'open':'')+'><summary>研究协议与变量</summary><p>疫苗编码　'+e(p.vaccine.codes.join(' / '))+'</p><p>结局前缀　'+e(p.outcome.icd_prefixes.join(' / '))+'</p><p>'+e(filters.join(' · '))+'</p><p>随访设置　'+e(f.followup_days)+' 天　洗脱期设置　'+e(f.washout_days)+' 天</p><p>调整变量　'+e(f.adjustment_covariates.join('、')||'无')+'</p><p>质量状态　'+e(p.quality)+'　随机种子　'+e(p.random_seed)+'</p><p>'+e(p.notices.join('。'))+'</p></details>';
+ if(p.tool_route)html+='<details class="sep"><summary>技能与复核依据 · '+e(p.tool_route.effect)+'</summary><p>'+e(p.tool_route.primary)+'</p><p>'+e(p.tool_route.assumptions)+'</p>'+(p.planning?'<p>草案 '+e(p.planning.revision)+' · '+e(p.planning.transport)+' · '+e(p.planning.advice.provider)+' / '+e(p.planning.advice.status)+' · 优先复核 '+e(p.planning.advice.priority)+'</p>':'')+p.tool_route.skills.map(x=>hashrow(x.name+'　'+x.version,x.sha256)).join('')+'</details>';
  if(p.batch)html+='<div class="batchBack"><button id="toBatch">交叉分析 · '+e(p.batch.id.slice(0,8))+' →</button>　'+p.batch.index+' / '+p.batch.size+'</div>'+adjustLine(j.multiplicity)+(j.reason?'<p class="notice">'+e(j.reason)+'</p>':'');
  if(canVote)html+='<div class="flex sep"><button id="approve" class="main">'+(first?'协议通过并计算':'重算一致后签发')+'</button><button id="reject">驳回</button></div>';
  else if(!DEMO&&idx<2)html+='<p class="brief">请由'+(first?'协议审核员':'结果签发员')+'核对后操作。</p>';
@@ -297,7 +300,13 @@ async function historyList(id){
  const d=$('ds').value;
  jobs=d?await api('history/runs?dataset_id='+encodeURIComponent(d)):[];await audit();list(id)
 }
-function reset(){for(const id of ['start','end','min','max','vx','ox'])$(id).value='';$('sex').value='ALL';syncSex();$('submit').disabled=true;$('design').textContent='';show('adjust',false)}
+let draft=null,pointer=null,formSnapshot='';
+const draftKey=()=> 'vpass.draft.'+cat.dataset.id+'.'+cat.source_sha;
+function remember(v){
+ pointer=v;show('memory',!!v);
+ try{if(v)sessionStorage.setItem(draftKey(),JSON.stringify(v));else sessionStorage.removeItem(draftKey())}catch{}
+}
+function reset(){draft=null;$('hint').textContent=pointer?'追加只沿用上次识别的草案，不含手工表单改动。':'识别后可追加条件、恢复或清除草案。仅保存结构化条件 24 小时。';for(const id of ['start','end','min','max','vx','ox'])$(id).value='';$('sex').value='ALL';syncSex();$('submit').disabled=true;$('design').textContent='';show('adjust',false)}
 function syncSex(){
  const field=$('cov').querySelector('input[value="person.gender_source_value"]');
  const fixed=$('sex').value!=='ALL';
@@ -315,6 +324,7 @@ function selection(){
  show('adjust',o?.default_design==='COHORT_TTE');$('submit').disabled=!cat.allowed||!o||!$('vx').value
 }
 async function loadData(id){
+ pointer=null;show('memory',false);
  const d=$('ds').value;cat=null;jobs=[];active=null;show('form',false);show('archive',false);show('ledger',false);$('result').innerHTML='';$('quality').textContent='';$('query').value='';$('hits').innerHTML='';reset();
  if(d){
   cat=await api('phenome/catalog?dataset_id='+encodeURIComponent(d));
@@ -322,6 +332,7 @@ async function loadData(id){
   $('vx').innerHTML=opt('','选择疫苗')+cat.vaccines.map(x=>opt(x.id,x.label)).join('');
   $('ox').innerHTML=opt('','选择结局')+cat.outcomes.map(x=>opt(x.id,x.label+(x.present?'':' · 未记录'),!x.present)).join('');
   $('cov').innerHTML=cat.variables.filter(x=>x.adjust).map(x=>'<label><input type="checkbox" value="'+e(x.id)+'" '+(x.default_adjust?'checked':'')+'> '+e(x.name)+'</label>').join('');
+  if(role==='analyst')try{remember(JSON.parse(sessionStorage.getItem(draftKey())));reset()}catch{}
   show('form',role==='analyst')
  }
  await historyList(id)
@@ -842,15 +853,48 @@ $('login').onclick=()=>task(async()=>{token=$('token').value.trim();$('token').v
 $('ds').onchange=()=>task(()=>loadData());$('reload').onclick=()=>task(()=>boot($('ds').value,active?.id));
 $('vx').onchange=$('ox').onchange=selection;
 $('query').oninput=reset;
-$('plan').onclick=()=>task(async()=>{
- reset();const p=await api('plan',{query:$('query').value});
- if(!cat.vaccines.some(x=>x.id===p.vaccine_id)||!cat.outcomes.some(x=>x.present&&x.id===p.outcome_id))throw Error('当前数据源未记录指定疫苗或结局，请核对数据源。');
- $('vx').value=p.vaccine_id;$('ox').value=p.outcome_id;$('sex').value=p.filters.sex||'ALL';$('min').value=p.filters.min_age??'';$('hint').textContent=p.notice;selection();return '已填入候选条件。请核对每个字段，确认后再提交。'
+function proposal(){
+ const filters={sex:$('sex').value,min_age:$('min').value,max_age:$('max').value,date_start:$('start').value,date_end:$('end').value,adjustment_covariates:$('adjust').hidden?[]:Array.from($('cov').querySelectorAll('input:checked'),x=>x.value)};
+ return {dataset_id:cat.dataset.id,source_sha:cat.source_sha,vaccine_id:$('vx').value,outcome_id:$('ox').value,filters}
+}
+function applyDraft(d){
+ if(d.dataset_id!==cat.dataset.id||d.source_sha!==cat.source_sha)throw Error('数据已变化，请重新规划。');
+ const p=d.intent,f=p.filters;
+ remember({context_id:d.context_id,revision:d.revision});
+ $('vx').value=p.vaccine_id;$('ox').value=p.outcome_id;$('sex').value=f.sex||'ALL';
+ for(const [i,key] of Object.entries({min:'min_age',max:'max_age',start:'date_start',end:'date_end'}))$(i).value=f[key]??'';
+ selection();
+ for(const el of $('cov').querySelectorAll('input'))if(!el.disabled)el.checked=d.adjustment_covariates.includes(el.value);
+ draft=d;formSnapshot=JSON.stringify(proposal());
+ const label={all:'综合报告',technical:'统计技术报告',cdc:'疾控报告',policy:'决策简报'}[p.audience];
+ const status=d.advice.status==='applied'?'模型建议':d.advice.status==='offline'?'离线规则':'模型未启用或异常，使用规则';
+ $('hint').textContent='草案 '+d.revision+' · '+d.route.effect+' · '+label+' · '+status+' '+d.advice.priority+'。'+(d.submitted?'已提交此版本，请追加新条件。':'请核对下方全部字段和组合编码。手工改动将按表单独立提交。');
+ if(d.submitted)$('submit').disabled=true;
+ $('query').value='';
+ return '已载入草案。请核对疫苗、结局、观察期、人群与调整变量。'
+}
+function planStudy(follow){
+ return task(async()=>{
+  reset();
+  const d=await api('agent/plan',{dataset_id:cat.dataset.id,source_sha:cat.source_sha,query:$('query').value,...(follow?pointer:{})});
+  return applyDraft(d)
+ })
+}
+$('plan').onclick=()=>planStudy(false);
+$('follow').onclick=()=>planStudy(true);
+$('resume').onclick=()=>task(async()=>{reset();$('query').value='';return applyDraft(await api('agent/resume',pointer))});
+$('forget').onclick=()=>task(async()=>{
+ try{await api('agent/forget',pointer)}catch(err){
+  if(err.message.includes('已过期')){remember(null);reset();$('query').value='';return '草案不可用，已清除本页记录。'}
+  throw err
+ }
+ remember(null);reset();$('query').value='';return '已清除本草案，已提交的研究记录不受影响。'
 });
 $('submit').onclick=()=>task(async()=>{
- const f={sex:$('sex').value,min_age:$('min').value,max_age:$('max').value,date_start:$('start').value,date_end:$('end').value,adjustment_covariates:$('adjust').hidden?[]:Array.from($('cov').querySelectorAll('input:checked')).map(x=>x.value)};
- const j=await api('workflow/run',{dataset_id:cat.dataset.id,source_sha:cat.source_sha,vaccine_id:$('vx').value,outcome_id:$('ox').value,filters:f});
- await historyList(j.id);return '协议已冻结，等待审核。'
+ const body=proposal(),useDraft=draft&&formSnapshot===JSON.stringify(body);
+ const j=useDraft?await api('agent/submit',{...pointer,binding:draft.binding}):await api('workflow/run',body);
+ $('submit').disabled=true;
+ await historyList(j.id);return (useDraft?'草案':'表单')+'已冻结，等待审核。'
 });
 $('ingest').onclick=()=>task(async()=>{
  const f=$('file').files[0];if(!f||f.size>96*1024**2)throw Error('请先选择 96 MiB 以内的文件，超限请在本地投影字段。');

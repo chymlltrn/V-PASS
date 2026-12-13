@@ -43,7 +43,7 @@ for oid, label in zip(
     (
         "心肌梗死或脑梗死编码",
         "流感诊断编码",
-        "肝脏恶性肿瘤或肝硬化编码",
+        "肝或肝内胆管恶性肿瘤、肝纤维化或肝硬化编码",
         "肠套叠编码",
         "惊厥编码",
         "蜂窝织炎编码",
@@ -108,6 +108,9 @@ def environment():
         for ext in ("*.py", "*.yaml", "*.html", "*.css", "*.js")
         for p in base.rglob(ext)
     }
+    sources.update(
+        {p.relative_to(base).as_posix(): sha(p) for p in (base / "skills_library").glob("*/SKILL.md")}
+    )
     return dict(
         version=__version__,
         code=digest(sources),
@@ -120,35 +123,10 @@ def environment():
 
 
 def resolve_query(query):
-    q = query.lower().strip()
-    if not q or len(q) > 180:
-        raise ValueError("请提供一个疫苗与一个结局，不含个案信息")
+    from vpass.runtime.intent import parse
 
-    def one(options, key):
-        ids = [i for i, s in options.items() if any(w.lower() in q for w in ALIASES[i] + tuple(s[key]))]
-        if len(ids) != 1:
-            raise ValueError("研究对象不明确或尚未收录。请在目录中分别确认一个疫苗与一个结局。")
-        return ids[0]
-
-    v = one(VACCINES, "codes")
-    o = one(OUTCOMES, "icd_prefixes")
-    rules = {}
-    m = re.search(r"(?:≥|>=|满)\s*(\d{1,3})\s*岁?", q) or re.search(r"(\d{1,3})\s*岁(?:及以上|以上)", q)
-    if m:
-        rules["min_age"] = int(m[1])
-    if "女性" in q and "男性" in q:
-        raise ValueError("存在多个性别条件，请改用结构化协议")
-    if "女性" in q:
-        rules["sex"] = "2"
-    if "男性" in q:
-        rules["sex"] = "1"
-    if any(x in q for x in ("未接种者以外", "排除", "不含", "非流感", "不包括", "不要", "以外", "不接种")):
-        raise ValueError("存在否定或排除条件，请改用结构化协议")
     return dict(
-        vaccine_id=v,
-        outcome_id=o,
-        filters=rules,
-        notice="仅识别疫苗、结局、最低年龄和性别。其余条件须在协议中核对，未列出的条件不会执行。",
+        **parse(query), notice="请核对实际编码、年龄、性别、日期和调整变量。仅按确认后的结构化协议执行。"
     )
 
 
@@ -203,6 +181,8 @@ def validated_filters(raw, o, available):
         or set(cov) - set(available)
     ):
         raise ValueError("协变量缺失、重复或无法参与调整")
+    if f.get("sex", "ALL") != "ALL":
+        cov = [a for a in cov if a != "person.gender_source_value"]
     if design == "COHORT_TTE" and not cov:
         raise ValueError("未确认任何可用基线变量")
     return dict(
@@ -540,7 +520,7 @@ class StudyService:
             cat = self.catalog(did)
             return self._propose(db, path, ds, cat, vid, oid, filters, source_sha)
 
-    def _propose(self, db, path, ds, cat, vid, oid, filters, source_sha, batch=None):
+    def _propose(self, db, path, ds, cat, vid, oid, filters, source_sha, batch=None, planning=None):
         role = "analyst"
         did = ds["id"]
         if not cat["allowed"]:
@@ -556,7 +536,13 @@ class StudyService:
         flt = validated_filters(filters, o, [x["id"] for x in cat["variables"] if x["adjust"]])
         if self.mode == "demo":
             v["target_cohort_hint"] = VACCINES[vid]["target_cohort_hint"]
+        from vpass.skills_library.registry import route_study
+
+        route = route_study(vid, oid)
+        if route["design"] != flt["design"]:
+            raise Conflict("技能路由与分析设计不一致")
         p = dict(
+            tool_route=route,
             dataset=ds,
             data_sha256=cat["source_sha"],
             vaccine=v,
@@ -573,6 +559,11 @@ class StudyService:
             row = next(d for d in self.manager._read_reg()["datasets"] if d["dataset_id"] == did)
             p["source_mapping_sha256"] = digest(row["source_mapping"])
             p["uploaded_file_sha256"] = (self.sources / (did + ".sha256")).read_text("ascii")
+        if planning is not None:
+            if planning["route_sha256"] != digest(route):
+                raise Conflict("计划中的技能已变化")
+            p["planning"] = planning
+            p["plan"]["rules"].sort(key=lambda rule: rule["id"] != planning["advice"]["priority"])
         if batch is not None:
             p["batch"] = batch
         snap = self.snapshot(p)
@@ -604,6 +595,10 @@ class StudyService:
         p = j["protocol"]
         if digest(p) != j["protocol_sha256"] or p["environment"] != environment() or p["mode"] != self.mode:
             raise Conflict("协议、代码或环境已变更，需重新立项")
+        from vpass.skills_library.registry import route_study
+
+        if p["tool_route"] != route_study(p["vaccine"]["id"], p["outcome"]["id"]):
+            raise Conflict("技能指纹或计划已改变")
         path = self.snapshot(p)
         if not path.exists() or sha(path) != p["data_sha256"]:
             raise Conflict("冻结数据内容已变化")
@@ -675,6 +670,8 @@ class StudyService:
             return self.save(db, j, role, "REVIEWED" if first else "REPLAYED_AND_SIGNED")
 
     def verify(self, role, jid):
+        if role not in ROLES:
+            raise PermissionError()
         self.integrity()
         with self.txn() as db:
             j = self.read(db, jid)
@@ -708,6 +705,16 @@ class StudyService:
             mode=self.mode,
         )
         html = render_brief(rr, aud)
+        planning = j["protocol"].get("planning")
+        if planning:
+            from html import escape
+            from vpass.llm.gateway import AUDIENCES
+
+            audience = planning["audience"]
+            link = {"policy": "decision", "cdc": "cdc", "technical": "technical"}.get(audience)
+            lead = f'<a href="#{link}">{AUDIENCES[audience]}</a> · ' if link else ""
+            check = escape(j["protocol"]["plan"]["rules"][0]["check"])
+            html = html.replace("<body>", f"<body><p>{lead}优先复核　{check}</p>", 1)
         if self.mode == "demo":
             html = html.replace(
                 "<body>",

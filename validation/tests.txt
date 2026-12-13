@@ -1,3 +1,44 @@
+test_no_untrusted_network (test_adviser.Contracts.test_no_untrusted_network) ... ok
+test_providers (test_adviser.Contracts.test_providers) ... ok
+test_rejects_unsafe_completion (test_adviser.Contracts.test_rejects_unsafe_completion) ... ok
+test_unavailable_fallback (test_adviser.Contracts.test_unavailable_fallback) ... ok
+test_expiry_and_tamper (test_harness.Memory.test_expiry_and_tamper) ... ok
+test_http_permissions (test_harness.Memory.test_http_permissions) ... ok
+test_resume_scope_forget (test_harness.Memory.test_resume_scope_forget) ... ok
+test_signed_replay (test_harness.Memory.test_signed_replay) ... ok
+test_stale_source_and_confirmation (test_harness.Memory.test_stale_source_and_confirmation) ... ok
+test_stdio_crosscheck (test_harness.Memory.test_stdio_crosscheck) ... ok
+test_does_not_drop_constraints (test_harness.Questions.test_does_not_drop_constraints) ... ok
+test_followups (test_harness.Questions.test_followups) ... ok
+test_adjustment_without_support (test_method_audit.DesignAudit.test_adjustment_without_support) ... ok
+test_bilingual_designs (test_method_audit.DesignAudit.test_bilingual_designs) ... ok
+test_binary_outcome_cannot_produce_mean_or_slope (test_method_audit.DesignAudit.test_binary_outcome_cannot_produce_mean_or_slope) ... ok
+test_frozen_protocol_and_rule_binding (test_method_audit.DesignAudit.test_frozen_protocol_and_rule_binding) ... ok
+test_panel_checks_subject_not_row_counts (test_method_audit.DesignAudit.test_panel_checks_subject_not_row_counts) ... ok
+test_special_codes_are_numeric_across_formats (test_method_audit.DesignAudit.test_special_codes_are_numeric_across_formats) ... ok
+test_unsupported_is_distinct_from_unspecified_question (test_method_audit.DesignAudit.test_unsupported_is_distinct_from_unspecified_question) ... ok
+test_closed_form_four_cell_inference (test_method_audit.IndependentInference.test_closed_form_four_cell_inference) ... ok
+test_rate_hc0_by_derivative_of_weighted_log_rates (test_method_audit.IndependentInference.test_rate_hc0_by_derivative_of_weighted_log_rates) ... ok
+Team access, release, ingestion, simulated review and replay OK
+test_account_and_research_flow (test_team.TeamTests.test_account_and_research_flow) ... ok
+test_catalog_contains_no_private_fields (test_team.TeamTests.test_catalog_contains_no_private_fields) ... ok
+test_google_drive_folder_link_only (test_team.TeamTests.test_google_drive_folder_link_only) ... ok
+test_library_updates_separate_from_data_and_base (test_team.TeamTests.test_library_updates_separate_from_data_and_base) ... ok
+test_no_unreadable_notes (test_team.TeamTests.test_no_unreadable_notes) ... ok
+test_storage_guard (test_team.TeamTests.test_storage_guard) ... ok
+test_text_pdf_and_image_only_failure (test_team.TeamTests.test_text_pdf_and_image_only_failure) ... ok
+test_update_collision_history_and_changed_bytes (test_team.TeamTests.test_update_collision_history_and_changed_bytes) ... ok
+test_all_registered_pairs_have_only_reviewable_plans (test_tool_audit.Catalog.test_all_registered_pairs_have_only_reviewable_plans) ... ok
+test_custom_document_isolation (test_tool_audit.Catalog.test_custom_document_isolation) ... ok
+test_matching_and_mutation (test_tool_audit.Catalog.test_matching_and_mutation) ... ok
+test_supported_vs_reference (test_tool_audit.Catalog.test_supported_vs_reference) ... ok
+test_legacy_lifecycle (test_tool_audit.Transport.test_legacy_lifecycle) ... ok
+test_modern_discovery (test_tool_audit.Transport.test_modern_discovery) ... ok
+test_no_private_kb_or_untrusted_instructions (test_tool_audit.Transport.test_no_private_kb_or_untrusted_instructions) ... ok
+test_protocol_errors_and_tool_errors (test_tool_audit.Transport.test_protocol_errors_and_tool_errors) ... ok
+test_real_host_routes_without_shell (test_tool_audit.Transport.test_real_host_routes_without_shell) ... ok
+test_stubbed_unexpected_response_rejected (test_tool_audit.Transport.test_stubbed_unexpected_response_rejected) ... ok
+test_utf8_stdio_recovery_and_frame_limit (test_tool_audit.Transport.test_utf8_stdio_recovery_and_frame_limit) ... ok
 test_duplicate_same_day_is_one_contributor (test_v21_methods.MethodChecks.test_duplicate_same_day_is_one_contributor) ... ok
 test_exact_ri_against_inverted_binomial_and_tail_sum (test_v21_methods.MethodChecks.test_exact_ri_against_inverted_binomial_and_tail_sum) ... ok
 test_flow_does_not_expose_small_differences (test_v21_methods.MethodChecks.test_flow_does_not_expose_small_differences) ... ok
@@ -74,9 +115,18 @@ test_protocol_holds (test_v3_agent.Methods.test_protocol_holds) ... ok
 test_same_binary_different_design (test_v3_agent.Methods.test_same_binary_different_design) ... ok
 test_cross_database_comparison (test_v3_agent.MultiStudy.test_cross_database_comparison) ... ok
 test_question_mismatch (test_v3_agent.MultiStudy.test_question_mismatch) ... ok
+test_rate_variance_drops_unmatched_and_respects_weight_scale (test_vaccine_audit.RateAudit.test_rate_variance_drops_unmatched_and_respects_weight_scale) ... ok
+test_small_strata_and_person_sandwich (test_vaccine_audit.StratifiedBreslowAudit.test_small_strata_and_person_sandwich) ... ok
+test_invalid_exposure_date_stops_misclassification (test_vaccine_audit.VaccineAudit.test_invalid_exposure_date_stops_misclassification) ... ok
+test_invalid_outcome_date_stops_estimation (test_vaccine_audit.VaccineAudit.test_invalid_outcome_date_stops_estimation) ... ok
+test_scri_history_only_while_observed (test_vaccine_audit.VaccineAudit.test_scri_history_only_while_observed) ... ok
+test_short_complete_cohort_and_calendar_age (test_vaccine_audit.VaccineAudit.test_short_complete_cohort_and_calendar_age) ... ok
+test_sparse_month_is_not_revealed_by_cumulative_statistics (test_vaccine_audit.VaccineAudit.test_sparse_month_is_not_revealed_by_cumulative_statistics) ... ok
+test_sparse_suppression_respects_selected_threshold (test_vaccine_audit.VaccineAudit.test_sparse_suppression_respects_selected_threshold) ... ok
+test_window_endpoints_and_exact_interval (test_vaccine_audit.VaccineAudit.test_window_endpoints_and_exact_interval) ... ok
 
 ----------------------------------------------------------------------
-Ran 76 tests in 29.376s
+Ran 125 tests in 52.479s
 
 OK
-Verified d4c058c37e195656d74fafd542949d47627e341364c69e162f9156afeda65f02
+Verified 990e5b75a814a18fca772448b257ac799b25d01c56a3476a3cf2079ea169c34e
