@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方法工作台 · V-PASS 3</title>
+<style>
+:root{--bg:#f2f6f6;--ink:#14384b;--dim:#53707b;--line:#d3e2e2;--sea:#006b60;--pale:#e7f6f1}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.7 'Microsoft YaHei',sans-serif}
+header{background:#123d4a;color:white}header a,header small{color:#c6e5e1}main,.top{width:min(1230px,94%);margin:auto}.top,.row,.tools,.switch{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top,.row{justify-content:space-between}.top{padding:14px 0}.brand{font-size:20px;font-weight:bold}.k,.tag{font-size:12px;font-weight:bold;color:var(--sea);letter-spacing:.9px}.tag{padding:4px 9px;background:var(--pale);border-radius:6px}a{color:var(--sea);font-weight:600;text-decoration:none}
+h1,h2,h3,p{margin:0 0 9px}h1{font-size:27px;line-height:1.4}h2{font-size:18px}h3{font-size:16px}small,.dim{font-size:13px;color:var(--dim)}section{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 10px #12435406;margin:14px 0;padding:20px;min-width:0}aside,article,div{min-width:0}main{padding:25px 0 48px}input,select,button,textarea,.btn{font:inherit;color:inherit;background:white;padding:8px 12px;border:1px solid #bcd0d1;border-radius:8px;max-width:100%}button,.btn{font-weight:600;cursor:pointer}.btn{display:inline-block}button:hover,.btn:hover{border-color:var(--sea);color:var(--sea)}button:disabled{opacity:.55;cursor:wait}.on,button.on:hover,.btn.on:hover{background:var(--sea);color:white;border-color:var(--sea)}input,select,textarea{width:100%}input[type=checkbox]{width:auto}.tools>*{flex:auto}.tools button,.tools .btn{flex:none}.tools input,.tools select{width:auto;min-width:130px}.wide{width:100%}label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}.grid{display:grid;grid-template-columns:minmax(295px,35%) 1fr;gap:18px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}#notice,.warn{background:#fff5e3;border:1px solid #f3ddb7;color:#754810;padding:10px 16px;border-radius:9px;margin:12px 0}#notice{position:sticky;top:5px;z-index:4}.hint,.metric{background:#ecf7f4;color:#174f4c;padding:14px;border-left:3px solid #0c8074;margin:12px 0;border-radius:6px}.metric b{font-size:26px;display:block}.rule{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.line{display:block;width:100%;margin:7px 0;text-align:left;padding:13px;font-weight:500}.line b{display:block}.selected{background:var(--pale);border-color:var(--sea)}.wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:9px 8px;border-bottom:1px solid var(--line)}th{background:#edf5f5}td{min-width:78px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/2 inherit}p,small,div,td,button{overflow-wrap:anywhere}.switch{padding:10px 0;border-bottom:1px solid var(--line)}.switch button{padding:8px 18px}.chips button{margin:3px 4px 3px 0;font-size:13px}.block{padding:14px 0;border-top:1px solid var(--line)}.block:first-child{border-top:0}
+[hidden]{display:none!important}#read{white-space:pre-wrap;font-size:15px;line-height:2.05}.subtle{background:#f5f8f9;border-radius:8px;padding:12px;margin:10px 0}#list{max-height:76vh;overflow:auto}#login{max-width:460px;margin:60px auto}#login button{margin-top:10px}
+@media(max-width:830px){.grid{grid-template-columns:1fr;gap:0}section{margin:10px 0;padding:15px}h1{font-size:23px}#list{max-height:340px}.switch button{padding:7px 10px}.tools input,.tools select{width:100%}.duo{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="top"><div class="brand">V-PASS　<small>03　 /　方法工作台</small></div><a href="/dashboard">结果总控台</a><a id="home" href="/">← 疫苗研究工作台</a></div></header>
+<main><div class="row"><div><div class="k">METHODS　/　EVIDENCE</div><h1>从研究设计到可复核结果</h1></div><div class="tools" id="identity"></div></div>
+<p id="info" class="dim"></p><div id="notice" role="alert" hidden></div>
+<section id="login" hidden><h2>进入本地研究项目</h2><input id="token" type="password" autocomplete="off" placeholder="当前角色的凭据"><button id="enter" class="on wide">登录</button></section>
+<div id="active" hidden><div class="switch" id="tabs"></div>
+<div id="study" class="grid"><aside>
+<section id="input"><div class="k">01　/　研究问题</div><h2>确定估计目标</h2>
+<input id="question" maxlength="160" placeholder="例如，比较两组每人年发病率比"><button id="recommend" class="wide" style="margin-top:6px">识别候选设计</button><p class="dim" id="hint"></p>
+<label>研究设计</label><select id="design"></select><div id="method" class="hint"></div>
+<div id="demoBox"><label>合成数据格式</label><select id="fmt"></select><button class="on wide" id="sample" style="margin-top:10px">生成合成表并匹配字段</button></div>
+<div id="fileBox" hidden><label>来源库 · 仅导入授权的最小化分析表</label><select id="source"></select><label>CSV / TSV / XLSX / Parquet / DTA / JSONL</label><input id="file" type="file" accept=".csv,.tsv,.parquet,.xlsx,.dta,.jsonl"><p class="dim">文件将保留在当前本地项目，最大 96 MiB。只上传去标识化分析列。</p><button id="upload" class="wide on">导入并检查</button></div></section>
+<section id="mapping" hidden><div class="k">02　/　变量核对</div><div id="counts"></div><div id="fields"></div>
+<label>单位 · 纵向填“分/年”等变化单位</label><input id="unit" maxlength="24">
+<label>基线调整变量 · 仅限已确认的数值或哑变量</label><div id="adjust"></div>
+<details><summary>特殊缺失编码与策略</summary><small>按列名填写 JSON，如 {"age":[-9,-8]}。请先核实字典。</small><textarea id="special" rows="2">{}</textarea><select id="missing"><option value="stop">遇到缺失暂停</option><option value="complete">按协议做完整病例分析</option></select></details>
+<label><input type="checkbox" id="fixed"> 固定随访时点一致且结局完整（仅队列）</label>
+<label><input type="checkbox" id="confirmed"> 已核实个体键、时间零点、编码、缺失和混杂变量。个体间独立，无须复杂抽样或中心聚类校正。</label><button class="on wide" id="submit">冻结并提交统计方案</button></section>
+<section><div class="row"><h3>分析档案</h3><button id="refresh">刷新</button></div><div id="jobs"></div><div id="compareBox" hidden><h3 class="rule">跨库对照</h3><div id="pick"></div><label><input id="comparable" type="checkbox"> 已逐库核对人群、表型、时点、调整集与单位</label><button id="compare">复算并导出分库报告</button></div></section>
+</aside><article id="review"></article></div>
+<div id="browse" hidden><section><div class="tools"><input id="query" maxlength="80" aria-label="检索词" value="病例对照研究"><select id="scope" aria-label="检索范围"></select><button class="on" id="search">检索</button></div><div id="chips" class="chips"></div><small id="tip"></small></section>
+<div id="books" class="grid"><section id="list"></section><section><div id="location"></div><div id="read"></div></section></div>
+<section id="dict" hidden></section></div></div></main>
+<script>
+
+const $=s=>document.getElementById(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),show=(id,v=true)=>$(id).hidden=!v,html=(id,h)=>$(id).innerHTML=h,options=(obj)=>Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join(''),txt=(id,v)=>$(id).textContent=v;
+const line=(a,b)=>'<button class="line" '+a+'>'+b+'</button>',table=(h,r)=>'<div class="wrap"><table><thead><tr>'+h.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(t=>'<td>'+esc(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+let mode='',token='analyst',meta={},tab='study',current=null,file=null,jobs=[],busy=false;
+const stages={PROTOCOL_REVIEW:'待协议审核',RESULT_REVIEW:'待结果签发',SIGNED:'已复算签发',REJECTED:'已驳回'};
+const title={id:'个体编号',x:'暴露 · 1 对 0',y:'结局或事件',wave:'时间点 · 配对用 0/1',time:'随访时间',offset:'观察人时'};
+function notice(x){show('notice',!!x);txt('notice',x||'')}
+async function run(fn){
+ if(busy)return;
+ busy=true;notice('');
+ try{await fn()}catch(e){notice(e.message)}finally{busy=false}
+}
+async function api(name,data={},raw=false){
+ const headers={'Authorization':'Bearer '+token};
+ if(raw)headers['X-File-Type']=raw;else headers['Content-Type']='application/json';
+ const r=await fetch('/api/lab/'+name,{method:'POST',headers,body:raw?data:JSON.stringify(data)});
+ if(!r.ok)throw Error((await r.json().catch(()=>({}))).detail||'操作未成功，请检查格式或统计条件。');
+ return ['report','brief','compare'].includes(name)?r.text():r.json()
+}
+function activate(which){
+ tab=which;notice('');show('study',tab==='study');show('browse',tab!=='study');
+ html('tabs',Object.entries({study:'统计分析',books:'教材全文',fields:'十库字段'}).map(([k,t])=>'<button data-tab="'+k+'" class="'+(k===tab?'on':'')+'">'+t+'</button>').join(''))
+ if(tab==='study')return;
+ const is=tab==='books';show('books',is);show('dict',!is);
+ html('scope',is?options({core:'方法教材', '':'全部书籍',...Object.fromEntries(meta.books.map(b=>[b.doc,b.name]))}):options({'':'全部数据库',...Object.fromEntries(meta.sources.map(b=>[b.db,b.db.toUpperCase()+' · '+b.n]))}));
+ $('query').value=is?'病例对照研究':'subject_id';
+ txt('tip',is?'按 PDF 页序定位。扫描文字可能有误，数值与公式须回看原页。':'仅查询只读字典。文件编号和字段名用于定位，不代表跨库变量等价。');
+ html('chips',(is?['相对危险度','人时','混杂','配对','生存分析','重复测量']:['年龄','收缩压','糖尿病','subject_id','stay_id','patientunitstayid']).map(t=>'<button data-term="'+t+'">'+t+'</button>').join(''));
+ run(search)
+}
+async function search(){
+ const q=$('query').value,scope=$('scope').value;
+ if(tab==='books'){
+ const r=await api('books',{q,doc:scope});
+ html('list',r.map(o=>line('data-book="'+o.doc+'" data-pg="'+o.page+'"','<b>'+esc(o.name)+' · '+o.page+'</b>'+esc(o.snippet.slice(0,95)))).join('')||'没有命中，试试更短的术语。');
+ html('read','');html('location','');if(r.length)await read(r[0].doc,r[0].page)
+ }else{
+ const r=await api('fields',{q,source:scope});
+ html('dict',r.length?table(['来源','表 / 文件','字段','标签或说明','类型','缺失编码'],r.map(o=>[o.db,o.src,o.variable,o.label,o.kind,o.missing])):'没有命中。请核对来源与英文关键词。')
+ }
+}
+async function read(doc,pg){
+ const p=await api('page',{doc,pg});
+ html('location','<div class="k">'+esc(p.mode)+' · PDF '+pg+' / '+p.pages+'</div><h2>'+esc(p.name)+'</h2><div class="chips">'+[pg-1,pg+1].map((n,i)=>n>0&&n<=p.pages?'<button data-book="'+doc+'" data-pg="'+n+'">'+(i?'下一页':'上一页')+'</button>':'').join('')+'</div>');
+ txt('read',p.body||'本页无可用文字')
+}
+function design(){
+ const k=$('design').value,a=meta.routes[k];
+ html('method','<b>'+esc(a.metric)+' · '+esc(a.method)+'</b><br>'+esc(a.check));
+ file=null;show('mapping',false);$('confirmed').checked=false;
+}
+function mapFile(f){
+ file=f;const rule=meta.routes[$('design').value];
+ show('mapping');txt('counts',f.rows+' 行 · '+f.columns.length+' 列');
+ html('fields',rule.roles.map(k=>'<label>'+title[k]+'</label><select id="v_'+k+'">'+options({'':'请核对选择',...Object.fromEntries(f.columns.map(c=>[c,c]))})+'</select>').join(''));
+ for(let k of rule.roles){const a=f.aliases[k];$('v_'+k).value=a.length===1?a[0]:''}
+ html('adjust',$('design').value.startsWith('paired')?'本设计采用个体内比较。':f.columns.map(c=>'<label><input type="checkbox" value="'+esc(c)+'"> '+esc(c)+'</label>').join(''));
+ $('unit').value=f.spec?.unit||'';$('confirmed').checked=false;$('fixed').checked=false;$('special').value='{}';$('missing').value='stop';
+ if(f.potential_design_columns.length)notice('检测到疑似抽样设计列。存在复杂设计时请暂停，并按调查方案处理。');
+ html('review','<section><div class="k">变量映射</div><h2>请确认 '+esc(rule.metric)+' 的分母和比较方向</h2><p>'+esc(rule.check)+'</p><p>候选来自字段名，中英文别名仅供定位。不得将个人标识、结局之后的测量或中介变量放入调整集。</p><p>复杂抽样、竞争风险、多中心聚类、匹配病例对照暂不适用本模块。</p></section>');
+ $('mapping').scrollIntoView({block:'start'})
+}
+function draw(j){
+ current=j;
+ if(!j){html('review','<section><div class="k">分析路径</div><h2>从左侧开始一项研究</h2><p>先确定设计与效应尺度，再核对字段。协议审核员批准后计算，签发员独立发起复算。</p>'+table(['研究设计','效应量','方法'],Object.values(meta.routes).map(r=>[r.label,r.metric,r.method]))+'</section>');return}
+ const p=j.plan,s=p.spec,r=j.result;
+ let t='<section><div class="row"><span class="k">'+esc(s.source.toUpperCase())+'　/　'+esc(p.format.toUpperCase())+'</span><span class="tag">'+stages[j.stage]+'</span></div><h2>'+esc(p.rule.label)+'</h2><p>'+esc(p.rule.method)+' · '+esc(p.rule.metric)+'</p><p>'+esc(p.rule.check)+'</p>';
+ t+='<div class="subtle">'+esc(s.question||'结构化方案')+'<br>'+esc(p.source_note)+'</div>';
+ if(p.dictionary?.matches)t+='<p>同名字段候选（至多 4 个表，需逐库复核）</p>'+table(['角色','表或文件'],Object.entries(p.dictionary.matches).map(([k,v])=>[title[k],v.join('、')||'未直接匹配，核对派生定义']));
+ if(r)t+='<div class="metric"><b>'+esc(r.metric)+'　'+r.estimate.toPrecision(5)+'</b>95% CI　'+r.ci.map(x=>x.toPrecision(5)).join(' – ')+'　·　P = '+r.p.toPrecision(4)+'<br>'+esc(r.direction)+'</div>'+table(['比较','人数','描述'],r.groups)+r.extras.map(x=>'<p>'+esc(x)+'</p>').join('');
+ t+='<h3 class="rule">协议与纳排</h3><p>'+p.flow.rows+' 行 / '+p.flow.people+' 人　→　'+p.flow.kept+' 行 / '+p.flow.unique+' 人</p><p>映射　'+esc(Object.entries(s.mapping).map(([k,v])=>title[k]+' = '+v).join('　'))+'</p><p>调整　'+esc(s.adjust.join('、')||'无')+'　·　单位　'+esc(s.unit||'无量纲')+'</p><p>缺失策略　'+(s.missing==='complete'?'完整病例':'出现缺失暂停')+'　·　排除 '+p.flow.removed+' 行</p><small>'+esc(Object.entries(p.flow.missing).map(([k,v])=>k+' 缺失 '+v).join('　'))+'</small>';
+ if(p.notice.length)t+='<div class="warn">检测到疑似设计字段，请复核　'+esc(p.notice.join('、'))+'</div>';
+ if(r)t+='<h3 class="rule">计算与验证</h3>'+r.steps.concat(r.checks).map(x=>'<p>'+esc(x)+'</p>').join('')+r.flags.map(x=>'<div class="warn">'+esc(x)+'</div>').join('');
+ t+='<h3 class="rule">教材定位</h3>'+p.references.map(b=>line('data-ref="'+b.doc+'" data-pg="'+b.page+'"','<b>'+esc(b.kind)+'　·　PDF '+b.page+'</b>'+esc(b.name))).join('')+'<details class="subtle"><summary>方案与复核指纹</summary><small>数据 '+p.source_sha+'<br>方案 '+j.plan_hash+'<br>程序 '+p.environment.code+'<br>结果 '+(j.result_hash||'尚未计算')+'</small></details>';
+ if(j.stage==='SIGNED')t+='<div class="tools"><button class="on" data-download="report">下载综合报告 ↓</button><button data-download="numbers">结果 JSON</button><button id="verify">重新复算</button></div>';
+ else if(j.stage!=='REJECTED'){
+ let prot=j.stage==='PROTOCOL_REVIEW',need=prot?'reviewer':'signer';
+ t+='<p class="hint">待'+(prot?'协议审核员核对分析单位、分母、时序及调整集':'结果签发员核对效应、诊断与限制，重新计算后一致方可签发')+'。</p>';
+ if(meta.role===need)t+='<div class="tools"><button id="approve" class="on">'+(prot?'审核通过并计算':'重算一致后签发')+'</button><button id="reject">驳回</button></div>'
+ }
+ html('review',t+'</section>')
+}
+async function history(id){
+ jobs=await api('history',{jid:id||''});html('jobs',jobs.map((j,i)=>line('data-job="'+i+'"','<b>'+esc(j.plan.rule.label)+'</b>'+stages[j.stage]+' · '+j.id.slice(0,8))).join('')||'暂无研究');
+ const signed=jobs.filter(j=>j.stage==='SIGNED');show('compareBox',mode==='research'&&signed.length>=2);$('comparable').checked=false;
+ html('pick',signed.map(j=>'<label><input type="checkbox" value="'+j.id+'"> '+esc(j.plan.spec.source)+' · '+esc(j.plan.rule.metric)+' · '+j.id.slice(0,8)+'</label>').join(''));
+ draw(jobs.find(j=>j.id===id)||jobs[0])
+}
+async function login(){
+ meta=await api('status');show('active');show('login',false);
+ html('identity',mode==='demo'?'<span class="tag">合成演练</span><select id="role" aria-label="角色">'+options({analyst:'分析员',reviewer:'协议审核员',signer:'结果签发员'})+'</select>':'<span>'+esc(meta.role)+'</span><button id="out">退出</button>');
+ if(mode==='demo'){$('role').value=token;$('role').onchange=()=>run(async()=>{token=$('role').value;await login()})}
+ txt('info',meta.books.length+' 本独立书目　·　'+meta.books.reduce((n,b)=>n+b.pages,0).toLocaleString()+' 页　·　'+meta.sources.reduce((n,b)=>n+b.n,0).toLocaleString()+' 条字典记录　·　仅限研究方法验证');
+ show('input',meta.role==='analyst');show('mapping',false);show('fileBox',mode==='research');show('demoBox',mode==='demo');
+ html('design',options(Object.fromEntries(Object.entries(meta.routes).map(([k,v])=>[k,v.label]))));html('source',options(Object.fromEntries(meta.sources_allowed.map(v=>[v,v.toUpperCase()]))));html('fmt',options(Object.fromEntries(meta.formats.map(v=>[v,v.toUpperCase()]))));
+ design();activate('study');await history(current?.id||location.hash.slice(1))
+}
+$('design').onchange=design;$('search').onclick=()=>run(search);$('enter').onclick=()=>run(async()=>{token=$('token').value;$('token').value='';await login()});
+$('query').onkeydown=e=>{if(e.key==='Enter')run(search)};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;let a=b.dataset;
+ if(a.tab){if(!busy)activate(a.tab);return}
+ run(async()=>{
+ if(a.term){$('query').value=a.term;await search()}
+ if(a.book)await read(a.book,+a.pg);
+ if(a.ref){activate('books');$('query').value=current.plan.rule.term;await search();await read(a.ref,+a.pg)}
+ if(a.job!==undefined){draw(jobs[+a.job]);$('review').scrollIntoView({block:'start'})}
+ if(b.id==='out')location.reload();
+ if(b.id==='recommend'){const hits=await api('recommend',{q:$('question').value});txt('hint',hits.length?'候选　'+hits.map(k=>meta.routes[k].label).join('、')+'。请根据设计人工确认。':'无法安全推断。复杂设计需专项方案，请勿按默认模型分析。');if(hits.length===1){$('design').value=hits[0];design()}else{$('design').selectedIndex=-1;show('mapping',false);html('method','请明确选择受支持的设计。')}}
+ if(b.id==='sample'||b.id==='upload'){
+  if(!$('design').value)throw Error('请明确研究设计');
+  if(b.id==='sample')mapFile(await api('demo',{q:$('design').value,fmt:$('fmt').value}));
+  else{const f=$('file').files[0];if(!f)throw Error('请选择文件');mapFile(await api('file',f,f.name.split('.').pop().toLowerCase()))}
+ }
+ if(b.id==='submit'){
+  const design=$('design').value,mapping=Object.fromEntries(meta.routes[design].roles.map(k=>[k,$('v_'+k).value]));
+  const spec={design,question:$('question').value.trim(),mapping,unit:$('unit').value,source:mode==='demo'?'local':$('source').value,adjust:Array.from(document.querySelectorAll('#adjust input:checked'),c=>c.value),confirmed:$('confirmed').checked,independent:$('confirmed').checked,sampling:'independent',complete_followup:$('fixed').checked,missing:$('missing').value,special_codes:JSON.parse($('special').value)};
+  const j=await api('propose',{spec,sha:file.sha,fmt:file.fmt});await history(j.id);show('mapping',false);window.scrollTo(0,0)
+ }
+ if(b.id==='refresh')await history(current?.id);
+ if(['approve','reject'].includes(b.id)){const j=current;await api('gate',{jid:j.id,stage:j.stage,binding:j.result_hash||j.plan_hash,approve:b.id==='approve'});await history(j.id)}
+ if(b.id==='verify'){await api('verify',{jid:current.id});notice('已从冻结数据重新计算，结果指纹一致。')}
+ if(b.id==='compare'){if(!$('comparable').checked)throw Error('请先确认可比性');a.download='compare'}
+ if(a.download){const data=await api(a.download,a.download==='compare'?{ids:Array.from(document.querySelectorAll('#pick input:checked'),v=>v.value),comparable:true}:{jid:current.id}),json=a.download==='numbers';const t=document.createElement('a');t.href=URL.createObjectURL(new Blob([json?JSON.stringify(data,null,2):data],{type:json?'application/json':'text/html;charset=utf-8'}));const title=json?'结果':new DOMParser().parseFromString(data,'text/html').title;t.download=title.replace(/[\\/:*?"<>|]/g,'-')+'_'+current.id.slice(0,8)+(json?'.json':'.html');t.target='_blank';document.body.append(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(t.href),30000)}
+ })
+});
+run(async()=>{const h=await (await fetch('/api/health')).json();mode=h.mode;if(mode==='demo')await login();else show('login')});
+</script></body></html>

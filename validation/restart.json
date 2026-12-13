@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "result_sha256": "d1065035cb28927d00cf6984df350e46157979fac7feb584d5ea444b37f18783",
+  "protocol_sha256": "72ea7f156a1aa148afeafaf1f3687805136f01d97542e5791d6480dd54b84c07",
+  "run_id": "5f15c9464390477fb3fbf8b6d9d9b54a",
+  "synthetic": true,
+  "environment": {
+    "version": "3.2.0",
+    "code": "3d3fdbf513563813859e49f98e4b38c0da502f4c9df0c7c1130f97b5bc7eca70",
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sqlite": "3.45.3"
+  }
+}

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="模拟数据 · 仅供演示，不能用于公共卫生决策" />
+  <title>流感疫苗与心肌梗死或脑梗死编码的队列分析报告（方案人群 · 调整6项）</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><style>/*
+MIT License
+
+Copyright (c) 2020 Vincent Dörig
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+/*!
+ * LaTeX.css (https://latex.vercel.app/)
+ *
+ * Source: https://github.com/vincentdoerig/latex-css
+ * Licensed under MIT (https://github.com/vincentdoerig/latex-css/blob/master/LICENSE)
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --body-color: hsl(0, 5%, 10%);
+  --body-bg-color: hsl(210, 20%, 98%);
+  --link-visited: hsl(0, 100%, 33%);
+  --link-focus-outline: hsl(220, 90%, 52%);
+  --pre-bg-color: hsl(210, 28%, 93%);
+  --kbd-bg-color: hsl(210, 5%, 100%);
+  --kbd-border-color: hsl(210, 5%, 70%);
+  --table-border-color: black;
+  --border-width-thin: 1.36px;
+  --border-width-thick: 2.27px;
+  --sidenote-target-border-color: hsl(55, 55%, 70%);
+  --footnotes-border-color: hsl(0, 0%, 39%);
+  --text-indent-size: 1.463rem; /* In 12pt [Latin Modern font] LaTeX article
+  \parindent =~ 17.625pt; taking also into account the ratio
+  1pt[LaTeX] = (72 / 72.27) * 1pt[HTML], with default 12pt/1rem LaTeX.css font
+  size, the identation value in rem CSS units is:
+  \parindent =~ 17.625 * (72 / 72.27) / 12 = 1.463rem. */
+}
+
+.latex-dark {
+  --body-color: hsl(0, 0%, 86%);
+  --body-bg-color: hsl(0, 0%, 16%);
+  --link-visited: hsl(196 80% 77%);
+  --link-focus-outline: hsl(215, 63%, 73%);
+  --pre-bg-color: hsl(0, 1%, 25%);
+  --kbd-bg-color: hsl(0, 0%, 16%);
+  --kbd-border-color: hsl(210, 5%, 70%);
+  --table-border-color: white;
+  --sidenote-target-border-color: hsl(0, 0%, 59%);
+  --footnotes-border-color: hsl(0, 0%, 59%);
+  --proof-symbol-filter: invert(80%);
+}
+
+@media (prefers-color-scheme: dark) {
+   .latex-dark-auto {
+    --body-color: hsl(0, 0%, 86%);
+    --body-bg-color: hsl(0, 0%, 16%);
+    --link-visited: hsl(196 80% 77%);
+    --link-focus-outline: hsl(215, 63%, 73%);
+    --pre-bg-color: hsl(0, 1%, 25%);
+    --kbd-bg-color: hsl(0, 0%, 16%);
+    --kbd-border-color: hsl(210, 5%, 70%);
+    --table-border-color: white;
+    --sidenote-target-border-color: hsl(0, 0%, 59%);
+    --footnotes-border-color: hsl(0, 0%, 59%);
+    --proof-symbol-filter: invert(80%);
+  }
+}
+
+/* Remove default margin */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul[class],
+ol[class],
+li,
+figure,
+figcaption,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Make default font-size 1rem and add smooth scrolling to anchors */
+html {
+  font-size: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body.libertinus {
+  font-family: 'Libertinus', Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+body {
+  font-family: 'Latin Modern', Georgia, Cambria, 'Times New Roman', Times, serif;
+  line-height: 1.8;
+
+  max-width: 80ch;
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+
+  counter-reset: theorem definition sidenote-counter;
+
+  color: var(--body-color);
+  background-color: var(--body-bg-color);
+
+  text-rendering: optimizeLegibility;
+
+  /* Allow automatic hyphenation for all text in the document */
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -moz-hyphens: auto;
+}
+
+p {
+  margin-top: 1rem;
+}
+
+/* Indents paragraphs like in LaTeX documents*/
+.indent-pars p {
+  text-indent: var(--text-indent-size);
+}
+
+.indent-pars p.no-indent,
+p.no-indent {
+  text-indent: 0;
+}
+
+.indent-pars ol p,
+.indent-pars ul p {
+  text-indent: 0;
+}
+
+.indent-pars h2 + p,
+.indent-pars h3 + p,
+.indent-pars h4 + p {
+  text-indent: 0;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+}
+
+/* Make links red */
+a,
+a:visited {
+  color: var(--link-visited);
+}
+
+a:focus {
+  outline-offset: 2px;
+  outline: 2px solid var(--link-focus-outline);
+}
+
+/* Allow line breaks between any two characters */
+.break-all {
+  /*
+    NOTE: Whith `break-all` value no hyphens are shown, even if the word breaks
+    at a hyphenation point
+  */
+  word-break: break-all;
+}
+
+/* Make images easier to work with */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Prevent textarea from overflowing */
+textarea {
+  width: 100%;
+}
+
+/* Natural flow and rhythm in articles by default */
+article > * + * {
+  margin-top: 1em;
+}
+
+/* Styles for inline code or code snippets */
+code,
+pre,
+kbd {
+  font-family: Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 85%;
+  hyphens: none;
+}
+pre {
+  padding: 1rem 1.4rem;
+  max-width: 100%;
+  overflow: auto;
+  border-radius: 4px;
+  background: var(--pre-bg-color);
+}
+pre code {
+  font-size: 95%;
+  position: relative;
+}
+kbd {
+  background: var(--kbd-bg-color);
+  border: 1px solid var(--kbd-border-color);
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 75%;
+}
+
+/* Better tables */
+table:not(.borders-custom) {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: auto;
+  max-width: 100%;
+  border-top: var(--border-width-thick) solid var(--table-border-color);
+  border-bottom: var(--border-width-thick) solid var(--table-border-color);
+  /* display: block; */
+  overflow-x: auto; /* does not work because element is not block */
+  /* white-space: nowrap; */
+  counter-increment: caption;
+}
+/* add bottom border on column table headings  */
+table:not(.borders-custom) tr > th[scope='col'] {
+  border-bottom: var(--border-width-thin) solid var(--table-border-color);
+}
+/* add right border on row table headings  */
+table:not(.borders-custom) tr > th[scope='row'] {
+  border-right: var(--border-width-thin) solid var(--table-border-color);
+}
+table:not(.borders-custom) > tbody > tr:first-child > td,
+table:not(.borders-custom) > tbody > tr:first-child > th {
+  border-top: var(--border-width-thin) solid var(--table-border-color);
+}
+table:not(.borders-custom) > tbody > tr:last-child > td,
+table:not(.borders-custom) > tbody > tr:last-child > th {
+  border-bottom: var(--border-width-thin) solid var(--table-border-color);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  line-height: 1.1;
+}
+/* Table caption */
+caption {
+  text-align: left;
+  font-size: 0.923em;
+  /* border-bottom: 2pt solid #000; */
+  padding: 0 0.25em 0.25em;
+  width: 100%;
+  margin-left: 0;
+}
+
+caption::before {
+  content: 'Table ' counter(caption) '. ';
+  font-weight: bold;
+}
+
+/* allow scroll on the x-axis */
+.scroll-wrapper {
+  overflow-x: auto;
+}
+
+/* if a table is wrapped in a scroll wrapper,
+  the table cells shouldn't wrap */
+.scroll-wrapper > table td {
+  white-space: nowrap;
+}
+
+/* Table custom borders */
+table.borders-custom {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: auto;
+  max-width: 100%;
+  overflow-x: auto;
+  counter-increment: caption;
+}
+
+.border-top-thick {
+  border-top: var(--border-width-thick) solid var(--table-border-color);
+}
+.border-right-thick {
+  border-right: var(--border-width-thick) solid var(--table-border-color);
+}
+.border-bottom-thick {
+  border-bottom: var(--border-width-thick) solid var(--table-border-color);
+}
+.border-left-thick {
+  border-left: var(--border-width-thick) solid var(--table-border-color);
+}
+
+.border-top-thin {
+  border-top: var(--border-width-thin) solid var(--table-border-color);
+}
+.border-right-thin {
+  border-right: var(--border-width-thin) solid var(--table-border-color);
+}
+.border-bottom-thin {
+  border-bottom: var(--border-width-thin) solid var(--table-border-color);
+}
+.border-left-thin {
+  border-left: var(--border-width-thin) solid var(--table-border-color);
+}
+
+/* Table column alignment */
+.col-1-l tr > :nth-child(1),
+.col-2-l tr > :nth-child(2),
+.col-3-l tr > :nth-child(3),
+.col-4-l tr > :nth-child(4),
+.col-5-l tr > :nth-child(5),
+.col-6-l tr > :nth-child(6),
+.col-7-l tr > :nth-child(7),
+.col-8-l tr > :nth-child(8),
+.col-9-l tr > :nth-child(9),
+.col-10-l tr > :nth-child(10),
+.col-11-l tr > :nth-child(11),
+.col-12-l tr > :nth-child(12) {
+  text-align: left;
+}
+.col-1-c tr > :nth-child(1),
+.col-2-c tr > :nth-child(2),
+.col-3-c tr > :nth-child(3),
+.col-4-c tr > :nth-child(4),
+.col-5-c tr > :nth-child(5),
+.col-6-c tr > :nth-child(6),
+.col-7-c tr > :nth-child(7),
+.col-8-c tr > :nth-child(8),
+.col-9-c tr > :nth-child(9),
+.col-10-c tr > :nth-child(10),
+.col-11-c tr > :nth-child(11),
+.col-12-c tr > :nth-child(12) {
+  text-align: center;
+}
+.col-1-r tr > :nth-child(1),
+.col-2-r tr > :nth-child(2),
+.col-3-r tr > :nth-child(3),
+.col-4-r tr > :nth-child(4),
+.col-5-r tr > :nth-child(5),
+.col-6-r tr > :nth-child(6),
+.col-7-r tr > :nth-child(7),
+.col-8-r tr > :nth-child(8),
+.col-9-r tr > :nth-child(9),
+.col-10-r tr > :nth-child(10),
+.col-11-r tr > :nth-child(11),
+.col-12-r tr > :nth-child(12) {
+  text-align: right;
+}
+
+/* Format figure captions (based on table captions) */
+figure {
+  counter-increment: figcaption;
+}
+figcaption {
+  text-align: left;
+  font-size: 0.923em;
+  padding: 0.25em 0.25em 0;
+  width: 100%;
+  margin-left: 0;
+}
+figcaption::before {
+  content: 'Figure ' counter(figcaption) '. ';
+  font-weight: bold;
+}
+
+/* Center align the title */
+h1:first-child {
+  text-align: center;
+}
+
+/* Nested ordered list for ToC */
+nav ol {
+  counter-reset: item;
+  padding-left: 2rem;
+}
+nav ol > li {
+  display: block;
+}
+nav ol > li::before {
+  content: counters(item, '.') ' ';
+  counter-increment: item;
+  padding-right: 0.85rem;
+}
+
+/* Center definitions (most useful for display equations) */
+dl dd {
+  text-align: center;
+}
+
+/* Theorem */
+.theorem {
+  counter-increment: theorem;
+  display: block;
+  margin: 12px 0;
+  font-style: italic;
+}
+.theorem::before {
+  content: 'Theorem ' counter(theorem) '. ';
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* Lemma */
+.lemma {
+  counter-increment: theorem;
+  display: block;
+  margin: 12px 0;
+  font-style: italic;
+}
+.lemma::before {
+  content: 'Lemma ' counter(theorem) '. ';
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* Proof */
+.proof {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+  position: relative;
+}
+.proof::before {
+  content: 'Proof. ' attr(title);
+  font-style: italic;
+}
+.proof::after {
+  content: '◾️';
+  filter: var(--proof-symbol-filter);
+  position: absolute;
+  right: -12px;
+  bottom: -2px;
+}
+
+/* Definition */
+.definition {
+  counter-increment: definition;
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.definition::before {
+  content: 'Definition ' counter(definition) '. ';
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* Center align author name, use small caps and add vertical spacing  */
+.author {
+  margin: 0.85rem 0;
+  font-variant-caps: small-caps;
+  text-align: center;
+}
+
+/* Sidenotes */
+
+.sidenote {
+  font-size: 0.8rem;
+  float: right;
+  clear: right;
+  width: 18vw;
+  margin-right: -20vw;
+  margin-bottom: 1em;
+  text-indent: 0;
+  /* Right sidenotes explicitly aligned to left for wide screens */
+  text-align: left;
+}
+
+.sidenote.left {
+  float: left;
+  margin-left: -20vw;
+  margin-bottom: 1em;
+  text-indent: 0;
+  /* Left sidenotes explicitly aligned to right for wide screens */
+  text-align: right;
+}
+
+/* Justify all sidenotes for wide screens when `text-justify` class is used */
+body.text-justify .sidenote,
+body.text-justify .sidenote.left {
+    text-align: justify;
+}
+
+/* (WIP) add border when a sidenote is clicked on */
+.sidenote:target {
+  border: var(--sidenote-target-border-color) 1.5px solid;
+  padding: 0 .5rem;
+  scroll-margin-block-start: 10rem;
+}
+
+/* sidenote counter */
+.sidenote-number {
+  counter-increment: sidenote-counter;
+}
+
+.sidenote-number::after,
+.sidenote::before {
+  position: relative;
+  vertical-align: baseline;
+}
+
+/* add number in main content */
+.sidenote-number::after {
+  content: counter(sidenote-counter);
+  font-size: 0.7rem;
+  top: -0.5rem;
+  left: 0.1rem;
+}
+
+/* add number in front of the sidenote */
+.sidenote-number ~ .sidenote::before {
+  content: counter(sidenote-counter) ' ';
+  font-size: 0.7rem;
+  top: -0.5rem;
+}
+
+label.sidenote-toggle:not(.sidenote-number) {
+  display: none;
+}
+
+/* sidenotes inside blockquotes are indented more */
+blockquote .sidenote {
+  margin-right: -24vw;
+  width: 18vw;
+}
+
+
+label.sidenote-toggle {
+  display: inline;
+  cursor: pointer;
+}
+
+input.sidenote-toggle {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  label.sidenote-toggle:not(.sidenote-number) {
+    display: inline;
+  }
+  .sidenote {
+    display: none;
+  }
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+    margin: 0.5rem 1.25rem 1rem 0.5rem;
+    float: left;
+    left: 1rem;
+    clear: both;
+    width: 95%;
+  }
+
+  /* All sidenotes explicitly aligned to left for narrow screens */
+  .sidenote-toggle:checked + .sidenote.left {
+    text-align: left;
+  }
+
+  /* Justify all sidenotes for narrow screens when `text-justify` class is used */
+  body.text-justify .sidenote-toggle:checked + .sidenote.left {
+    text-align: justify;
+  }
+
+  /* tweak indentation of sidenote inside a blockquote */
+  blockquote .sidenote {
+    margin-right: -25vw;
+    width: 16vw;
+  }
+}
+
+/* Make footnote text smaller */
+.footnotes p {
+  line-height: 1.5;
+  font-size: 85%;
+  margin-bottom: 0.4rem;
+}
+.footnotes {
+  border-top: 1px solid var(--footnotes-border-color);
+}
+
+/* Center title and paragraph */
+.abstract,
+.abstract p {
+  text-align: center;
+  margin-top: 0;
+}
+.abstract {
+  margin: 2.25rem 0;
+}
+.abstract > h2 {
+  font-size: 1rem;
+  margin-bottom: -0.2rem;
+}
+
+/* Format the LaTeX symbol correctly (a higher up, e lower) */
+.latex span:nth-child(1) {
+  text-transform: uppercase;
+  font-size: 0.75em;
+  vertical-align: 0.28em;
+  margin-left: -0.48em;
+  margin-right: -0.15em;
+  line-height: 1ex;
+}
+
+.latex span:nth-child(2) {
+  text-transform: uppercase;
+  vertical-align: -0.5ex;
+  margin-left: -0.1667em;
+  margin-right: -0.125em;
+  line-height: 1ex;
+}
+
+/* Prevent line breaks inside an element */
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+/* Heading typography */
+h1 {
+  font-size: 2.5rem;
+  line-height: 3.25rem;
+  margin-bottom: 1.625rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+  line-height: 2rem;
+  margin-top: 3rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin-top: 2.5rem;
+}
+
+h4 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+h5 {
+  font-size: 1rem;
+  margin-top: 1.8rem;
+}
+
+h6 {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: normal;
+  margin-top: 2.5rem;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.625rem;
+}
+
+h1 + h2 {
+  margin-top: 1.625rem;
+}
+
+h2 + h3,
+h3 + h4,
+h4 + h5 {
+  margin-top: 0.8rem;
+}
+
+h5 + h6 {
+  margin-top: -0.8rem;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-bottom: 0.8rem;
+}
+
+
+*{box-sizing:border-box}body{margin:0;background:#e9eff3;color:#132f43;font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:920px;margin:24px auto;background:white;border-top:7px solid #07685f;padding:32px 44px;box-shadow:0 12px 40px #16375014}
+header,.row,.pair,.meta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{font-size:13px;color:#475e6d;border-bottom:1px solid #c7d6df;padding-bottom:14px}
+header b{letter-spacing:.13em;color:#056459;font-size:17px}header strong{padding:4px 10px;background:#fff2da;color:#884312;border-radius:4px}
+header strong.ok{color:#03594e;background:#e2f6ee}h1{font-size:30px;line-height:1.35;margin:18px 0 4px}
+h2{font-size:17px;margin:0 0 5px}h3{margin:0 0 4px;font-size:14px;color:#056459}
+p{margin:0 0 8px}.muted,small{font-size:13px;color:#49616f}
+.hero{background:#edf6f5;border-left:4px solid #077268;padding:16px 20px;margin:16px 0}
+.hero.warn{border-color:#b45309;background:#fdf4e7}.number{font:600 27px/1.4 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.pair{align-items:flex-start;margin:12px 0}.pair>section{flex:1 1 250px}
+.row{align-items:baseline;margin:4px 0}.tag{font-size:13px;font-weight:bold}.notice{border-bottom:1px solid #c7d6df;margin-bottom:12px;padding:0 0 8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin:8px 0}
+th,td{padding:6px 10px;border-bottom:1px solid #dbe6ec;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f2f6f8}
+figure{margin:6px 0 12px}figure svg{width:100%;display:block}figcaption{font-size:12px;color:#49616f}
+footer{margin-top:16px;border-top:1px solid #c7d6df;padding-top:10px;color:#486271;font-size:12px}
+.hash{display:grid;grid-template-columns:6em 1fr;align-items:center;gap:5px}
+code{font:12px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.meta{margin-bottom:4px}figure,.hero,section,footer,table,tr{break-inside:avoid}
+@media(max-width:680px){main{padding:16px;margin:0}body{font-size:14px}h1{font-size:24px}.number{font-size:22px}th,td{padding:5px}code{font-size:11px}}
+@page{size:A4;margin:14mm}
+@media print{body{background:white;font-size:10pt;line-height:1.48}main{margin:0;padding:10px 0;max-width:none;box-shadow:none}
+h1{font-size:19pt}header,.muted,small,table,h3{font-size:9pt}h2{font-size:11pt}.hero{padding:9px 14px;margin:9px 0}
+.number{font-size:16pt}figure svg{max-height:72px}.pair{gap:20px;margin:8px 0}footer,figcaption,code{font-size:8pt}
+header strong,.hero,th{print-color-adjust:exact}th,td{padding:4px 8px}p{margin-bottom:5px}}
+
+.batch-note{border-left:3px solid #28777a;background:#edf6f6;color:#214358;padding:12px;margin:12px 0}.chapters{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 16px}
+.chapters a{padding:8px 14px;border-radius:6px;background:#e8f5f1;color:#03635a;text-decoration:none;font-weight:700}
+h2[id]{border-top:2px solid #17556a;padding-top:16px;scroll-margin-top:16px;break-after:avoid}
+@media print{.chapters{display:none}#technical{break-before:page}}
+
+.vp-trace{font-size:14px;line-height:1.78;font-variant-numeric:tabular-nums;min-width:0}
+.vp-step{padding:16px 0;border-top:1px solid #ccdcdf;min-width:0;break-inside:avoid}
+.vp-step h3{margin:0 0 10px;font-size:17px;color:#104259;break-after:avoid}
+.vp-step h3 span{color:#06776a;margin-right:11px;font:700 14px Arial,sans-serif;letter-spacing:1px}
+.vp-step p{margin:6px 0;text-indent:0}
+.vp-math{overflow-wrap:anywhere;line-height:1.65;font:500 14px/1.75 Cambria,"Microsoft YaHei",serif;color:#12445d;background:#edf5f8;border-left:3px solid #40778c;margin:10px 0;padding:10px 14px;border-radius:0 6px 6px 0}
+.vp-grid{max-width:100%;overflow:auto;margin:10px 0}
+.vp-grid table{width:100%;font-size:13px;display:table;margin:0;border-top:1.5px solid #385d6b;border-bottom:1.5px solid #385d6b}
+.vp-grid th,.vp-grid td{text-align:right;line-height:1.55;padding:6px 8px;border-bottom:1px solid #dce5e7}
+.vp-grid th{background:#eef4f6;color:#183f54;font-weight:600}
+.vp-grid td:first-child,.vp-grid th:first-child,.vp-step:last-child .vp-grid td,.vp-step:last-child .vp-grid th{text-align:left}
+.vp-step:last-child .vp-grid td:first-child{min-width:6em}
+.vp-step .vp-source{font-size:12px;color:#516d78}
+.vp-window{display:grid;grid-template-columns:1.2fr 1fr 1.3fr 2.4fr;gap:4px;text-align:center;font:13px/1.7 "Microsoft YaHei",sans-serif}
+.vp-window>*{background:#e8eff2;padding:11px 3px;border-radius:5px}
+.vp-window strong{background:#fde8cc;color:#904410}.vp-window b{background:#dcf3ea;color:#056b60}
+
+html{font-size:16px}body{max-width:none;padding:0;overflow-wrap:anywhere;hyphens:none}
+main{width:auto}header#title-block-header{display:block;text-align:center;line-height:1.5;border:0;padding:3px 0}
+#title-block-header .title{font-family:Georgia,"SimSun",serif;font-size:29px;letter-spacing:1.5px;color:#123c50}
+#title-block-header .author{margin:5px 0 12px;font-size:12px;color:#587385;font-variant:normal}
+.subtitle{font-size:18px;font-weight:600}.abstract{font-size:14px;max-width:none;color:#435e70;margin:10px 0;text-align:left}
+.abstract-title{display:none}p,p+p{text-indent:0}article>*+*{margin-top:10px}table{display:table;border-spacing:0}
+figure,figure svg{height:auto;max-width:100%;margin:0}figcaption:before,caption:before{content:none}
+article .vp-trace{margin-top:20px}footer code{white-space:normal;word-break:break-all}
+article>table{width:100%;display:table!important}article>h2{line-height:1.4}article .vp-step h3{font-size:17px}
+@media(max-width:680px){.vp-grid table{min-width:490px}.vp-grid{overflow-x:auto}body{overflow-x:hidden}main{max-width:100%}header#title-block-header .title{font-size:22px}.vp-window{font-size:11px}}
+@media print{html,body{margin:0;padding:0;max-width:none;color:#152d3c;background:white}
+main{margin:0;max-width:none;width:auto;padding:6px 0;box-shadow:none}
+#title-block-header .title{font-size:19pt;margin:8px 0}.subtitle{font-size:12pt}
+.vp-step{padding:10px 0}.vp-step h3,article .vp-step h3{font-size:11pt;margin:0 0 4px}
+.vp-trace,.vp-math,.abstract{font-size:9.4pt;line-height:1.58}.vp-grid{overflow:visible;margin:6px 0}
+.vp-grid table{font-size:8.4pt;min-width:0}.vp-grid td,.vp-grid th{padding:4px 6px}.vp-source,.vp-step .vp-source{font-size:8pt}
+.vp-window,.vp-math{print-color-adjust:exact}.vp-math{margin:5px 0;padding:6px 9px}.vp-step p{margin:4px 0}
+article>*+*{margin-top:6px}article table{break-inside:auto}thead{display:table-header-group}tr{break-inside:avoid}}
+</style>
+</head>
+<body><p style="text-align:center;color:#952f16">合成数据演练 · 模拟审批 · 不可用于医疗决策或监管上报</p><main><header><span><b>V-PASS 3.2</b>　综合分析报告</span><strong class="ok">已审核签发</strong></header>
+<header id="title-block-header">
+<h1 class="title">流感疫苗与心肌梗死或脑梗死编码的队列分析报告（方案人群 · 调整6项）</h1>
+<p class="subtitle">签发编号 ffcc091f</p>
+<p class="author">模拟数据 · 仅供演示，不能用于公共卫生决策</p>
+<div class="abstract">
+<div class="abstract-title">研究概览</div>
+队列随访比较 · Cox 模型　·　洗脱期 365 天　·　计划随访上限 365 天　·　纳入条件见研究协议
+</div>
+</header>
+<article><nav class="chapters" aria-label="报告目录"><a href="#decision">决策简报 ↓</a><a href="#cdc">疾控报告 ↓</a><a href="#technical">统计技术报告 ↓</a></nav>
+<h2 id="decision">决策简报</h2><p class="batch-note"><b>探索性交叉分析 · 批次 99800acb</b>　预设 21 项主检验，其中 5 项可估计。本项 Holm 校正 P 值为 2.0923e-05。图中为单项 95% 置信区间，原始 P 值未经校正。未能估计的组合保留在计划检验总数中。请结合研究设计独立验证。</p>
+        <div class="hero">
+        <div class="row"><span class="number">HR = 0.64848</span>
+        <b>95% CI 0.5448–0.7719，P &lt; 0.001</b></div>
+        <p>接种组相对参照组的瞬时发生风险较低。这项观察性关联仍需验证。</p><small>HR 比较两组仍处于风险集者的瞬时风险，不能直接换算为累计保护率。</small></div>
+        
+    <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 84" role="img" aria-label="主估计与百分之九十五置信区间">
+    <path d="M34 43H666" stroke="#a9c1cb"/>
+    <path d="M533.58 20V65" stroke="#6b7981" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M46.00 43H325.73M46.00 35V51M325.73 35V51" fill="none" stroke="#07685f" stroke-width="3"/>
+    <circle cx="185.87" cy="43" r="7" fill="#07685f" stroke="white" stroke-width="2"/>
+    <g font-size="14" fill="#335568" text-anchor="middle"><text x="533.58" y="14">1</text>
+    <text x="44" y="76">比值较小</text><text x="656" y="76">比值较大</text></g></svg>
+    <figcaption>圆点为主估计，横线为 95% 置信区间。横轴取对数，虚线表示比值为 1。</figcaption></figure>
+        
+    <p>按预设方案继续监测，单次观察结果不足以支持调整接种策略。 评估人群影响前，还需可比的绝对风险估计。</p><h2 id="cdc">疾控报告</h2>
+    <h3>主分析队列</h3>
+    <table><thead><tr><th>组别</th><th>纳入人数</th><th>结局事件数</th></tr></thead>
+    <tbody><tr><td>接种组</td><td>4,341</td><td>246</td></tr>
+    <tr><td>参照组</td><td>3,655</td><td>274</td></tr></tbody></table><p>两组粗发生率差为每万人年 -199.57 例（接种组减参照组，未调整）。缺少同一随访时点的标准化累计风险，暂不报告绝对风险差或预防一例所需接种人数。</p><p>在授权域内核查时间顺序和病案。记录复核意见，按既定流程评估是否需要专项调查。 核对两组时间零点、基线可比性、权重分布与失访，开展预设的敏感性分析。</p><p>诊断编码只用于发现线索，病例确认需要单独复核。</p><h2 id="technical">统计技术报告</h2><p>核对协议、数据与结果指纹。复算主模型，确认置信区间、P 值与方向一致。</p><p>主结果未校准。负对照校准仅用于敏感性分析，适用性待核实。 事件数仅用于可估计性筛查，未完成独立的事前样本量设计。 调整变量加权后最大绝对标准化差异为 0.0051。权重范围为 0.7453 至 1.474。另需核查时间变化及未纳入的混杂因素。 年度诊断编码漂移需复核。 参照索引日按接种日期分布分配，未构建逐日风险集。单中心 Cox 模型按个体估计稳健标准误，未传播倾向评分估计误差。</p><div class="vp-trace"><div class="vp-step"><h3><span>01</span>研究对象与纳排流程</h3><p>合成老年流感队列　·　疫苗代码 210201、210801　·　结局前缀 I21、I63　·　按个人可观察区间</p><p>按最早合格接种日入组。无目标接种记录者从接种日期分布确定性分配起点。须有至少 365 天可见病史，排除洗脱期至起点当日的既往目标编码。从次日起计时，取首个合格事件、研究截止、可见观察终点或 365 天中的最早日期。</p><div class="vp-grid"><table><thead><tr><th scope="col">纳排节点</th><th scope="col">保留人数</th><th scope="col">较上一可见节点减少</th></tr></thead><tbody><tr><td>来源库在册</td><td>17,000</td><td>—</td></tr><tr><td>既往病史筛查后</td><td>7,996</td><td>9,004</td></tr><tr><td>进入随访</td><td>7,996</td><td>0</td></tr></tbody></table></div><p class="vp-source">小计数所在步骤合并展示，减少利用相邻人数反推的风险。诊断编码用于定位候选事件，病例尚需独立确认。</p></div><div class="vp-step"><h3><span>02</span>事件与人时核算</h3><div class="vp-grid"><table><thead><tr><th scope="col">组别</th><th scope="col">人数</th><th scope="col">首发事件¹</th><th scope="col">人日</th><th scope="col">人年</th><th scope="col">每万人年</th></tr></thead><tbody><tr><td>接种</td><td>4,341</td><td>246</td><td>1,507,187</td><td>4,126.45</td><td>596.15</td></tr><tr><td>参照</td><td>3,655</td><td>274</td><td>1,257,704</td><td>3,443.41</td><td>795.72</td></tr></tbody></table></div><div class="vp-math">人年 = 人日 ÷ 365.25　　粗 IRR = (246 ÷ 1,507,187) ÷ (274 ÷ 1,257,704) = 0.7492</div><p>粗率差为每万人年 -199.57 例。未调整混杂，不能解读为同一时点风险差。</p><p>接种组无事件者中，提前结束观察 1,176 人，观察到随访上限 2,919 人。</p><p>参照组无事件者中，提前结束观察 992 人，观察到随访上限 2,389 人。</p><p class="vp-source">¹ 仅指本协议规定的洗脱期后首次合格记录。</p></div><div class="vp-step"><h3><span>03</span>倾向评分与有效样本量</h3><div class="vp-grid"><table><thead><tr><th scope="col">组别</th><th scope="col">PS 第 5 百分位</th><th scope="col">中位数</th><th scope="col">第 95 百分位</th><th scope="col">有效样本量</th><th scope="col">ESS / N</th></tr></thead><tbody><tr><td>接种</td><td>0.423</td><td>0.555</td><td>0.680</td><td>4,249.5</td><td>97.9%</td></tr><tr><td>参照</td><td>0.413</td><td>0.528</td><td>0.658</td><td>3,553.4</td><td>97.2%</td></tr></tbody></table></div><div class="vp-math">稳定权重　接种者 π / e，参照者 (1−π) / (1−e)　　π = 0.5429　　ESS = (Σw)² / Σw²</div><p>标准化协变量进入 L2 逻辑回归，惩罚系数 1.5。BFGS 迭代 13 次，最终最大绝对梯度 2.4e-07。e 为接种倾向评分，计算权重前限制到 0.025–0.975，再按合并权重第 1、99 百分位截尾。</p><p>权重五数概括为 0.745 / 0.881 / 0.974 / 1.091 / 1.474。原始评分位于两组取值范围交集内的个体占 100.0%，该范围不能证明局部可比性。</p><p class="vp-source">分位数采用截断前评分。ESS 衡量权重集中程度，不能代表新增样本。</p></div><div class="vp-step"><h3><span>04</span>调整前后的基线平衡</h3><div class="vp-grid"><table><thead><tr><th scope="col">基线变量</th><th scope="col">接种组</th><th scope="col">参照组</th><th scope="col">原始 SMD</th><th scope="col">加权 SMD</th></tr></thead><tbody><tr><td>起点年龄（岁）</td><td>71.348</td><td>70.069</td><td>0.2184</td><td>0.0051</td></tr><tr><td>男性比例</td><td>0.468</td><td>0.488</td><td>-0.0404</td><td>-0.0005</td></tr><tr><td>常住户籍比例</td><td>0.876</td><td>0.843</td><td>0.0953</td><td>0.0021</td></tr><tr><td>高血压比例</td><td>0.555</td><td>0.455</td><td>0.2004</td><td>0.0027</td></tr><tr><td>糖尿病比例</td><td>0.272</td><td>0.216</td><td>0.1298</td><td>0.0041</td></tr><tr><td>吸烟史比例</td><td>0.188</td><td>0.182</td><td>0.0142</td><td>-0.0006</td></tr></tbody></table></div><p>本模型使用 6 项调整变量，入模值无缺失。加权后最大 |SMD| 为 0.0051。0.10 仅为本项目复核提示线。</p><p class="vp-source">前两列为原始均值或比例。SMD 为均值差除以两组方差均值的平方根，各列使用相应权重。</p></div><div class="vp-step"><h3><span>05</span>主模型与比例风险诊断</h3><div class="vp-math">β = -0.433123　SE = 0.088889　z = -4.8726　HR = exp(β) = 0.6485</div><div class="vp-math">95% CI = exp(β ± 1.96 × SE) = [0.5448, 0.7719]</div><p>以随访天数为时间尺度。按事件日构造风险集，Breslow 法处理并列事件，估计加权 Cox 模型。按个体计算稳健标准误，双侧 Wald 检验。权重按已知处理。</p><p>比例风险诊断采用暴露与 log(随访日) 的一自由度稳健得分检验，z = -1.169，P = 0.2423。未见明确的对数时间趋势，仍需图形及分时段复核。</p><p class="vp-source">参照起点依靠日期分配，可能存在选择偏倚。未模拟逐日目标试验。</p></div><div class="vp-step"><h3><span>06</span>估计结果与敏感性分析</h3><div class="vp-grid"><table><thead><tr><th scope="col">分析方法</th><th scope="col">估计值</th><th scope="col">95% CI</th><th scope="col">双侧 P</th></tr></thead><tbody><tr><td>粗 IRR</td><td>0.749</td><td>0.631–0.890</td><td>&lt;0.001</td></tr><tr><td>匹配后 IRR¹</td><td>0.646</td><td>—</td><td>未检验</td></tr><tr><td>加权 IRR</td><td>0.649</td><td>0.545–0.772</td><td>&lt;0.001</td></tr><tr><td>加权 HR · 主分析</td><td>0.648</td><td>0.545–0.772</td><td>&lt;0.001</td></tr><tr><td>校准 HR · 敏感性</td><td>0.653</td><td>0.548–0.777</td><td>&lt;0.001</td></tr></tbody></table></div><p>¹ 倾向评分 logit 标度上 1∶1 不放回匹配，卡钳取 0.2 个标准差与 0.05 中的较大值，共 3,441 对。匹配估计未给出配对方差，仅作描述。</p><div class="vp-math">探索性校准　μ = -0.006253　σ = 0.000218　校准 HR = exp(β − μ) = 0.6525</div><p>校准方差按原估计方差加 σ² 计算，未计入经验零分布参数估计的不确定性。</p><p>可估计的负对照结局共 4 项。负对照经验校准单列作敏感性分析，不替代预设主估计。仍需人工核实负对照的临床合理性。</p><p class="vp-source">主分析双侧 α = 0.05。其他比较均为探索性，未校正多重检验。不同效应量不能直接合并。</p></div><div class="vp-step"><h3><span>07</span>教材与方法依据</h3><div class="vp-grid"><table><thead><tr><th scope="col">核查主题</th><th scope="col">文献及定位</th><th scope="col">核查内容</th></tr></thead><tbody><tr><td>人时与分母</td><td>《流行病学》第7版 · 第4章，PDF 87–88</td><td>逐人计时至首个事件、观察截止或随访上限，按组汇总人日。区分率比和风险比。</td></tr><tr><td>选择与混杂</td><td>《流行病学》第7版 · 第4、8章，PDF 94、171</td><td>列出选择路径、失访风险和调整集。排除索引日及以后动态协变量，混杂依据须人工确认。</td></tr><tr><td>删失与模型假设</td><td>《医学统计学》 · 第22章，PDF 407、417</td><td>核对起点、事件及删失。检查暴露效应随时间的变化，证据有限时不将单一 HR 外推到每个时段。</td></tr><tr><td>效应与统计表</td><td>刘桂芬《卫生统计学》 · 第13、17章，PDF 157、264–265</td><td>报告标题、比较方向、单位、估计值与区间。Cox 模型给出对数系数及指数变换。</td></tr><tr><td>事件与时间交互</td><td>《医学统计学与SPSS软件应用》操作指南 · 第14章，PDF 215–216、235</td><td>先定义结局指示和时间尺度，再检查比例风险假设。此处用 Python 实现，未调用 SPSS。</td></tr><tr><td>加权诊断</td><td>Austin 与 Stuart，Statistics in Medicine，2015 · PMID 26238958</td><td>比较加权前后协变量平衡和权重分布。平衡良好仍需评估未测量混杂。</td></tr><tr><td>推断边界</td><td>《医学统计学》 · 第6章，PDF 127</td><td>同时核对方向、区间及双侧检验。未拒绝零假设不表示等效。</td></tr><tr><td>不确定性</td><td>刘鸣《系统评价、meta分析设计与实施方法》 · 第10章，PDF 140</td><td>区分统计相容性与临床意义，解释区间宽度及适用人群。只使用解读原则，不实施荟萃分析。</td></tr><tr><td>结果呈现</td><td>刘桂芬《医学统计学》总复习 · PDF 11–12</td><td>检查统计图与结局尺度的一致性，注明分母、观察期和比较组。</td></tr></tbody></table></div><p class="vp-source">页码按所提供 PDF 文件从 1 起算。教材用于核对设计与解释，项目阈值及扩展算法另行验证。</p></div></div><p class="muted">若来自多项筛查，还需考虑多重检验和独立验证。</p><footer><div class="meta"><b>复核索引 · SHA-256</b><span>最小披露单元 5　·　审核时间 2026-12-13 04:57:40+00:00</span></div>
+<div class="hash"><span>研究协议</span><code>8ac09417836a8d18daeda0e41ed2206cf92e4108f2b87919605f27163b77cc34</code></div><div class="hash"><span>数据快照</span><code>6958bf035cde463f39530fcbe537eef42bfda10569387df297fa16389369c4fb</code></div><div class="hash"><span>分析结果</span><code>c2ede5c5783a1b1e9feee9dda93d7a53022df7674d4c4837f47a05ac098baa01</code></div><div class="hash"><span>运行编号</span><code>ffcc091f3db541e3a88ee697c17671bd</code></div><p>V-PASS 3.2.0 · 种子 20261105 · python 3.12.7 · numpy 1.26.4 · scipy 1.13.1 · sqlite 3.45.3</p><small>指纹用于域内回溯。审核状态不代表因果关系成立。　Pandoc HTML5 · LaTeX.css</small></footer></article>
+</main></body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "upstream": "jgm/pandoc",
+    "stars_on_retrieval": 47339,
+    "license": "GPL-2.0",
+    "commit": "714ed52213fd6649350ccebe741caefc11cc5a04",
+    "file": "default.html5",
+    "sha256": "96f9a0eaf0e760d1f747a03ee15013792be923b63520eb7c390b111c51c8ca84",
+    "url": "https://github.com/jgm/pandoc/blob/714ed52213fd6649350ccebe741caefc11cc5a04/data/templates/default.html5"
+  },
+  {
+    "upstream": "vincentdoerig/latex-css",
+    "stars_on_retrieval": 3483,
+    "license": "MIT",
+    "commit": "1fbe1d74f8ca33595a1d50c677810033da40aa52",
+    "file": "style.css",
+    "sha256": "773c8dfd6ac8d602e54b014d01db83ba2cde262646e528577cdbb1508353aba4",
+    "url": "https://github.com/vincentdoerig/latex-css/blob/1fbe1d74f8ca33595a1d50c677810033da40aa52/style.css"
+  },
+  {
+    "upstream": "vincentdoerig/latex-css",
+    "stars_on_retrieval": 3483,
+    "license": "MIT",
+    "commit": "1fbe1d74f8ca33595a1d50c677810033da40aa52",
+    "file": "index.html",
+    "sha256": "14ed1136a0fe29aa1f2125b0a8f47e3322b1173aa60164e91fa2248d5cbea8a6",
+    "url": "https://github.com/vincentdoerig/latex-css/blob/1fbe1d74f8ca33595a1d50c677810033da40aa52/index.html"
+  }
+]

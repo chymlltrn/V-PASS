@@ -1,0 +1,50 @@
+name: Deploy V-PASS Web Edition to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Stage only the reviewed synthetic page
+        run: |
+          python -c "import hashlib,json,pathlib; page=pathlib.Path('docs/index.html').read_bytes(); assert hashlib.sha256(page).hexdigest()==json.loads(pathlib.Path('validation/demo.json').read_text())['html_sha256']"
+          mkdir pages-output
+          cp docs/index.html docs/dashboard.html docs/batch.html docs/lab.html pages-output/
+          mkdir -p pages-output/examples/methods
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, hashlib, json
+          reviewed=json.loads(Path('validation/public.json').read_text())
+          for f,h in reviewed.items():
+              assert hashlib.sha256((Path('docs')/f).read_bytes()).hexdigest()==h
+          for key in "cohort cross case_control continuous paired paired_binary rate survival panel".split():
+              for ext in ("_report.html",".json"):
+                  p=Path("docs/examples/methods")/(key+ext)
+                  assert p.relative_to('docs').as_posix() in reviewed
+                  shutil.copyfile(p,Path("pages-output/examples/methods")/p.name)
+          PY
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Web Edition artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './pages-output'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

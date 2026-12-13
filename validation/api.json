@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "environment": {
+    "version": "3.2.0",
+    "code": "3d3fdbf513563813859e49f98e4b38c0da502f4c9df0c7c1130f97b5bc7eca70",
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sqlite": "3.45.3"
+  },
+  "checks": "research identity, upload, origin, approval, unsigned export, replay, signed report OK"
+}

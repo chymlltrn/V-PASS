@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vpass-local": {
+      "command": "python",
+      "args": ["-B", "-m", "vpass.cli", "mcp-stdio"],
+      "description": "V-PASS V2 仅提供预设编码查询和研究问题解析。请在已安装工程的本机环境使用。"
+    }
+  }
+}

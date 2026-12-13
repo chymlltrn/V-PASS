@@ -1,0 +1,12 @@
+**
+!requirements.lock
+!vpass/
+!vpass/**
+!tests/
+!tests/**
+**/*.db*
+**/*.key
+**/*.sqlite*
+**/runtime_data/
+**/vault/
+**/__pycache__/

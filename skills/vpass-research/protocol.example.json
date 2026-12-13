@@ -1,0 +1,25 @@
+{
+  "design": "cohort",
+  "question": "固定随访队列的累积风险比",
+  "source": "local",
+  "mapping": {
+    "id": "id",
+    "x": "x",
+    "y": "y"
+  },
+  "adjust": [
+    "age"
+  ],
+  "special_codes": {
+    "age": [
+      -9,
+      -8
+    ]
+  },
+  "unit": "",
+  "missing": "stop",
+  "independent": true,
+  "sampling": "independent",
+  "confirmed": true,
+  "complete_followup": true
+}

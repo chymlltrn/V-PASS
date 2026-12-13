@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "file": "VAX_FLU_OUT_FLU_CONF_all.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_FLU_OUT_MACE_age_sex.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_FLU_OUT_MACE_all.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_FLU_OUT_MACE_female.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_FLU_OUT_MACE_male.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_FLU_OUT_MACE_older.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_FLU_OUT_URI_all.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_HBV_OUT_HCC_scenario.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_HPV_OUT_CELLULITIS_all.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_ROTA_OUT_FEBRILE_SZ_all.html",
+      "overflow": 0
+    },
+    {
+      "file": "VAX_ROTA_OUT_INTUSS_all.html",
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

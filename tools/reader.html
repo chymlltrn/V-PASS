@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>V-PASS · 本地教材阅览室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#183f4b;font:15px/1.75 "Microsoft YaHei",sans-serif}header{background:#103e48;color:white;padding:18px 5vw}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+main{max-width:1210px;margin:30px auto;padding:0 20px}h1{font-size:26px;letter-spacing:1px;margin:7px 0}h2{font-size:18px;margin:2px 0 9px}small,.sub{color:#57717a;font-size:13px}button,input,select,a{color:inherit;border:1px solid #c5d7d6;background:white;border-radius:7px;padding:10px 13px;font:inherit;max-width:100%}button,a{cursor:pointer;font-weight:600}a{text-decoration:none;font-size:14px}button:hover,.active{background:#e0f3ed;border-color:#07816d}input{flex:1;min-width:160px}nav{margin:20px 0 12px}#go{background:#056d60;color:white}section,article{padding:19px;border-radius:13px;border:1px solid #d2e1e1;background:#fff;min-width:0}.layout{display:grid;grid-template-columns:39% 1fr;gap:20px;margin:12px 0}.layout>section{padding:8px;overflow:auto;max-height:77vh}.hit{padding:14px;text-align:left;display:block;width:100%;font-size:14px;font-weight:400;margin:0 0 6px;overflow-wrap:anywhere;border-color:#e2eaea}.hit b{display:block;margin-bottom:5px}.hit small{display:block;margin-top:6px}#body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;font-size:16px;margin:16px 0}#pg{width:68px;flex:none;min-width:50px}mark{background:#ffedaa;color:#4b3a0d}.btns button{font-size:13px;margin:3px;padding:5px 10px}#book{max-width:min(390px,100%)}@media(max-width:800px){.layout{grid-template-columns:1fr}.layout>section{max-height:280px}nav>*{width:100%}}
+</style></head>
+<body><header><b>V-PASS　/　教材阅览室</b><span>仅本机使用　·　含教材原文，请勿分享或部署到公网</span></header><main>
+<h1>检索教材，回到原页核对</h1><div class="sub" id="state">正在解压本地索引，请使用新版 Edge 或 Chrome。</div>
+<nav><input id="q" maxlength="80" value="病例对照研究" aria-label="关键词"><select id="book" aria-label="书目"><option value="core">流行病学与统计方法</option><option value="">全部资料</option></select><button id="go">检索</button></nav>
+<div id="chips" class="btns"></div><div id="summary" class="sub"></div>
+<div class="layout"><section id="hits"></section><article><div class="sub" id="type"></div><h2 id="title"></h2><div class="row"><div class="btns"><button id="prev">上一页</button><input type="number" min="1" id="pg" aria-label="页序"><button id="seek">跳转</button><button id="next">下一页</button></div><a id="original" target="_blank" rel="noreferrer">打开 PDF 原页 ↗</a></div>
+<div id="body"></div><small id="finger"></small></article></div></main>
+<script>
+const $=id=>document.getElementById(id),btn=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b};
+const clean=s=>s.normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+(async()=>{
+const bin=Uint8Array.from(atob('##BOOKS##'),c=>c.charCodeAt(0)),stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+const [shelf,pages,alias]=await new Response(stream).json();
+const files=Object.fromEntries(shelf.map(b=>[b.doc,b])),indexed=pages.map(p=>clean(p[2]));
+for(const b of shelf)$('book').add(new Option(b.name+' · '+b.pages+' 页',b.doc));
+$('state').textContent=shelf.length+' 本独立资料 · '+pages.length+' 个页位 · 支持空格分隔多个关键词，扫描识别的公式、数字和表格以 PDF 为准。';
+let words=[],cursor=0;
+function read(i){
+ if(i<0||i>=pages.length)return;
+ cursor=i;
+ let [id,n,body,mode]=pages[i],b=files[id];
+ $('title').textContent=b.name;
+ $('pg').value=n;$('pg').max=b.pages;
+ $('type').textContent='PDF 第 '+n+' / '+b.pages+' 页　·　'+({text:'文字层',ocr:'扫描识别',manual:'人工复核标题',no_text:'未提取到文字'})[mode];
+ $('original').href='../'+encodeURIComponent('参考资料')+'/'+encodeURIComponent(b.name)+'#page='+n;
+ $('finger').textContent='原书 SHA-256 前缀　'+b.sha.slice(0,20);
+ $('body').replaceChildren();
+ if(!body) $('body').textContent='此页无可检索文字，请打开原页。';
+ const safe=words.map(t=>t.replace(/[.*+?^$()|[\]\\]/g,'\\$&'));
+ if(body&&safe.length)body.split(new RegExp('('+safe.join('|')+')','ig')).forEach((s,k)=>{const node=document.createElement(k%2?'mark':'span');node.textContent=s;$('body').append(node)});
+ else if(body)$('body').textContent=body;
+ $('prev').disabled=n<=1;$('next').disabled=n>=b.pages;
+}
+function search(){
+ let q=$('q').value.trim().toLowerCase(),scope=$('book').value;
+ words=(alias[q]||q).split(/\s+/).map(clean).filter(Boolean);
+ let found=[];
+ for(let i=0;i<pages.length;i++){
+    const b=files[pages[i][0]];
+    if(scope==='core'?!b.core:scope&&b.doc!==scope)continue;
+    let text=indexed[i];if(!words.every(w=>text.includes(w)))continue;
+    let score=words.reduce((s,t)=>s+Math.min(20,text.split(t).length-1),0);
+    found.push([i,score])
+ }
+ found.sort((a,b)=>b[1]-a[1]);
+ $('summary').textContent='命中 '+found.length+' 页'+(words.length?'　·　'+words.join(' + '):'　·　按页浏览')+'　·　清空关键词并选择书目可直接跳页';
+ $('hits').replaceChildren();let shown=0;
+ function more(){
+   for(const [i,s] of found.slice(shown,shown+40)){
+     let [id,n,t]=pages[i],b=files[id],at=Math.max(0,indexed[i].indexOf(words[0]||'')-22);
+     const button=btn('',()=>{document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));button.classList.add('active');read(i)});
+     button.className='hit';let h=document.createElement('b');h.textContent=b.name.replace(/\.pdf$/i,'')+' · '+n;
+     button.append(h,document.createTextNode(t.slice(at,at+84)));$('hits').append(button)
+   }shown+=40;
+   if(shown<found.length){let m=btn('更多结果',()=>{m.remove();more()});$('hits').append(m)}
+ }
+ more();if(found.length)$('hits').firstChild.click();else $('hits').textContent='未命中，建议缩短术语或更换同义词。右侧保留上次阅读页。'
+}
+$('go').onclick=search;$('book').onchange=search;$('q').onkeydown=e=>{if(e.key==='Enter')search()};
+$('prev').onclick=()=>read(cursor-1);$('next').onclick=()=>read(cursor+1);
+$('seek').onclick=()=>{let n=+$('pg').value;if(Number.isInteger(n)&&n>0&&n<=+$('pg').max)read(cursor-pages[cursor][1]+n)};
+for(let w of ['人时','混杂','相对危险度','比值比','生存分析','比例风险','配对','重复测量','敏感性分析','森林图'])$('chips').append(btn(w,()=>{$('q').value=w;search()}));
+search()
+})().catch(()=>{$('state').textContent='读取失败，请用新版 Edge 打开或启动本机 V-PASS 服务。'})
+</script></body></html>

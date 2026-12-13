@@ -1,0 +1,7 @@
+{
+  "static": "5 steps, persistence, 20 results, 7 flu rows, 5 same endpoint, sex & adjustment filter, drill-down, 390px, one HTML with 3 chapters, no navigation OK",
+  "sync": "separate viewer automatically updated after approval",
+  "subgroup": "automatic exclusion of constant sex, full second signing, female filter OK",
+  "local": "unsupported question, draft, review, sign, replay, report, dataset switch OK",
+  "unexpectedRequestsOrPageErrors": 0
+}

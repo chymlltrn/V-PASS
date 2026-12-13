@@ -1,0 +1,246 @@
+{
+  "files": 14,
+  "declared_pages": 5850,
+  "books": [
+    {
+      "doc": "e454073ef066",
+      "name": "1.常用药物速查手册.pdf",
+      "pages": 593,
+      "mode": {
+        "ocr": 593
+      },
+      "empty": [],
+      "short_pages": [
+        1,
+        3,
+        523
+      ],
+      "content_sha256": "87de89b0a24d6521c4fb2336b5da2ea11c0add38a7bc62770390cbce813141e1",
+      "source_sha256": "e454073ef0660447b26a19be0a57b07cfa95742e408ca3aaafc3bcf358ee9b5f"
+    },
+    {
+      "doc": "0e6a7cd67c7d",
+      "name": "10.实用现代统计分析方法与SPSS应用.pdf",
+      "pages": 371,
+      "mode": {
+        "ocr": 5,
+        "text": 366
+      },
+      "empty": [],
+      "short_pages": [
+        1,
+        177,
+        240
+      ],
+      "content_sha256": "b0c974d61d853b346492955a4d509c7f846da55965d25188ac75cffc0503f06f",
+      "source_sha256": "0e6a7cd67c7d2ecb2c1f2c60e27edecc9819740d9fd4230455d79176fc633806"
+    },
+    {
+      "doc": "ee5e2a42eb65",
+      "name": "2.医学缩略语速查辞典.pdf",
+      "pages": 252,
+      "mode": {
+        "ocr": 252
+      },
+      "empty": [],
+      "short_pages": [
+        3
+      ],
+      "content_sha256": "e06786d37c060a06b5b211f6367297288317c0dba845e02d96e6f6c06a7ee892",
+      "source_sha256": "ee5e2a42eb65cbee32b7be1920f739af5b3c18e4ace8de508ef99faa2c1f98fd"
+    },
+    {
+      "doc": "faf50c603d77",
+      "name": "3.恶性肿瘤TNM分期速查手册.pdf",
+      "pages": 348,
+      "mode": {
+        "ocr": 348
+      },
+      "empty": [],
+      "short_pages": [
+        3
+      ],
+      "content_sha256": "503589c2afea919b3d20bb71f02a1bb0e92b3a0dee6da6349b783c10cf9c547b",
+      "source_sha256": "faf50c603d77afbaa69f4f07a38a99ac85ef9274684c3e3e180f01ceffd17c45"
+    },
+    {
+      "doc": "70e297eb9a66",
+      "name": "4.《医学统计学与SPSS软件应用》SPSS 20版操作指南.pdf",
+      "pages": 419,
+      "mode": {
+        "ocr": 10,
+        "text": 409
+      },
+      "empty": [],
+      "short_pages": [
+        1,
+        5,
+        8,
+        35,
+        51,
+        105,
+        106,
+        117,
+        118,
+        418,
+        419
+      ],
+      "content_sha256": "b40cf494064b30b12092b1e4d3b0cca89bebe76131d6a070558bfe008e813f43",
+      "source_sha256": "70e297eb9a6618bd5f82551b6eb10870b2ab13adab6afa85ad514748e62e24c3"
+    },
+    {
+      "doc": "b087e34ca855",
+      "name": "5.医学统计学.pdf",
+      "pages": 584,
+      "mode": {
+        "ocr": 574,
+        "text": 10
+      },
+      "empty": [],
+      "short_pages": [
+        534
+      ],
+      "content_sha256": "16c5c1a965f91d10514e8ef9b693b73b33ec52aaf5474c9c60adf785b8912767",
+      "source_sha256": "b087e34ca8558b864f63a253965f7fdb97cefd0e91f361b3a26448f147ed7306"
+    },
+    {
+      "doc": "1b892a96fae0",
+      "name": "6.英语医学术语的特征.pdf",
+      "pages": 227,
+      "mode": {
+        "ocr": 227
+      },
+      "empty": [],
+      "short_pages": [
+        1,
+        13,
+        47,
+        63,
+        76,
+        77,
+        101,
+        107,
+        156
+      ],
+      "content_sha256": "a0a94a606a90ad13cab1210e44b123b8f96ba7e436923f2533b1a96a3bea1ac4",
+      "source_sha256": "1b892a96fae0df6086adfd15b4422eab9c4ad8531e6a6b437bedebd11c7a5c17"
+    },
+    {
+      "doc": "751ef7e03ce1",
+      "name": "7.中华医学统计百科全书 遗传统计分册.pdf",
+      "pages": 391,
+      "mode": {
+        "ocr": 391
+      },
+      "empty": [],
+      "short_pages": [
+        1,
+        3
+      ],
+      "content_sha256": "1388b691dd6f0732df56515c66cf5227fa98d8324fb8d8b529197a3f1e19efdc",
+      "source_sha256": "751ef7e03ce1e13bf559846de8cdd8833ca2e3768eb4c51ec9777014142d3df1"
+    },
+    {
+      "doc": "0be993250b2b",
+      "name": "8.系统评价、meta分析设计与实施方法_刘鸣.pdf",
+      "pages": 209,
+      "mode": {
+        "ocr": 209
+      },
+      "empty": [],
+      "short_pages": [
+        1
+      ],
+      "content_sha256": "4948b9337e6461f240ee54557fe35334291e7783371a6d8f279e31ad0ff2e8dc",
+      "source_sha256": "0be993250b2bcca73cce070e66a1f1416f09568e23c2121c22584e9b869f2f76"
+    },
+    {
+      "doc": "06e5853d3cff",
+      "name": "9.美国名医诊疗手册 危重病学.pdf",
+      "pages": 963,
+      "mode": {
+        "ocr": 956,
+        "manual": 1,
+        "text": 6
+      },
+      "empty": [],
+      "short_pages": [
+        5,
+        19,
+        37,
+        55,
+        234,
+        240,
+        250,
+        301,
+        442,
+        479,
+        480,
+        548,
+        636,
+        671,
+        793,
+        821,
+        831,
+        843,
+        855,
+        884,
+        887,
+        888,
+        898,
+        901,
+        958
+      ],
+      "content_sha256": "672bbc3e02ff0a685f8c7a17dd0e221c925df9472809b11e8f92e752cd91b133",
+      "source_sha256": "06e5853d3cff2f152494beb017af400ac21116e8aa7c3f654c5a453c64daf39e"
+    },
+    {
+      "doc": "fd53ae6c5545",
+      "name": "刘桂芬主编《医学统计学》总复习（供研究生用）.pdf",
+      "pages": 22,
+      "mode": {
+        "text": 22
+      },
+      "empty": [],
+      "short_pages": [],
+      "content_sha256": "1eb49b89fb78161dfd242d500831cbce4068656e6d7d6e878d423f74562c7ef5",
+      "source_sha256": "fd53ae6c55457f56964dc3415f6d25154e795479a0bf2899203b759dbb080807"
+    },
+    {
+      "doc": "ad8a09fff960",
+      "name": "卫生统计学-刘桂芬.pdf",
+      "pages": 351,
+      "mode": {
+        "ocr": 350,
+        "text": 1
+      },
+      "empty": [],
+      "short_pages": [
+        1
+      ],
+      "content_sha256": "4102082a3661f88371616a324b170086512fcd238b821ffddd92f83c052fee98",
+      "source_sha256": "ad8a09fff9606a42dfd8bec2fd2c8990702985786ef40c1cab908d79d5f0ad7b"
+    },
+    {
+      "doc": "3bc48e692a3c",
+      "name": "流行病学 第7版 _詹思延2012.pdf",
+      "pages": 560,
+      "mode": {
+        "ocr": 560
+      },
+      "empty": [],
+      "short_pages": [
+        1,
+        458,
+        515
+      ],
+      "content_sha256": "f73be4e3df5d88892c0eec969f7dafd5ed3261937b7b1912b43205db72c2d99b",
+      "source_sha256": "3bc48e692a3c34eee37fc6411bc427af45a137036e58dec318578485500d3237"
+    }
+  ],
+  "aliases": [
+    "（已压缩）流行病学 第7版 _詹思延2012.pdf"
+  ],
+  "indexed_pages": 5290,
+  "searchable_pages": 5290
+}

@@ -1,0 +1,5 @@
+# 区域平台核心物理字段速查
+- 医疗主索引：`CARDTYPE` + `CARDNO` + `ELEC_H_CARDNO`
+- 公卫主索引：`CARD_TYPE` + `CARD_NO` + `FILE_NUM` + `IDCARD_VAS`
+- 退号清洗：`REGISTERRECORD.BACK_MARK != '1'`
+- 观察期删失：`JMJBXXSJB.INOUTMARK` (`2`=迁出, `3`=死亡) + `DEATHMEDRECORD.DEATH_DATE`

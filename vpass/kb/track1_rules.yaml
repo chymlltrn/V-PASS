@@ -1,0 +1,102 @@
+# V-PASS Pro v2.0 第一轨：强约束规则与医学本体注册库（临床+流行病学双人审核锁定）
+version: "2.0.0-YINZHOU-OMOP-STD"
+enclave_policy:
+  individual_data_egress: false
+  min_cell_count_mask: 5
+  hash_algorithm: "SHA-256"
+
+studies:
+  STUDY_FLU_MACE:
+    study_id: "STUDY-2026-A01"
+    title: "老年流感疫苗接种对首发心脑血管事件(MACE)与全疾病谱非特异性效应评价"
+    route: "ROUTE_A_TTE"
+    vaccine_rule_id: "RULE-VAX-FLU-001"
+    vacc_codes: ["210801", "210201"]
+    vaccine_name: "四价/三价流感病毒裂解疫苗"
+    primary_phenotype_rule_id: "RULE-PHENO-MACE-101"
+    primary_outcome_name: "首发主要不良心脑血管事件 (MACE: AMI/缺血性卒中/心血管死亡)"
+    primary_phecode: "411.2"
+    washout_days: 365
+    followup_days: 365
+    grace_period_days: 30
+    estimators: ["CRUDE_POISSON", "ACNU_PSM_1TO1", "SEQUENTIAL_TTE_IPTW_COX", "CLONE_CENSOR_WEIGHT_IPCW", "PROXIMAL_CAUSAL_BRIDGE"]
+    covariates: ["age_years", "male", "local_domicile", "inoc_free_eligible", "baseline_hypertension", "baseline_diabetes", "smoke_bin", "prior_visits"]
+
+  STUDY_HBV_HCC:
+    study_id: "STUDY-2026-A02"
+    title: "乙型肝炎疫苗接种对原发性肝细胞癌(HCC)与终末期肝病远期保护效应评价"
+    route: "ROUTE_A_TTE"
+    vaccine_rule_id: "RULE-VAX-HBV-003"
+    vacc_codes: ["020101", "020201"]
+    vaccine_name: "重组乙型肝炎疫苗(CHO细胞/酵母)"
+    primary_phenotype_rule_id: "RULE-PHENO-HCC-104"
+    primary_outcome_name: "原发性肝细胞癌与失代偿肝硬化首发复合结局 (肿瘤登记 EXZLHZBGKSJB)"
+    primary_phecode: "155.1"
+    washout_days: 365
+    followup_days: 1825
+    grace_period_days: 60
+    estimators: ["CRUDE_POISSON", "ACNU_PSM_1TO1", "SEQUENTIAL_TTE_IPTW_COX", "CLONE_CENSOR_WEIGHT_IPCW", "PROXIMAL_CAUSAL_BRIDGE"]
+    covariates: ["age_years", "male", "local_domicile", "family_tumor_history", "baseline_diabetes", "smoke_bin", "prior_visits"]
+
+  STUDY_ROTA_SAFETY:
+    study_id: "STUDY-2026-B01"
+    title: "婴幼儿口服五价轮状病毒疫苗主动安全监测（预设肠套叠 SCCS/SCRI/MaxSPRT + 全疾病谱层级 TreeScan）"
+    route: "ROUTE_B_SAFETY"
+    vaccine_rule_id: "RULE-VAX-ROTA-002"
+    vacc_codes: ["240201", "240101"]
+    vaccine_name: "口服五价重配轮状病毒减毒活疫苗"
+    primary_phenotype_rule_id: "RULE-PHENO-INTUS-201"
+    primary_outcome_name: "肠套叠（布莱顿协作组1级确诊定义，ICD-10 K56.1）"
+    primary_phecode: "560.1"
+    washout_days: 180
+    observation_days: 63
+    pre_exposure_buffer: [-14, -1]
+    primary_risk_window: [1, 7]
+    secondary_risk_window: [8, 21]
+    control_window: [22, 63]
+    estimators: ["SCCS_COND_POISSON", "SCRI_FIXED_INTERVAL", "EXACT_BINOMIAL_MAXSPRT", "HIERARCHICAL_TREESCAN"]
+    covariates: ["age_months", "sex", "season_quarter", "dose_number"]
+
+phecode_tree:
+  - {code: "CHAP_CIRC", parent: "ROOT", level: 1, name: "循环系统疾病谱 (I00-I99)", icd_prefixes: ["I21", "I24", "I48", "I50", "I63"]}
+  - {code: "411", parent: "CHAP_CIRC", level: 2, name: "缺血性心脏病与脑血管事件", icd_prefixes: ["I21", "I24", "I63"]}
+  - {code: "411.2", parent: "411", level: 3, name: "急性心肌梗死与缺血性脑卒中(MACE)", icd_prefixes: ["I21", "I63", "I24"]}
+  - {code: "427.2", parent: "CHAP_CIRC", level: 3, name: "心房颤动与室上性心律失常", icd_prefixes: ["I48"]}
+  - {code: "CHAP_RESP", parent: "ROOT", level: 1, name: "呼吸系统疾病谱 (J00-J99)", icd_prefixes: ["J00", "J06", "J10", "J11", "J12", "J15", "J18"]}
+  - {code: "480", parent: "CHAP_RESP", level: 2, name: "流感与感染性肺炎", icd_prefixes: ["J10", "J11", "J12", "J15", "J18"]}
+  - {code: "481.1", parent: "480", level: 3, name: "实验室确诊流行性感冒", icd_prefixes: ["J10", "J11"]}
+  - {code: "482.1", parent: "480", level: 3, name: "社区获得性细菌/病毒性肺炎", icd_prefixes: ["J12", "J15", "J18"]}
+  - {code: "465.0", parent: "CHAP_RESP", level: 3, name: "急性上呼吸道感染常规门诊", icd_prefixes: ["J00", "J06"]}
+  - {code: "CHAP_DIGEST", parent: "ROOT", level: 1, name: "消化与肝胆肿瘤疾病谱 (K00-K93, C22)", icd_prefixes: ["K56.1", "K52.9", "K71", "K72", "K74", "C22"]}
+  - {code: "560", parent: "CHAP_DIGEST", level: 2, name: "肠梗阻与机械性肠道急症", icd_prefixes: ["K56.1"]}
+  - {code: "560.1", parent: "560", level: 3, name: "肠套叠 (Intussusception)", icd_prefixes: ["K56.1"]}
+  - {code: "558.1", parent: "CHAP_DIGEST", level: 3, name: "非感染性胃肠炎与腹泻", icd_prefixes: ["K52.9"]}
+  - {code: "573.2", parent: "CHAP_DIGEST", level: 3, name: "急性药物性或不明原因肝损伤 (>3×UNL)", icd_prefixes: ["K71", "K72"]}
+  - {code: "155.1", parent: "CHAP_DIGEST", level: 3, name: "原发性肝细胞癌与肝硬化失代偿 (HCC/ESLD)", icd_prefixes: ["C22", "K74"]}
+  - {code: "CHAP_NEURO", parent: "ROOT", level: 1, name: "神经与惊厥疾病谱 (G00-G99, R56)", icd_prefixes: ["R56.0", "G61.0", "G04"]}
+  - {code: "345", parent: "CHAP_NEURO", level: 2, name: "癫痫与发作性惊厥障碍", icd_prefixes: ["R56.0"]}
+  - {code: "345.3", parent: "345", level: 3, name: "热性惊厥 (Febrile Seizure)", icd_prefixes: ["R56.0"]}
+  - {code: "357.1", parent: "CHAP_NEURO", level: 3, name: "吉兰-巴雷综合征 (GBS)", icd_prefixes: ["G61.0"]}
+  - {code: "CHAP_IMMUNE_SKIN", parent: "ROOT", level: 1, name: "免疫血液与皮肤局部反应 (D69, L03, L50, T78)", icd_prefixes: ["D69.3", "L50.0", "T78.2", "L03.1"]}
+  - {code: "287.3", parent: "CHAP_IMMUNE_SKIN", level: 3, name: "免疫性血小板减少性紫癜 (ITP)", icd_prefixes: ["D69.3"]}
+  - {code: "947.1", parent: "CHAP_IMMUNE_SKIN", level: 3, name: "急性荨麻疹与过敏反应", icd_prefixes: ["L50.0", "T78.2"]}
+  - {code: "708.0", parent: "CHAP_IMMUNE_SKIN", level: 3, name: "接种部位蜂窝织炎", icd_prefixes: ["L03.1"]}
+
+negative_controls:
+  rule_id: "RULE-NC-POOL-301"
+  outcomes:
+    - {nc_id: "NC01", icd10: "S93.4", name: "踝关节意外扭伤", source: "HURTMONITORRECORD"}
+    - {nc_id: "NC02", icd10: "S52.5", name: "桡骨远端意外跌倒骨折", source: "HURTMONITORRECORD"}
+    - {nc_id: "NC03", icd10: "S01.8", name: "头部浅表意外擦挫伤", source: "HURTMONITORRECORD"}
+    - {nc_id: "NC04", icd10: "S61.0", name: "手指居家意外切割伤", source: "HURTMONITORRECORD"}
+    - {nc_id: "NC05", icd10: "T14.0", name: "体表非故意轻微磕碰伤", source: "HURTMONITORRECORD"}
+    - {nc_id: "NC06", icd10: "W01.0", name: "同平面意外滑倒事件", source: "HURTMONITORRECORD"}
+    - {nc_id: "NC07", icd10: "H61.2", name: "耵聍栓塞门诊清理", source: "medicalrecord"}
+    - {nc_id: "NC08", icd10: "L72.1", name: "表皮样/皮脂腺囊肿门诊", source: "medicalrecord"}
+    - {nc_id: "NC09", icd10: "H25.9", name: "老年性白内障常规复查（近端结局代理W）", source: "medicalrecord"}
+    - {nc_id: "NC10", icd10: "L60.0", name: "嵌甲常规外科门诊", source: "medicalrecord"}
+    - {nc_id: "NC11", icd10: "H52.4", name: "老视验光配镜门诊", source: "medicalrecord"}
+    - {nc_id: "NC12", icd10: "K02.9", name: "浅龋常规口腔门诊", source: "medicalrecord"}
+  proximal_proxies:
+    exposure_proxy_z: {code: "YPID_A02BC01", name: "质子泵抑制剂/胃食管反流处方 (GERD/PPI)"}
+    outcome_proxy_w: {code: "H25.9", name: "白内障/验光常规门诊 (Cataract)"}

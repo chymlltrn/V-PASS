@@ -1,0 +1,546 @@
+{
+  "dataset": {
+    "id": "ds_yinzhou_benchmark",
+    "label": "区域全人群三疫苗综合基准库 (N=17,000)",
+    "people": 17000
+  },
+  "aliases": {
+    "VAX_FLU": [
+      "流感疫苗",
+      "流感裂解疫苗",
+      "流感接种",
+      "flu vaccine"
+    ],
+    "VAX_HBV": [
+      "乙肝",
+      "乙型肝炎",
+      "hbv"
+    ],
+    "VAX_ROTA": [
+      "轮状",
+      "rota"
+    ],
+    "VAX_HPV": [
+      "hpv",
+      "人乳头瘤"
+    ],
+    "OUT_MACE": [
+      "mace",
+      "心脑血管",
+      "心肌梗死或脑梗死"
+    ],
+    "OUT_HCC": [
+      "肝癌",
+      "肝细胞癌",
+      "肝脏恶性肿瘤或肝硬化"
+    ],
+    "OUT_FLU_CONF": [
+      "流感诊断",
+      "确诊流感",
+      "流感发病"
+    ],
+    "OUT_INTUSS": [
+      "肠套叠"
+    ],
+    "OUT_FEBRILE_SZ": [
+      "惊厥"
+    ],
+    "OUT_CELLULITIS": [
+      "蜂窝织炎"
+    ],
+    "OUT_URI": [
+      "上呼吸道感染",
+      "上感"
+    ],
+    "OUT_MS": [
+      "多发性硬化",
+      "脱髓鞘"
+    ]
+  },
+  "vaccines": [
+    {
+      "id": "VAX_FLU",
+      "label": "流感裂解疫苗",
+      "codes": [
+        "210201",
+        "210801"
+      ]
+    },
+    {
+      "id": "VAX_HBV",
+      "label": "重组乙型肝炎疫苗",
+      "codes": [
+        "020101"
+      ]
+    },
+    {
+      "id": "VAX_ROTA",
+      "label": "轮状病毒疫苗",
+      "codes": [
+        "240201"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "OUT_MACE",
+      "label": "心肌梗死或脑梗死编码",
+      "short_label": "心脑MACE",
+      "phecode": "411.2",
+      "icd_prefixes": [
+        "I21",
+        "I63"
+      ],
+      "default_design": "COHORT_TTE",
+      "washout_days": 365,
+      "followup_days": 365,
+      "present": true
+    },
+    {
+      "id": "OUT_FLU_CONF",
+      "label": "流感诊断编码",
+      "short_label": "确诊流感",
+      "phecode": "481.1",
+      "icd_prefixes": [
+        "J10",
+        "J11"
+      ],
+      "default_design": "COHORT_TTE",
+      "washout_days": 180,
+      "followup_days": 365,
+      "present": true
+    },
+    {
+      "id": "OUT_HCC",
+      "label": "肝脏恶性肿瘤或肝硬化编码",
+      "short_label": "肝癌肝硬",
+      "phecode": "155.1",
+      "icd_prefixes": [
+        "C22",
+        "K74"
+      ],
+      "default_design": "COHORT_TTE",
+      "washout_days": 365,
+      "followup_days": 1825,
+      "present": true
+    },
+    {
+      "id": "OUT_INTUSS",
+      "label": "肠套叠编码",
+      "short_label": "肠套叠",
+      "phecode": "560.1",
+      "icd_prefixes": [
+        "K56.1"
+      ],
+      "default_design": "SCCS",
+      "washout_days": 180,
+      "followup_days": 63,
+      "present": true
+    },
+    {
+      "id": "OUT_FEBRILE_SZ",
+      "label": "惊厥编码",
+      "short_label": "热性惊厥",
+      "phecode": "345.3",
+      "icd_prefixes": [
+        "R56"
+      ],
+      "default_design": "SCCS",
+      "washout_days": 180,
+      "followup_days": 63,
+      "present": true
+    },
+    {
+      "id": "OUT_CELLULITIS",
+      "label": "蜂窝织炎编码",
+      "short_label": "蜂窝织炎",
+      "phecode": "708.0",
+      "icd_prefixes": [
+        "L03"
+      ],
+      "default_design": "SCCS",
+      "washout_days": 180,
+      "followup_days": 63,
+      "present": true
+    },
+    {
+      "id": "OUT_URI",
+      "label": "急性上呼吸道感染编码",
+      "short_label": "门诊上感",
+      "phecode": "465.0",
+      "icd_prefixes": [
+        "J06"
+      ],
+      "default_design": "COHORT_TTE",
+      "washout_days": 90,
+      "followup_days": 365,
+      "present": true
+    }
+  ],
+  "batch": {
+    "id": "99800acb5c1848b185a7d711d1ee7ff0",
+    "created": "2026-12-13T04:57:18+00:00",
+    "binding": "e2d83007b4a04007a56339fb7939283dc024d7f13728c0e47072ecfdaa5a7178",
+    "source": "6958bf035cde463f39530fcbe537eef42bfda10569387df297fa16389369c4fb",
+    "filters": {
+      "adjustment_covariates": [
+        "derived.age_years",
+        "person.gender_source_value",
+        "person.domicile_type",
+        "person.baseline_hypertension",
+        "person.baseline_diabetes",
+        "person.smoke_flag"
+      ],
+      "date_end": "",
+      "date_start": "",
+      "design": "COHORT_TTE",
+      "followup_days": 365,
+      "k_anonymity": 5,
+      "sex": "ALL",
+      "study_purpose": "VE_EFFECTIVENESS",
+      "washout_days": 365,
+      "where_rules": []
+    },
+    "notices": [
+      "年度诊断编码漂移需复核"
+    ],
+    "running": false,
+    "problem": "",
+    "rows": [
+      {
+        "id": "ffcc091f3db541e3a88ee697c17671bd",
+        "vid": "VAX_FLU",
+        "oid": "OUT_MACE",
+        "stage": "SIGNED",
+        "method": "COHORT_TTE",
+        "reason": "",
+        "protocol_sha256": "8ac09417836a8d18daeda0e41ed2206cf92e4108f2b87919605f27163b77cc34",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ],
+        "estimate": 0.6484808042915081,
+        "metric": "HR",
+        "ci": [
+          0.5447953014517974,
+          0.7718997436540278
+        ],
+        "p": 1.1012182147867904e-06,
+        "adjusted": 2.0923146080949016e-05
+      },
+      {
+        "id": "e27f8bba339741f09f0a3109c17d6177",
+        "vid": "VAX_FLU",
+        "oid": "OUT_FLU_CONF",
+        "stage": "SIGNED",
+        "method": "COHORT_TTE",
+        "reason": "",
+        "protocol_sha256": "c9bee3230140991bb55746284d6f1eb56fdbb5f55b3e04b03fb5ff1dd7098689",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ],
+        "estimate": 0.5010186001048473,
+        "metric": "HR",
+        "ci": [
+          0.3638789980497376,
+          0.689843709025245
+        ],
+        "p": 2.2812548745852453e-05,
+        "adjusted": 0.00041062587742534415
+      },
+      {
+        "id": "93c71b3acf2d425ca8e20bde9e4e204d",
+        "vid": "VAX_FLU",
+        "oid": "OUT_HCC",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "4cad2d559a8933cde002a847d0a90ae37946bd779ae40dc761989d7958d63ffe",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "b5fcfa69ad2742398dcd1c2e1c22ecca",
+        "vid": "VAX_FLU",
+        "oid": "OUT_INTUSS",
+        "stage": "BLOCKED",
+        "method": "SCCS",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "46d4ad09aa098307c31db838294ea53f0b0a62bb58d0d1b127ba1d42513229cc",
+        "adjustment": []
+      },
+      {
+        "id": "d0c2ddc374d54b03aee6461e23a14dcb",
+        "vid": "VAX_FLU",
+        "oid": "OUT_FEBRILE_SZ",
+        "stage": "BLOCKED",
+        "method": "SCCS",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "b6da6a40c58685ac95c702922e7fed513d1f5bbb7340d2fcd509c54dfd1a76c8",
+        "adjustment": []
+      },
+      {
+        "id": "76caf6456f08486086e9470767a6ea01",
+        "vid": "VAX_FLU",
+        "oid": "OUT_CELLULITIS",
+        "stage": "BLOCKED",
+        "method": "SCCS",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "0815717670b262ac955735c9bb3750eb64e16a2f86be2b45e7039aa944dc7a82",
+        "adjustment": []
+      },
+      {
+        "id": "890704afd0444a7ca9bd2909dda09bf3",
+        "vid": "VAX_FLU",
+        "oid": "OUT_URI",
+        "stage": "SIGNED",
+        "method": "COHORT_TTE",
+        "reason": "",
+        "protocol_sha256": "43c2829ab62b1d44dcc86651abdcee2284da3e05675002abc9aeda192616d242",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ],
+        "estimate": 1.3374706738521054,
+        "metric": "HR",
+        "ci": [
+          1.1304326453101492,
+          1.582427587203673
+        ],
+        "p": 0.000701969280963675,
+        "adjusted": 0.011933477776382474
+      },
+      {
+        "id": "f1a70cbca07e483ab871e01df8d65425",
+        "vid": "VAX_HBV",
+        "oid": "OUT_MACE",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "efc41c1e5d78ef43c08a9963b6139d3ba561161185f0d21ce92543fdb17e4eb2",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "7e215a1dd0f24ebdb5d111eecba8e0bd",
+        "vid": "VAX_HBV",
+        "oid": "OUT_FLU_CONF",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "ad6d17911d07a58d7e21e7216c1b1f5413851de23b532ed0bb2fa8c24a06407f",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "72d9288f62c64eda96eb6c73f24404e0",
+        "vid": "VAX_HBV",
+        "oid": "OUT_HCC",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "预设协变量未全部纳入，请修订方案后重新审核",
+        "protocol_sha256": "72cc9597335fe3201200a73e4bdc6c7a87bf7ebf203626a9f931d1ce819ef788",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "62b6f8cd6d6d453aa07b174bfba42b89",
+        "vid": "VAX_HBV",
+        "oid": "OUT_INTUSS",
+        "stage": "BLOCKED",
+        "method": "SCCS",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "7821a5628465845fd7233adab89acfe1c474dc01f322d595ba600fc1eb0ba74f",
+        "adjustment": []
+      },
+      {
+        "id": "774a8105872944aa95082b7655a6287a",
+        "vid": "VAX_HBV",
+        "oid": "OUT_FEBRILE_SZ",
+        "stage": "BLOCKED",
+        "method": "SCCS",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "2f5d85a9249a32d335b8a9c6594fff42e33f8693fa7e43578b0e395cefe06ae0",
+        "adjustment": []
+      },
+      {
+        "id": "87215c6530fb4399a9be00e8f8352b95",
+        "vid": "VAX_HBV",
+        "oid": "OUT_CELLULITIS",
+        "stage": "BLOCKED",
+        "method": "SCCS",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "5f10d0152f5cacf06141a8bc6b517078ba8247f909467d569badac493795e656",
+        "adjustment": []
+      },
+      {
+        "id": "5489b96461e6407bb5cf4a2dd152abe6",
+        "vid": "VAX_HBV",
+        "oid": "OUT_URI",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "bb979983952df5a257c672ede10f3b8a4e75f43dc66fcbdb76edecd78cc3c5d1",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "7f8a7270c949488b8ce4ced6ce1c28dc",
+        "vid": "VAX_ROTA",
+        "oid": "OUT_MACE",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "9ed8ed3b13b870065f79684d809a03333161a25870ee38b8c77f13a558d8f2c9",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "1d101263ecdc471ba99959aef93be492",
+        "vid": "VAX_ROTA",
+        "oid": "OUT_FLU_CONF",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "a984869f34cbfab7f16df1ef9d588ad893957a6bd8c6d85333b8f9cefc3ad03e",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "dffe46580dd94db09f04e4c9e09a2e34",
+        "vid": "VAX_ROTA",
+        "oid": "OUT_HCC",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "8a83eae09ede3035fe5f6e7ef56b25dde9ca9ff79a696bc4a32fcd182c89fb4c",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      },
+      {
+        "id": "ad885c7e18b84bd892d0ed35719b6d13",
+        "vid": "VAX_ROTA",
+        "oid": "OUT_INTUSS",
+        "stage": "SIGNED",
+        "method": "SCCS",
+        "reason": "",
+        "protocol_sha256": "a660ca0dc6709bbe9a91c47defd9b92bcd039ff71aa07239237ab8b67f7841af",
+        "adjustment": [],
+        "estimate": 8.307692307692308,
+        "metric": "RI",
+        "ci": [
+          3.8483230629159975,
+          18.442312910676776
+        ],
+        "p": 3.8467532649878796e-08,
+        "adjusted": 8.078181856474548e-07
+      },
+      {
+        "id": "51b48d5706cb4cb2a3af2b751d9421e5",
+        "vid": "VAX_ROTA",
+        "oid": "OUT_FEBRILE_SZ",
+        "stage": "SIGNED",
+        "method": "SCCS",
+        "reason": "",
+        "protocol_sha256": "b184a8589500ea7218c951526e02ed18a8c589bb2606abcb397af73c36525886",
+        "adjustment": [],
+        "estimate": 4.645161290322581,
+        "metric": "RI",
+        "ci": [
+          2.6087768307551396,
+          8.177136024329805
+        ],
+        "p": 2.7409284124094707e-07,
+        "adjusted": 5.481856824818941e-06
+      },
+      {
+        "id": "47a0fd17f80d4d12babb3efa24da4e93",
+        "vid": "VAX_ROTA",
+        "oid": "OUT_CELLULITIS",
+        "stage": "BLOCKED",
+        "method": "SCCS",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "ee6e05007fc37b40808cc59ffd49d6d1e4f191e595633ae1b9cb809f76b58357",
+        "adjustment": []
+      },
+      {
+        "id": "9fd5d307c1d34314a9e9daa58506004a",
+        "vid": "VAX_ROTA",
+        "oid": "OUT_URI",
+        "stage": "BLOCKED",
+        "method": "COHORT_TTE",
+        "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
+        "protocol_sha256": "b0cc9c8da27070fefab4f220cf6b363c95b6a4c9091bc95abf1e9e5b553b1702",
+        "adjustment": [
+          "derived.age_years",
+          "person.gender_source_value",
+          "person.domicile_type",
+          "person.baseline_hypertension",
+          "person.baseline_diabetes",
+          "person.smoke_flag"
+        ]
+      }
+    ]
+  }
+}

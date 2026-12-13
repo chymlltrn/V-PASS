@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V-PASS V3.2 · 疫苗人群研究工作台</title>
+<style>
+:root{--ink:#13364a;--muted:#526e7b;--accent:#00776d;--line:#dce5e7;--pale:#e6f6f1;--gold:#97501c}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:var(--ink);font:14px/1.65 "Microsoft YaHei",system-ui,sans-serif}header{background:#102f42;color:white}
+.wrap{max-width:1280px;margin:auto;padding:0 32px}.flex,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row,nav{justify-content:space-between}nav{min-height:73px;padding:15px 0}.brand{font:700 24px/1 Arial;letter-spacing:1px}.brand svg{vertical-align:middle;margin-right:9px}.ver{font-size:12px;color:#8ce2d0;vertical-align:top}
+.dim{color:#b4cedb}.status{border:1px solid #40747a;padding:5px 14px;color:#a1eed6;border-radius:24px;font-size:13px}.lead{padding:27px 0 19px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:1px}h2{font-size:18px}h3{font-size:15px}p{margin:6px 0}small,.muted{color:var(--muted);font-size:13px}.tag,.kicker{font-size:12px;letter-spacing:.7px;color:var(--accent);font-weight:600}.tag{padding:4px 10px;border-radius:6px;background:var(--pale)}
+main{display:grid;grid-template-columns:minmax(305px,33%) 1fr;align-items:start;gap:20px}aside,article,.stack{display:grid;gap:16px;min-width:0}section{border:1px solid var(--line);border-radius:14px;background:white;padding:21px 23px;box-shadow:0 2px 4px #233d4210;min-width:0}
+section h2+div,.sp{margin-top:12px}.sep{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}button,select,input{font:inherit}button,select,input:not([type=checkbox]){border:1px solid #c8d9dc;background:white;color:var(--ink);padding:9px 11px;border-radius:8px;min-width:0;max-width:100%}select,input:not([type=checkbox]){width:100%}button{cursor:pointer;font-weight:600;transition:.16s}button:hover,button.on{border-color:var(--accent);background:#f1faf7;color:var(--accent)}button.main{background:var(--accent);color:white;border:1px solid var(--accent)}button.main:hover{background:#005c56}button:disabled{opacity:.46;cursor:default}button.wide{text-align:left;width:100%;margin-top:9px;padding:12px 14px}button.on{box-shadow:inset 3px 0 var(--accent)}button small{font-weight:400;display:block;margin-top:3px}button.full{width:100%;margin-top:14px}
+label,summary{display:block;font-weight:600;font-size:13px;margin:12px 0 5px}summary{cursor:pointer;color:var(--accent)}summary:before{content:'＋ ';}details[open] summary:before{content:'− '}input[type=checkbox]{accent-color:var(--accent)}#cov label{font-weight:400;margin:4px 0}.two,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{grid-template-columns:1fr 1.4fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}.stats div{background:#f6f9fa;padding:15px 17px}.stats b{display:block;font:600 24px/1.5 Arial;color:#103f53;font-variant-numeric:tabular-nums}.stats div:first-child b{color:var(--accent)}
+.notice{padding:12px 15px;background:#fff6e9;border-radius:8px;color:#814415;margin-bottom:16px}.brief{border-left:3px solid var(--accent);background:#f0f9f6;padding:12px 16px;margin-top:17px;line-height:1.9}.steps{display:flex;align-items:center;justify-content:space-between;margin:14px 0}.steps i{display:block;flex:1;height:1px;background:var(--line);margin:0 10px}.steps span{font-size:13px;color:#67808e}.steps .ok{color:var(--accent);font-weight:600}
+#msg{position:sticky;top:8px;z-index:2;box-shadow:0 2px 8px #0001;white-space:pre-line}#msg.good{background:#d8f1e8;color:#00544e}#msg button{float:right;padding:0 7px;background:transparent;border:0}
+code{font:12px/1.7 Consolas,monospace;overflow-wrap:anywhere}ul{padding-left:20px;margin:10px 0 0}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:10px 5px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted);white-space:nowrap}td:last-child,th:last-child{text-align:right}td{overflow-wrap:anywhere}tr:last-child td{border:0}.ci{min-width:140px;width:32%}.axis{background:#e9eff1;height:2px;position:relative}.axis:before{content:"";width:1px;height:26px;position:absolute;background:#97b2b7;left:50%;top:-12px}.axis i{display:block;background:#148478;height:3px;position:absolute}.axis b{width:10px;height:10px;position:absolute;margin:-4px 0 0 -5px;background:#08655d;border:1px solid white;border-radius:50%}.end{padding:20px 0 32px;color:var(--muted);font-size:12px}#unlock{max-width:510px;margin:auto}#who select{width:auto}#who input{max-width:210px}#cov{max-height:210px;overflow:auto}[hidden]{display:none!important}body.wait{cursor:progress}.wait main,.wait #who{pointer-events:none;opacity:.7}
+@media(max-width:860px){main{grid-template-columns:100%}.wrap{padding:0 16px}.lead{padding:16px 0}.dim{display:none}section{padding:17px}.stats div{padding:10px}.stats b{font-size:19px}h1{font-size:23px}.stats{grid-template-columns:1fr 1.5fr 1fr}.steps i{margin:0 3px}nav{gap:5px}.ci{min-width:100px}}
+.vp-trace{font-size:14px;line-height:1.78;font-variant-numeric:tabular-nums;min-width:0}
+.vp-step{padding:16px 0;border-top:1px solid #ccdcdf;min-width:0;break-inside:avoid}
+.vp-step h3{margin:0 0 10px;font-size:17px;color:#104259;break-after:avoid}
+.vp-step h3 span{color:#06776a;margin-right:11px;font:700 14px Arial,sans-serif;letter-spacing:1px}
+.vp-step p{margin:6px 0;text-indent:0}
+.vp-math{overflow-wrap:anywhere;line-height:1.65;font:500 14px/1.75 Cambria,"Microsoft YaHei",serif;color:#12445d;background:#edf5f8;border-left:3px solid #40778c;margin:10px 0;padding:10px 14px;border-radius:0 6px 6px 0}
+.vp-grid{max-width:100%;overflow:auto;margin:10px 0}
+.vp-grid table{width:100%;font-size:13px;display:table;margin:0;border-top:1.5px solid #385d6b;border-bottom:1.5px solid #385d6b}
+.vp-grid th,.vp-grid td{text-align:right;line-height:1.55;padding:6px 8px;border-bottom:1px solid #dce5e7}
+.vp-grid th{background:#eef4f6;color:#183f54;font-weight:600}
+.vp-grid td:first-child,.vp-grid th:first-child,.vp-step:last-child .vp-grid td,.vp-step:last-child .vp-grid th{text-align:left}
+.vp-step:last-child .vp-grid td:first-child{min-width:6em}
+.vp-step .vp-source{font-size:12px;color:#516d78}
+.vp-window{display:grid;grid-template-columns:1.2fr 1fr 1.3fr 2.4fr;gap:4px;text-align:center;font:13px/1.7 "Microsoft YaHei",sans-serif}
+.vp-window>*{background:#e8eff2;padding:11px 3px;border-radius:5px}
+.vp-window strong{background:#fde8cc;color:#904410}.vp-window b{background:#dcf3ea;color:#056b60}
+
+
+.vp-switch{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}.vp-switch button{font-size:13px;padding:6px 11px}.vp-grid table{min-width:470px}.vp-step:last-child td:last-child{text-align:left}.vp-grid th{white-space:normal}.vp-grid td{word-break:normal;overflow-wrap:normal}.vp-step:last-child td:nth-child(2){min-width:130px}
+@media(max-width:650px){.vp-grid table{min-width:460px}.vp-window{font-size:11px}.vp-step h3{font-size:16px}.vp-grid{max-width:calc(100vw - 72px)}}
+@media print{.vp-switch{display:none}.vp-step[hidden]{display:block!important}}
+@media(min-width:861px){body.snap aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}#jump{padding:6px 10px}}
+#toolbar{margin:0 0 16px;gap:8px}.tabs{gap:5px}.tabs a,#help,.tabs button,#dismiss{border:none;border-radius:8px;padding:8px 15px;font-weight:600;color:#214b5c;background:transparent;text-decoration:none}
+.tabs button[aria-pressed=true]{background:#12475a;color:white}#help,#dismiss,.tabs a{color:#00675d}#help:hover,.tabs a:hover,#dismiss:hover,.tabs button[aria-pressed=false]:hover{background:#dcefea}
+.download{padding:15px 19px;background:#f3fbf8;border-color:#b8ded2}.download small{display:block;margin-top:5px}
+#board .controls{margin-bottom:16px;padding:16px 20px}.controls button{padding:5px 12px;font-size:13px}.selectors{display:grid;grid-template-columns:1.05fr 1.4fr 1fr 1.15fr .7fr 1fr;gap:12px}.selectors select{padding:7px 8px;margin-top:4px;font-weight:400}.selectors label{margin-bottom:0;min-width:0}
+#boardArea{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,29%);gap:16px;align-items:start}
+#detail{position:sticky;top:12px;overflow-wrap:anywhere;border-top:4px solid #08786d;padding:18px 21px;max-height:calc(100vh - 24px);overflow:auto}
+#detail h2{line-height:1.45;margin-top:9px}#detail .big{font:600 28px/1.45 Arial;color:#00675d;margin-top:12px}#detail .chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}#detail .chips span{padding:4px 7px;font-size:12px;color:#245566;background:#edf4f5;border-radius:5px}
+#detail .brief{font-size:13px;margin:12px 0}#detail .full,#detail a{font-size:14px;display:block;margin-top:9px;text-align:center}
+#detail a{color:#00675d;text-decoration:underline}#detail p{font-size:13px}
+#figure{margin:12px 0 16px;font-variant-numeric:tabular-nums}.key{display:flex;gap:6px 18px;flex-wrap:wrap;color:#526e7b;font-size:12px}
+.facet{margin-top:18px}.axisHead,.estimate{display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(124px,1fr) minmax(141px,.8fr);align-items:center;gap:18px;padding:12px 14px}
+.axisHead{border-radius:7px;background:#edf3f5;color:#395967;font-size:12px}.axisHead b{font-size:15px;color:#163d52}.scale{display:flex;justify-content:space-between;font-family:Arial}.estimate{width:100%;border:1px solid transparent;text-align:left;border-bottom-color:#e4eeee;font-size:13px;border-radius:0;background:white;color:#1d4559;min-width:0;overflow-wrap:anywhere}
+.estimate[aria-pressed=true]{border-color:#87c7b8;background:#eaf8f4;box-shadow:inset 3px 0 #00776d;border-radius:7px}
+.estimate:hover{border-radius:7px}.estimate small{font-size:12px;line-height:1.65}.estimate .point,.axisHead>span:last-child{text-align:right}.point b{font:600 16px/1.18 Arial}
+.rail{position:relative;height:36px;background:linear-gradient(to right,#deebef 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid #deebef}.rail:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #455d70}
+.rail i,.rail b{position:absolute;display:block;top:50%;transform:translateY(-50%);background:#08786d}.rail i{height:3px}.rail i:before,.rail i:after{position:absolute;content:"";height:11px;top:-4px;width:2px;background:inherit}.rail i:after{right:0}.rail b{width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 1.5px white}
+.estimate[aria-pressed=true] .rail b{background:#103f53;width:14px;height:14px;margin-left:-7px}
+.empty{padding:42px 14px;text-align:center;background:#f5f9fa;border-radius:10px}
+@media(max-width:1100px){.selectors{grid-template-columns:repeat(3,minmax(0,1fr))}#boardArea{grid-template-columns:minmax(0,1fr) 284px}.axisHead,.estimate{gap:10px;padding:11px 7px;grid-template-columns:1.3fr 1fr .92fr}}
+@media(max-width:940px){#boardArea{grid-template-columns:100%}#detail{position:static;max-height:none}#guide ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#toolbar{gap:0}.tabs{gap:1px}.tabs a,#help,.tabs button{padding:8px 6px;font-size:13px}.plot{padding:13px}.estimate,.axisHead{grid-template-columns:minmax(0,1fr) auto;gap:5px}.rail,.scale{grid-column:1/-1;grid-row:2}.scale{padding:0 3px}.rail{height:24px}.key{gap:6px}.plot h2{font-size:16px}.axisHead b{font-size:14px}.estimate .point{max-width:125px}.estimate small{font-size:11px}.download button{width:100%}}
+#demoBoard{color:#00675d;font-weight:600;text-decoration:none}
+.over .lead{padding:15px 0 10px}.over #notice{padding:8px 13px;margin-bottom:9px}.over #toolbar{margin-bottom:11px}
+#variations{margin-top:18px}#variations td,#variations th{text-align:left;padding:8px}#variations tr.current{background:#f1faf7}#variations button{padding:4px 8px;font:600 13px/1.8 Consolas,monospace;white-space:nowrap;min-width:86px}#variations td:last-child{white-space:nowrap}#detail>small{display:block;margin-top:4px}#variations table{min-width:544px}
+.over #detail .brief{margin:9px 0}.over #detail .sep{padding-top:10px;margin-top:11px}
+@media(min-width:1101px){.over .estimate{padding:9px 14px}.over .plot{padding-top:16px}}
+
+/* Guided tour */
+html.touring,html.touring body{overflow:hidden;overscroll-behavior:none}
+#guide{padding:0;margin:0;position:fixed;inset:0;z-index:200;isolation:isolate;cursor:default;touch-action:none}
+#light{position:absolute;border-radius:11px;box-shadow:0 0 0 2px #a0ffdf,0 0 0 7px #4de9cd25,0 0 0 200vmax rgba(3,13,23,.84);pointer-events:none}
+#tip{position:absolute;width:min(376px,calc(100vw - 24px));padding:18px 21px 20px;box-shadow:0 14px 60px #0005;border:0;background:#fff;z-index:2}
+#pointer{width:18px;height:18px;background:#fff;position:absolute;transform:translate(-50%,-50%) rotate(45deg);z-index:-1}
+#tip[data-pointer=left] #pointer{left:0;top:var(--yp)}#tip[data-pointer=right] #pointer{left:100%;top:var(--yp)}
+#tip[data-pointer=bottom] #pointer{left:var(--xp);top:100%}#tip[data-pointer=top] #pointer{left:var(--xp);top:0}
+#tip h2{font-size:21px;line-height:1.4;margin:12px 0 6px}#tip p{color:#415e70;line-height:1.78;margin:6px 0 20px}#tip button{padding:7px 13px;font-size:13px}
+#tip #dismiss{border:0;padding:3px 5px;color:#536e7b;background:none}#stepCount{font:bold 12px Arial;color:#577087}
+#tourDots{display:flex;gap:4px}#tourDots i{height:6px;width:6px;border-radius:4px;background:#d6e5e8}#tourDots i.here{width:19px;background:#00796c}
+#tip .flex{gap:8px}#tip button:focus-visible{outline:2px solid #13a695;outline-offset:2px}
+@media(max-height:520px){#tip{padding:10px 14px}#tip p{font-size:12px;margin:4px 0 8px}#tip h2{font-size:16px;margin:4px 0}#tip button{padding:4px 9px}}
+@media(max-width:380px){#tip{padding:15px}#tip button{padding:6px 9px}#tip h2{font-size:18px}}
+.quick{display:flex;gap:9px;margin:16px 0}.quick button{white-space:nowrap}.quick input{flex:1}.quick input::placeholder{font-size:13px}
+@media(max-width:600px){.quick{flex-direction:column}}
+/* Matrix and batch planning */
+.over .wrap{max-width:1480px}.over .controls{box-shadow:none}.over #toolbar{margin-bottom:14px}
+#map,#batch section{padding:21px 24px;margin-bottom:18px}#map{background:linear-gradient(120deg,#f6fcfb,white 38%);overflow:hidden}
+.mapTitle{padding-bottom:14px;border-bottom:1px solid var(--line)}.mapTitle h2,#batch h2{font-size:20px}#mapCount{color:#4c6e78;font-size:13px}#matrixPlan,.dark{background:#143f55;border:1px solid #143f55;color:white;padding:8px 14px}#matrixPlan:hover,.dark:hover{background:#06675e}
+.pickline{display:grid;grid-template-columns:68px 1fr;align-items:start;margin:14px 0}.pickline>strong{padding:6px 0 4px;color:#36556a}
+.tokens{display:flex;flex-wrap:wrap;gap:7px}.tokens button{border:1px solid #d8e6e8;border-radius:18px;padding:5px 13px;background:white;font-weight:500;font-size:13px;line-height:1.6}
+.tokens button:hover{color:#005950;background:#effdfa}.tokens button[aria-pressed=true]{border-color:#087b71;background:#087b71;color:white}
+#pickOutcomes button[aria-pressed=true],#oLine button[aria-pressed=true]{background:#235476;border-color:#235476}
+.gridScroll{overflow:auto;max-width:100%;margin:14px -2px 8px}
+.crossGrid{border-collapse:separate;table-layout:fixed;min-width:calc(140px + var(--cols,7)*125px);border-spacing:5px}
+.crossGrid td,.crossGrid th{padding:0;text-align:center;vertical-align:middle;background:none;overflow-wrap:anywhere;white-space:normal;border:0}
+.crossGrid th{color:#355267;font-weight:600;font-size:13px;padding:6px 5px;border-radius:6px;background:#edf3f6;line-height:1.4}
+.crossGrid th:first-child{width:138px;position:sticky;left:0;z-index:1;text-align:left;padding:10px 11px;background:#e8f2f3;color:#183d4c}
+.crossGrid thead th:first-child{background:#143f55;color:#fff}
+.crossGrid th button{font:inherit;border:none;padding:1px 0;background:transparent;color:inherit;text-align:inherit}
+.crossGrid th button.accent{color:#006f60;text-decoration:underline;text-underline-offset:4px}
+.cell{width:100%;height:62px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border-radius:7px;padding:6px 3px;line-height:1.32;border:1px solid transparent;font-size:13px}
+.cell b{font-weight:700;font-size:14px}.cell small{color:inherit;margin:0;font-size:12px;font-variant-numeric:tabular-nums}
+button.cell:hover,button.cell[aria-pressed=true]{background:#123f55;color:#fff;box-shadow:0 2px 4px #15455c22;border-color:#123f55}
+.absent{color:#99abb7;background:repeating-linear-gradient(135deg,#f5f8fa,#f5f8fa 6px,#edf2f5 6px,#edf2f5 7px)}
+.low{background:#d3f1e9;color:#07574d}.high{background:#fbe3ca;color:#894516}.mid{background:#e1eaf2;color:#314d68}.multi{background:#e5e1f7;color:#503b90}
+.attenuate:not(:hover){opacity:.61}.sw{display:inline-block;width:13px;height:11px;vertical-align:middle;margin-right:5px;border-radius:3px;border:1px solid #122c3712}
+.mapFoot{margin:9px 4px 0;color:#526d79;font-size:12px}.mapFoot small{font-size:12px}
+#boardArea{scroll-margin-top:14px}.adjLine{background:#f0f0fb;color:#433782;padding:10px;border-radius:7px}
+#board .selectors{grid-template-columns:1fr 1.32fr 1fr 1.2fr .7fr 1fr;gap:10px}
+#board .controls{margin-bottom:12px;padding:10px 20px}.moreFilters summary{margin:4px 0 0}.moreFilters summary span{color:#584087;font-weight:400}
+#board .controls:has(.moreFilters:not([open])){background:#f8fbfc}.mapFoot{line-height:1.7}#map .cell{height:63px}#batchProgress code{overflow-wrap:anywhere}
+#board .controls{border-left:3px solid #127467}
+@media(min-width:901px){.over .lead{padding:10px 0 6px}.over #notice{margin-bottom:7px}.over #toolbar{margin-bottom:9px}#map{padding-top:14px;padding-bottom:12px}.mapTitle{padding-bottom:9px}.pickline{margin:10px 0}#heat .gridScroll{margin:8px -4px 5px}}.controls .selectors label{margin-top:8px}.controls .selectors select{font-size:13px}
+.batchHeading{margin-bottom:14px}#batchSource,#historyBatch{width:auto;max-width:min(100%,440px)}
+.batchHeading label{margin:0}.params{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.params label{min-width:0}
+.designTile{border-radius:7px;background:#def1ec;color:#125852;padding:12px 4px}.designTile.self{background:#e7eefb;color:#264885}
+#batchProgress{overflow-wrap:anywhere}#batchLog{scroll-margin-top:12px}.progress{margin:15px 0 8px;background:#e6eef2;border-radius:5px;height:7px;overflow:hidden}.progress span{display:block;height:100%;background:#008775}
+#batchRows table{min-width:915px}#batchRows td:last-child{width:20%;text-align:left}#batchRows th:last-child{text-align:left}
+#batchRows td:nth-child(5){white-space:nowrap}#batchRows button{padding:5px 8px;font-size:12px}
+.badge{display:inline-block;padding:4px 9px;color:#225683;background:#e9f2fe;border-radius:6px;white-space:nowrap;font-size:12px}.badge.SIGNED{background:#def1eb;color:#056157}.badge.BLOCKED,.badge.REJECTED{background:#fff1e1;color:#87501d}
+#bCov label{font-weight:400}.batchBack{margin:10px 0 0}
+@media(max-width:1100px){#board .selectors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ #map,#batch section{padding:15px 13px}.params,#board .selectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #batchSource,#historyBatch{max-width:100%;width:100%}.batchHeading .flex{min-width:0}
+ .pickline{display:block}.tokens{margin-top:6px;gap:5px}.tokens button{font-size:12px;padding:5px 9px}
+ .crossGrid{min-width:calc(100px + var(--cols,7)*108px);border-spacing:3px}.crossGrid th:first-child{width:99px;padding:5px}.crossGrid th{font-size:12px}.cell b{font-size:13px}.cell small{font-size:11px}
+ #toolbar .tabs{gap:4px}#toolbar .tabs button,#toolbar .tabs a{font-size:12px;padding:7px 6px}.mapFoot span{font-size:11px}
+}
+</style></head>
+<body>
+<header><div class="wrap"><nav><div class="flex"><div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" fill="none"><path d="M2 3L16 31L30 3" stroke="#83e2ca" stroke-width="4"/><path d="M3 15H11L15 7L19 21L23 15H30" stroke="white" stroke-width="2"/></svg>V-PASS <span class="ver">V3.2</span></div><span class="dim">疫苗人群研究工作台</span></div><span class="status" id="mode">● 本地工作台</span></nav></div></header>
+<div class="wrap"><div class="row lead"><div><div class="kicker" id="kicker">VACCINE SURVEILLANCE</div><h1 id="title">研究与复核</h1></div><div id="who" class="flex"></div></div>
+<div id="msg" class="notice" role="status" hidden></div><div class="notice" id="notice">仅限探索性分析，不可直接用于医疗决策或监管上报。</div>
+<section id="unlock" hidden><h2>研究项目登录</h2><p class="muted">输入本项目分配的角色凭据，凭据仅保留在当前页面内存中。</p><input type="password" id="token" autocomplete="off" placeholder="角色凭据"><button class="main full" id="login">进入研究项目</button></section>
+<div id="toolbar" class="row" hidden>
+ <div class="flex tabs"><button id="openStudy">研究工作台</button><button id="openBatch">交叉分析</button><button id="openBoard">结果总控台</button><a id="lab" href="/lab" title="教材全文检索、十库字段字典与通用统计分析">方法工作台 ↗</a></div>
+ <button id="help" aria-controls="guide">操作向导</button>
+</div>
+<div id="batch" hidden>
+ <div class="row batchHeading"><div class="flex"><label for="batchSource">研究数据源</label><select id="batchSource"></select></div>
+ <div class="flex"><button id="newBatch" class="main">＋ 新建交叉分析</button><button id="refreshBatch">刷新进度</button></div></div>
+ <section id="composer">
+  <div class="row"><div><div class="kicker">01　/　研究范围</div><h2>选择疫苗与疾病</h2></div><button id="autoPlan" class="dark">自动编排全部可用组合</button></div>
+  <div class="quick"><input id="pairText" aria-label="输入疫苗和疾病清单" placeholder="流感疫苗、轮状病毒疫苗 × 肠套叠、惊厥　或　乙肝疫苗 × 全部疾病" maxlength="360"><button id="readPairs">按清单编排</button></div>
+  <div id="pickVaccines" class="pickline"></div><div id="pickOutcomes" class="pickline"></div>
+  <details id="batchConditions"><summary>人群、观察期与调整变量</summary>
+   <div class="params"><label>性别<select id="bSex"><option value="ALL">全部性别</option><option value="1">男性</option><option value="2">女性</option></select></label><label>最低年龄<input type="number" min="0" max="120" id="bMin"></label><label>最高年龄<input type="number" min="0" max="120" id="bMax"></label><label>开始日期<input type="date" id="bStart"></label><label>结束日期<input type="date" id="bEnd"></label></div>
+   <div class="flex" id="bCov"></div><small>队列采用勾选的基线变量。单一性别组内自动排除性别。自身对照分析按固定时间窗比较。</small>
+  </details>
+  <div class="sep row"><div><div class="kicker">02　/　方案预览</div><h2 id="combinationCount" aria-live="polite"></h2></div><div class="flex"><button id="handoff" hidden>带入本机演示服务 ↗</button><button id="submitBatch" class="main">冻结整批协议并提交 →</button></div></div>
+  <div id="preview"></div>
+  <p class="muted" id="planNote"></p>
+ </section>
+ <section id="batchLog" hidden><div class="row"><div><div class="kicker">03　/　批次档案</div><h2>计算与复核</h2></div><select id="historyBatch" aria-label="切换批次"></select></div><div id="batchProgress"></div><div id="batchRows"></div></section>
+ <div id="noBatch" class="empty" hidden></div>
+</div>
+<div id="board" hidden>
+<section class="controls">
+ <div class="row"><div class="flex"><strong id="coverage"></strong><small id="asOf"></small></div>
+ <div class="flex"><a hidden id="demoBoard" href="/samples/dashboard.html" target="_blank" rel="noopener">查看多结局演示 ↗</a><button id="clear">清除筛选</button><button id="refreshBoard">刷新结果</button></div></div>
+ <details class="moreFilters" id="advanced"><summary>按人群、变量、效应量或数据源筛选　<span id="filterSummary"></span></summary><div class="selectors" id="facets"></div></details>
+</section>
+<section id="map" hidden>
+ <div class="row mapTitle"><div><div class="kicker">VACCINE × OUTCOME</div><h2>疫苗与疾病矩阵</h2></div><div class="flex"><span id="mapCount"></span><button id="matrixPlan">编排交叉分析 →</button></div></div>
+ <div id="vLine" class="pickline"></div><div id="oLine" class="pickline"></div>
+ <div id="heat"></div>
+ <div class="row mapFoot"><div class="flex"><span><i class="sw low"></i>区间低于 1</span><span><i class="sw high"></i>区间高于 1</span><span><i class="sw mid"></i>区间含 1</span><span><i class="sw multi"></i>多个方案</span><span>— 暂无已签发结果</span></div><small>选择格子查看下方的方案与区间 ↓</small></div>
+</section>
+<div id="boardArea">
+ <section class="plot">
+ <div class="row"><h2>效应量与 95% 置信区间</h2><span class="tag" id="shown" role="status"></span></div>
+ <div class="key"><span>●　点估计</span><span>├──┤　95% CI</span><span>┆　无效值</span><span>选择任一行查看变量</span></div>
+ <figure id="figure" aria-label="已签发主分析森林图"></figure>
+ <div id="variations" hidden></div>
+ <p class="muted" id="disclaimer">每行对应一次签发的主分析。各分面独立定标，研究人群可能重叠。多结局探索与亚组差异需另行验证，不能据此推断因果关系。</p>
+ </section>
+ <section id="detail" tabindex="-1" aria-label="选中分析的详细信息"></section>
+</div>
+</div>
+<main id="work" hidden>
+<aside><section id="samples" hidden></section>
+<section id="data" hidden><div class="row"><h2>数据与协议</h2><button id="reload">刷新</button></div>
+<label for="ds">研究数据源</label><select id="ds"></select><p id="quality" class="muted"></p>
+<div id="upload" hidden><label for="file">导入已授权的最小化数据</label><input id="file" type="file" accept=".csv,.parquet,.xlsx"><button class="full" id="ingest">导入并检查质量</button></div>
+<div id="form" hidden>
+<label for="query">研究问题</label><input id="query" maxlength="180" placeholder="流感疫苗与心脑血管事件">
+<button id="plan" class="full">识别研究条件</button><p class="muted" id="hint">仅提取支持的条件，请核对下方协议。</p>
+<label for="vx">疫苗</label><select id="vx"></select>
+<label for="ox">结局</label><select id="ox"></select><p class="muted" id="design"></p>
+<details open><summary>人群与时间范围</summary><div class="two"><div><label for="min">最低年龄</label><input type="number" min="0" max="120" id="min" placeholder="不限"></div>
+<div><label for="max">最高年龄</label><input type="number" min="0" max="120" id="max" placeholder="不限"></div></div>
+<label for="sex">性别</label><select id="sex"><option value="ALL">全部</option><option value="1">男</option><option value="2">女</option></select>
+<label for="start">起止日期</label><div class="two"><input type="date" id="start"><input aria-label="结束日期" type="date" id="end"></div></details>
+<details id="adjust"><summary>调整变量</summary><p class="muted" id="sexNote" hidden>单一性别组内性别恒定，已从调整变量中排除。</p><div id="cov"></div><small>请确认测量早于索引日，避免纳入结局或中介变量。</small></details>
+<button class="main full" id="submit" disabled>冻结快照并提交协议</button></div></section>
+<section id="dir" hidden><h3>项目字段目录</h3><p class="muted">检索已建索引的元数据。结果仅供选列，需核对来源与时点。</p><input id="term" placeholder="字段、中文名或别名"><button class="full" id="find">检索候选变量</button><div id="hits"></div></section>
+<section id="archive" hidden></section><section id="ledger" hidden></section></aside>
+<article id="result"></article></main><div class="end">V-PASS 3.2.0　·　离线研究原型　|　代码与数据版本绑定　|　仅供方法验证</div></div>
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText" hidden>
+ <div id="light"></div>
+ <section id="tip"><i id="pointer"></i>
+ <div class="row"><div class="flex"><span class="kicker">V-PASS　使用向导</span><span id="stepCount"></span></div><button id="dismiss">跳过 ×</button></div>
+ <div aria-live="polite"><h2 id="tourTitle"></h2><p id="tourText"></p></div>
+ <div class="row"><span id="tourDots"></span><div class="flex"><button id="prev">上一步</button><button id="next" class="main">下一步 →</button></div></div>
+ </section>
+</div>
+<script>
+'use strict';
+const DEMO = null;
+const FIXTURE = null;
+const $=id=>document.getElementById(id), show=(id,yes=true)=>$(id).hidden=!yes;
+const e=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dp=n=>n==null?'—':Number(n).toFixed(3);
+const stages={PROTOCOL_REVIEW:'待协议审核',RESULT_REVIEW:'待结果复核',SIGNED:'已签发',REJECTED:'已驳回',QUEUED:'等待计算',COMPUTED:'等待批次校正',BLOCKED:'暂不可估'},roles={analyst:'分析员',reviewer:'协议审核员',signer:'结果签发员'};
+const METHOD_ROWS = [];
+const design=x=>x==='SCCS'?'自身对照病例系列 · 固定窗口':'固定索引队列 · 探索性';
+let token='',mode='',role='',cat=null,jobs=[],active=null,busy=false;
+function msg(t,good=false){$('msg').className='notice'+(good?' good':'');$('msg').innerHTML='<button id="close">×</button>'+e(t);$('close').onclick=()=>show('msg',false);show('msg')}
+async function task(f){
+ if(busy)return;busy=true;document.body.classList.add('wait');msg('正在本机处理，请稍候…',true);
+ try{let feedback=await f();if(typeof feedback==='string')msg(feedback,true);else show('msg',false)}
+ catch(err){msg(err.message||'操作失败，请检查工作区与协议。')}
+ finally{busy=false;document.body.classList.remove('wait');if(pendingGuide){pendingGuide=false;startGuide()}}
+}
+async function api(path,body,extra={}){
+ if(DEMO)throw Error('静态示例不连接服务器');
+ const headers={Authorization:'Bearer '+token,...extra};
+ if(body!==undefined&&!(body instanceof Blob)){headers['Content-Type']='application/json';body=JSON.stringify(body)}
+ const r=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',body,headers,cache:'no-store'});
+ if(!r.ok){let x=await r.json().catch(()=>({}));throw Error(x.detail||'操作未完成，请核验角色、协议及本地服务。')}
+ return path.startsWith('reports/')?r.text():r.json()
+}
+function opt(v,t,off=false){return '<option value="'+e(v)+'" '+(off?'disabled':'')+'>'+e(t)+'</option>'}
+function drawRows(head,rows){return '<div class="table"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function stats(s,p,f,filters){
+ if(s.redacted)return '<section><h2>结果已保护</h2><p>'+e(s.brief)+'</p></section>';
+ const metrics=[s.effect_metric_name,'95% 置信区间','P 值'],values=[dp(s.primary_effect),s.primary_ci?.map(dp).join(' – '),s.primary_p!=null&&s.primary_p<.001?'< 0.001':dp(s.primary_p)];
+ const rows=s.estimates.filter(x=>x.ci?.length===2&&x.ci[0]>0&&x.estimate>0);
+ const span=Math.max(.18,...rows.flatMap(x=>x.ci.map(n=>Math.abs(Math.log(n)))))*1.12;
+ const pos=n=>50+Math.log(n)*50/span;
+ const forest=rows.map(x=>[e(x.method_label),'<div class="ci"><div class="axis"><i style="left:'+pos(x.ci[0])+'%;width:'+(pos(x.ci[1])-pos(x.ci[0]))+'%"></i><b style="left:'+pos(x.estimate)+'%"></b></div></div>',dp(x.estimate)+'<br><small>'+e(x.ci.map(dp).join(' – '))+'</small>']);
+ return '<section><div class="row"><h2>主要结果</h2><button id="jump">查看计算过程 ↓</button><span class="tag">'+(s.calibration_sensitivity?'校准仅作敏感性分析':'主分析未校准')+'</span></div><div class="stats">'+metrics.map((x,i)=>'<div><small>'+e(x)+'</small><b>'+e(values[i])+'</b></div>').join('')+'</div><p class="brief">'+e(s.brief)+'</p>'+
+ '<ul class="muted">'+s.limitations.map(l=>'<li>'+e(l)+'</li>').join('')+'</ul></section>'+
+ (s.method_html?'<section id="chain"><div class="row"><h2>统计分析全过程</h2><button id="backToBoard">返回总控台</button><span class="tag">同一快照 · 可复核</span></div><p class="muted">'+e(p.vaccine.label)+' · '+e(p.outcome.label)+'　/　'+e(filters.join(' · '))+(f.adjustment_covariates.length?' · 调整 '+f.adjustment_covariates.length+' 项':'')+'</p><div class="vp-switch" id="focus"></div>'+s.method_html+'</section>':'')+
+ (forest.length?'<section><div class="row"><h2>不同方法的估计结果</h2><small>对数刻度 · 中线为 1</small></div>'+drawRows(['方法','点估计及区间','估计值 / 95% CI'],forest)+'<p class="muted">各方法的效应量定义可能不同，请结合技术报告解读。</p></section>':'')+
+ (s.balance?.length?'<section><details><summary>基线平衡　加权后最大 |SMD|　'+e(s.max_smd_post)+'</summary>'+drawRows(['变量','调整前','调整后'],s.balance.map(b=>[e(b.covariate_id),e(b.smd_raw),e(b.smd_iptw)]))+'</details></section>':'')
+}
+function display(j){
+ active=j;
+ if(!j){$('result').innerHTML='<section><span class="kicker">WORKFLOW</span><h2>本数据源还没有研究记录</h2><div class="steps"><span>① 确认协议</span><i></i><span>② 审核计算</span><i></i><span>③ 复核签发</span></div><p>分析员选择疫苗与结局，核对人群、时间和调整变量后提交。协议审核通过后才会计算，签发前从冻结快照重算。</p><p class="brief">'+(mode==='demo'?'可从区域基准库开始。输入“流感疫苗与心脑血管事件”，点击“识别研究条件”，核对后提交。用右上角菜单依次切换模拟审核角色。':'请由分析员先导入经批准的最小化数据，核对来源、数据质量和基线变量。')+'</p></section>';return}
+ const p=j.protocol,f=p.filters,idx=Object.keys(stages).indexOf(j.stage),signed=j.stage==='SIGNED',first=j.stage==='PROTOCOL_REVIEW',canVote=!DEMO&&(!p.batch||!!j.multiplicity)&&(first?role==='reviewer':j.stage==='RESULT_REVIEW'&&role==='signer');
+ const filters=[f.sex==='1'?'男':f.sex==='2'?'女':'全部性别',...f.where_rules.map(x=>x.label),f.date_start?f.date_start+' 至 '+f.date_end:'全观察期'];
+ const hashrow=(name,text)=>'<p><small>'+e(name)+'</small><br><code>'+e(text)+'</code></p>';
+ let html='<section><div class="row"><span class="kicker">'+(DEMO?'SYNTHETIC STUDY':'STUDY '+e(j.id.slice(0,8)))+'</span><span class="tag">'+(DEMO?'合成示例 · 已重算':e(stages[j.stage]))+'</span></div><h2 class="sp">'+e(p.vaccine.label)+' 与 '+e(p.outcome.label)+'</h2><p class="muted">'+e(design(f.design))+'　/　'+e(p.dataset.label)+'</p>';
+ if(!DEMO&&j.stage!=='REJECTED')html+='<div class="steps">'+['协议提交','审核计算','复核签发'].map((a,i)=>'<span class="'+(idx>=i?'ok':'')+'">'+(idx>=i?'● ':'○ ')+a+'</span>').join('<i></i>')+'</div>';
+ html+='<details class="sep" '+(!DEMO&&!signed?'open':'')+'><summary>研究协议与变量</summary><p>疫苗编码　'+e(p.vaccine.codes.join(' / '))+'</p><p>结局前缀　'+e(p.outcome.icd_prefixes.join(' / '))+'</p><p>'+e(filters.join(' · '))+'</p><p>随访设置　'+e(f.followup_days)+' 天　洗脱期设置　'+e(f.washout_days)+' 天</p><p>调整变量　'+e(f.adjustment_covariates.join('、')||'无')+'</p><p>质量状态　'+e(p.quality)+'　随机种子　'+e(p.random_seed)+'</p><p>'+e(p.notices.join('。'))+'</p></details>';
+ if(p.batch)html+='<div class="batchBack"><button id="toBatch">交叉分析 · '+e(p.batch.id.slice(0,8))+' →</button>　'+p.batch.index+' / '+p.batch.size+'</div>'+adjustLine(j.multiplicity)+(j.reason?'<p class="notice">'+e(j.reason)+'</p>':'');
+ if(canVote)html+='<div class="flex sep"><button id="approve" class="main">'+(first?'协议通过并计算':'重算一致后签发')+'</button><button id="reject">驳回</button></div>';
+ else if(!DEMO&&idx<2)html+='<p class="brief">请由'+(first?'协议审核员':'结果签发员')+'核对后操作。</p>';
+ html+='</section>';
+ if(signed)html+='<section class="row download"><div><strong>'+e(p.vaccine.label)+'与'+e(p.outcome.label)+'分析报告</strong><small>决策简报　·　疾控报告　·　统计技术报告</small></div><button class="main" data-doc="combined">下载综合报告 ↓</button></section>';
+ if(j.summary)html+=stats(j.summary,p,f,filters);
+ html+='<section><div class="row"><h2>复核记录</h2>'+(!DEMO&&j.summary?'<button id="verify">从快照重新计算</button>':'')+'</div><p class="muted">'+e(j.computed_at||j.submitted_at)+'</p><details><summary>查看版本与完整摘要</summary>'+hashrow('运行编号',j.id)+hashrow('数据 SHA-256',p.data_sha256)+(p.uploaded_file_sha256?hashrow('源文件 SHA-256',p.uploaded_file_sha256)+hashrow('映射 SHA-256',p.source_mapping_sha256):'')+hashrow('协议 SHA-256',j.protocol_sha256)+(j.result_sha256?hashrow('结果 SHA-256',j.result_sha256):'')+hashrow('代码 SHA-256',p.environment.code)+hashrow('运行环境',JSON.stringify(p.environment))+'</details></section>';
+ if(p.plan){
+ const guide='<section><div class="row"><h2>预设分析方案</h2><span class="tag">双侧 α = 0.05</span></div><p>'+e(p.plan.primary)+'</p><p>'+e(p.plan.selection)+'</p><p>'+e(p.plan.censoring)+'</p><p class="muted">'+e(p.plan.assumptions)+'</p></section>';
+ if(first)html=guide+html
+ }
+ $('result').innerHTML=html;
+ if($('chain')){
+ $('backToBoard').hidden=!(signed&&picked===j.id);
+ $('backToBoard').onclick=()=>task(async()=>{picked=j.id;await switchView('board');drawFigure();$('board').scrollIntoView({block:'start'})});
+ $('jump').onclick=()=>$('chain').scrollIntoView({block:'start'});
+ const blocks=Array.from($('chain').querySelectorAll('.vp-step'));
+ const tabs=p.filters.design==='SCCS'?['纳排','时间窗','精确推断','偏倚核查','敏感性','教材依据']:['纳排','人时','权重','基线平衡','模型诊断','敏感性','教材依据'];
+ $('focus').innerHTML=['全部',...tabs].map((t,i)=>'<button data-step="'+i+'" class="'+(i===0?'on':'')+'">'+t+'</button>').join('');
+ const buttons=Array.from($('focus').querySelectorAll('button'));
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(c=>c.classList.toggle('on',c===b));blocks.forEach((z,k)=>z.hidden=i>0&&k!==i-1)})
+ }
+ 
+ if($('toBatch'))$('toBatch').onclick=()=>task(async()=>{batchId=p.batch.id;await switchView('batch');if(DEMO){families=[FIXTURE.batch];renderBatch(FIXTURE.batch)}$('batchLog').scrollIntoView({block:'start'})});
+ if(canVote&&j.summary?.redacted)$('approve').disabled=true;
+ if(canVote)for(const act of ['approve','reject'])$(act).onclick=()=>task(async()=>{
+   if(!confirm(act==='reject'?'确认驳回本协议或结果？':'已核对当前研究对象、方法和限制，确认执行本次审核？'))return;
+   const updated=await api('workflow/gate',{run_id:j.id,stage:j.stage,approve:act==='approve',binding:first?j.protocol_sha256:j.result_sha256});
+   await historyList(updated.id);return stages[updated.stage]
+ });
+ if($('verify'))$('verify').onclick=()=>task(async()=>{const r=await api('history/verify/'+j.id,{});if(!r.verified)throw Error('重算结果不一致，禁止用于研究。');await audit();return '重算一致　'+r.result_sha256.slice(0,18)+'…'});
+ if(signed)$('result').querySelector('[data-doc]').onclick=()=>task(()=>downloadStudy(j.id));
+}
+function list(id){
+ const name=DEMO?'samples':'archive',selected=jobs.find(j=>j.id===id)||jobs[0];
+ $(name).innerHTML='<h2>'+(DEMO?'示例研究':'研究档案 · '+jobs.length)+'</h2>'+jobs.map((j,i)=>'<button class="wide '+(j===selected?'on':'')+'" data-i="'+i+'">'+e(j.protocol.vaccine.label)+'<small>'+e(j.protocol.outcome.label)+'</small><small>'+e(DEMO?j.overview.group+' · '+(j.overview.adjust.length?'调整 '+j.overview.adjust.length+' 项':'自身对照'):stages[j.stage]+' · '+j.id.slice(0,8))+'</small></button>').join('');
+ $(name).querySelectorAll('button').forEach(b=>b.onclick=()=>list(jobs[+b.dataset.i].id));
+ show(name,!!jobs.length);display(selected)
+}
+async function audit(){
+ const a=await api('security/verify-ledger');$('ledger').innerHTML='<div class="row"><h3>本地审计链</h3><span class="tag">校验一致</span></div><p>'+a.events+' 条事件　·　<code>'+e(a.head.slice(0,15))+'</code></p>';show('ledger')
+}
+async function historyList(id){
+ const d=$('ds').value;
+ jobs=d?await api('history/runs?dataset_id='+encodeURIComponent(d)):[];await audit();list(id)
+}
+function reset(){for(const id of ['start','end','min','max','vx','ox'])$(id).value='';$('sex').value='ALL';syncSex();$('submit').disabled=true;$('design').textContent='';show('adjust',false)}
+function syncSex(){
+ const field=$('cov').querySelector('input[value="person.gender_source_value"]');
+ const fixed=$('sex').value!=='ALL';
+ show('sexNote',fixed&&!!field);
+ if(!field||field.disabled===fixed)return;
+ if(fixed){field.dataset.prior=String(field.checked);field.checked=false}
+ else field.checked=field.dataset.prior==='true';
+ field.disabled=fixed;
+}
+$('sex').onchange=syncSex;
+function selection(){
+ syncSex();
+ const o=cat.outcomes.find(o=>o.id===$('ox').value&&o.present);
+ $('design').textContent=o?design(o.default_design)+' · '+o.icd_prefixes.join(' / '):'';
+ show('adjust',o?.default_design==='COHORT_TTE');$('submit').disabled=!cat.allowed||!o||!$('vx').value
+}
+async function loadData(id){
+ const d=$('ds').value;cat=null;jobs=[];active=null;show('form',false);show('archive',false);show('ledger',false);$('result').innerHTML='';$('quality').textContent='';$('query').value='';$('hits').innerHTML='';reset();
+ if(d){
+  cat=await api('phenome/catalog?dataset_id='+encodeURIComponent(d));
+  $('quality').textContent='质检 '+cat.quality+'　·　'+(cat.allowed?'可提交协议':'已阻断，请核对数据')+'　·　'+cat.variables.length+' 项变量。'+cat.notices.join('。');
+  $('vx').innerHTML=opt('','选择疫苗')+cat.vaccines.map(x=>opt(x.id,x.label)).join('');
+  $('ox').innerHTML=opt('','选择结局')+cat.outcomes.map(x=>opt(x.id,x.label+(x.present?'':' · 未记录'),!x.present)).join('');
+  $('cov').innerHTML=cat.variables.filter(x=>x.adjust).map(x=>'<label><input type="checkbox" value="'+e(x.id)+'" '+(x.default_adjust?'checked':'')+'> '+e(x.name)+'</label>').join('');
+  show('form',role==='analyst')
+ }
+ await historyList(id)
+}
+async function boot(did,id){
+ const b=await api('bootstrap');role=b.role;show('unlock',false);show('work');show('data');show('dir',mode==='research');show('upload',mode==='research'&&role==='analyst');
+ $('ds').innerHTML=b.datasets.map(x=>opt(x.id,x.label)).join('');if(b.datasets.some(x=>x.id===did))$('ds').value=did;
+ if(mode==='demo'){
+  $('who').innerHTML='<span>模拟身份</span><select id="role">'+Object.keys(roles).map(r=>opt(r,roles[r])).join('')+'</select>';$('role').value=role;
+  $('role').onchange=()=>task(async()=>{token=$('role').value;await boot($('ds').value,active?.id)})
+ }else{$('who').innerHTML='<span class="tag">'+roles[role]+'</span><button id="logout">退出</button>';$('logout').onclick=()=>location.reload()}
+ await loadData(id);await initView()
+}
+async function downloadStudy(id){
+ const body=DEMO?DEMO.find(j=>j.id===id).files.combined:await api('reports/'+id);
+ saveReport(body,id);
+ if(!DEMO)await audit();
+}
+function saveReport(body,id){
+ const title=new DOMParser().parseFromString(body,'text/html').title.replace(/[\\/:*?"<>|]/g,'-');
+ const url=URL.createObjectURL(new Blob([body],{type:'text/html;charset=utf-8'})),link=document.createElement('a');
+ link.href=url;link.download=title+'_'+id.slice(0,8)+'.html';link.target='_blank';link.rel='noopener';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+let tourSteps=[],turn=0,tourFocus=null,anchor=null,frame=0,pendingGuide=false;
+const memoryKey=()=> 'vpass-tour32-'+mode;
+function tourPlan(){
+ const matrix=[
+ ['#vLine','#by-exposure','先选疫苗','点击疫苗名称，矩阵会聚焦对应的一行。再次点击可取消筛选。'],
+ ['#oLine','#by-outcome','再选疾病','一列对应一个疾病结局。短横线表示当前没有符合条件的签发结果。'],
+ ['#heat .cell[data-pair]','#coverage','读取效应量','选择格子查看估计与 95% 置信区间。有多个方案时可逐项对照，颜色只描述区间与 1 的位置。'],
+ ['#figure .estimate','#figure','核对具体方案','选择森林图中的一行，查看人群、调整变量和时间范围。'],
+ ['#downloadBoard','#openBatch','保存或继续分析','选中分析后可以下载综合报告，或到交叉分析页编排新的研究。']];
+ const batchSteps=[
+ ['#batchSource','#openBatch','锁定数据源','同一批次使用同一份数据快照。每种疫苗与每个结局只配对一次。'],
+ ['#pickVaccines','#historyBatch','选择疫苗','可单选、多选，也可点击自动编排，让系统根据数据目录选择全部可用项。'],
+ ['#pickOutcomes','#batchProgress','选择疾病结局','系统按结局分配队列或自身对照设计。多个疾病会生成独立的研究协议。'],
+ ['#preview','#batchRows','检查每组设计','核对矩阵与纳入条件。HR 为加权队列风险比，RI 为自身对照相对发生率。'],
+ ['#submitBatch','#refreshBatch','提交与跟踪',DEMO?'点击回看批次可检查预先计算的合成结果。新计算请运行 start_v3.cmd。':'一次提交全批。审核员确认后队列自动运行，再由签发员复算并签发。']];
+ if(tab==='batch')return batchSteps;
+ if(tab==='board')return $('map').hidden?[
+ ['#coverage','#openBoard','查看签发范围','这里只有本项目已经签发的主分析。'],
+ ['#figure','#boardArea','定位分析','有结果后，系统按指标分开展示置信区间。'],
+ ['#openBatch','#openStudy','开始交叉分析','选择多个疫苗和疾病，创建第一个批次。']]:matrix;
+ if(!DEMO&&role!=='analyst')return [
+ ['#ds','#who','选择项目数据','切换到需要复核的数据源。'],['#archive button','#reload','查看研究档案','选择待审核记录，逐项检查协议或计算细节。'],
+ ['#openBatch','#who','批量复核','协议审核后自动计算全部组合，签发仅限复算一致的可披露结果。'],['#openBoard','#toolbar','检查签发结果','在总控台查看每项已签发结果。']];
+ return DEMO?[
+ ['#samples .on','#samples','从一项研究开始','选中一项疫苗与疾病的研究，即可查看对应人群、调整方案和分析结果。'],
+ ['#result details summary','#jump','先核对研究条件','展开这里，可以检查疫苗编码、结局定义、观察时间和模型变量。'],
+ ['[data-doc]','#result','一键下载完整报告','每项研究只需下载一个文件，内含决策简报、疾控报告和统计技术报告。'],
+ ['#openBatch','#toolbar','一次编排多项研究','在交叉分析中分别勾选疫苗和疾病，即可生成全部配对，并回看真实执行过的合成批次。'],
+ ['#openBoard','#toolbar','从总控台比较结果','疫苗按行、疾病按列。点选格子即可查看不同人群和调整变量下的结果。']]:[
+ ['#ds','#data','从数据源开始','先选定数据源。系统会检查数据质量并识别可用的疫苗与疾病。'],
+ ['#query','#file','定义研究问题','可输入一组疫苗与结局，识别后核对人群、观察期和调整变量。'],
+ ['#openBatch','#toolbar','一次编排多组分析','打开交叉分析，自动生成多个疫苗与多个疾病的全部组合。'],
+ ['#who','#archive','审核、计算与签发',mode==='demo'?'演示时从这里切换审核员和签发员。协议通过后自动计算，签发时逐项复算。':'提交后由独立审核员和签发员分别登录核对。'],
+ ['#openBoard','#toolbar','进入疫苗与疾病矩阵','在总控台按行列查看已签发结果，点开每项分析即可下载报告。']];
+}
+const visibleNode=sel=>Array.from(document.querySelectorAll(sel)).find(n=>n.getClientRects().length>0);
+function beginTour(){
+ if(!$('guide').hidden)return;
+ tourFocus=document.activeElement;tourSteps=tourPlan();turn=0;
+ for(const n of document.querySelectorAll('body>header,body>.wrap'))n.inert=true;
+ show('guide');document.documentElement.classList.add('touring');tourStep(0);
+}
+function tourStep(delta){
+ turn+=delta;
+ if(turn===tourSteps.length){endTour();return}
+ const [target,backup,title,txt]=tourSteps[turn];
+ anchor=visibleNode(target)||visibleNode(backup)||$('toolbar');
+ const scroller=anchor.closest('aside,.gridScroll,#detail');
+ if(scroller){
+   const bounds=scroller.getBoundingClientRect(),a=anchor.getBoundingClientRect();
+   if(a.top<bounds.top||a.bottom>bounds.bottom)scroller.scrollTop+=a.top-bounds.top-10;
+   if(a.left<bounds.left||a.right>bounds.right)scroller.scrollLeft+=a.left-bounds.left-10;
+ }
+ $('tourTitle').textContent=title;$('tourText').textContent=txt;
+ $('stepCount').textContent=(turn+1)+' / '+tourSteps.length;
+ $('tourDots').innerHTML=tourSteps.map((_,i)=>'<i class="'+(i===turn?'here':'')+'"></i>').join('');
+ $('prev').disabled=turn===0;$('next').textContent=turn===tourSteps.length-1?'完成 ✓':'下一步 →';
+ $('next').focus({preventScroll:true});
+ positionTour(true);
+}
+function positionTour(move=false){
+ if(!anchor||$('guide').hidden)return;
+ const W=innerWidth,H=innerHeight,tip=$('tip'),hole=$('light'),wide=W>760;
+ let r=anchor.getBoundingClientRect();
+ const tw=tip.offsetWidth,th=tip.offsetHeight,g=22,pad=12;
+ const side=wide&&Math.max(W-r.right,r.left)>tw+g+pad;
+ const cap=Math.max(38,side?H-50:H-th-g-52);
+ if(move&&(r.top<18||r.bottom>H-18||(!side&&Math.max(r.top,H-r.bottom)<th+g+pad))){
+   const y=side?(H-Math.min(r.height,cap))/2:Math.max(20,(H-th-g-Math.min(r.height,cap))/2);
+   window.scrollBy(0,Math.round(r.top-y));r=anchor.getBoundingClientRect();
+ }
+ const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+ const left=clamp(r.left-6,6,W-30),right=clamp(r.right+6,left+18,W-6);
+ let top=clamp(r.top-6,6,H-30),bottom=clamp(r.bottom+6,top+20,Math.min(H-6,top+cap));
+ if(!side&&H-bottom<th+g+pad&&top<th+g+pad)bottom=Math.max(top+12,H-th-g-pad);
+ const x=(left+right)/2,y=(top+bottom)/2;
+ Object.assign(hole.style,{left:left+'px',top:top+'px',width:(right-left)+'px',height:(bottom-top)+'px'});
+ let tx,ty,where;
+ if(side){
+  const toRight=W-right>tw+g+pad;
+  where=toRight?'left':'right';tx=toRight?right+g:left-tw-g;ty=clamp(y-th/2,pad,H-pad-th);
+ }else{
+  const below=H-bottom>=th+g+pad-1;
+  where=below?'top':'bottom';tx=clamp(x-tw/2,pad,W-pad-tw);ty=below?bottom+g:top-g-th;
+ }
+ tx=clamp(tx,pad,W-pad-tw);ty=clamp(ty,pad,H-th-pad);
+ Object.assign(tip.style,{left:tx+'px',top:ty+'px'});
+ tip.dataset.pointer=where;
+ tip.style.setProperty('--xp',clamp(x-tx,18,tw-18)+'px');tip.style.setProperty('--yp',clamp(y-ty,18,th-18)+'px');
+}
+function endTour(){
+ anchor=null;show('guide',false);document.documentElement.classList.remove('touring');
+ for(const n of document.querySelectorAll('body>header,body>.wrap'))n.inert=false;
+ try{localStorage.setItem(memoryKey(),'done')}catch{}
+ tourFocus?.focus({preventScroll:true});window.scrollTo(0,tourScroll);
+}
+let tourScroll=0;
+function startGuide(){tourScroll=window.scrollY;beginTour()}
+$('help').onclick=startGuide;$('dismiss').onclick=endTour;$('prev').onclick=()=>tourStep(-1);$('next').onclick=()=>tourStep(1);
+document.addEventListener('keydown',evt=>{
+ if($('guide').hidden)return;
+ if(evt.key==='Escape')endTour();
+ else if(evt.key==='ArrowRight')tourStep(1);
+ else if(evt.key==='ArrowLeft'&&turn>0)tourStep(-1);
+ else if(evt.key==='Tab'){
+   const controls=[...$('guide').querySelectorAll('button:not(:disabled)')];
+   let i=controls.indexOf(document.activeElement)+(evt.shiftKey?-1:1);
+   controls[(i+controls.length)%controls.length].focus();
+ }else return;
+ evt.preventDefault()
+});
+window.addEventListener('resize',()=>{if(anchor){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>positionTour(true))}});
+window.addEventListener('scroll',()=>{if(anchor)positionTour(false)},{passive:true});
+let scopedBatch='';
+const fields=[['exposure','疫苗或类型'],['outcome','疾病或结局'],['group','研究人群'],['adjust','调整变量'],['metric','效应量'],['source','数据来源']];
+let overview=[],picked='',tab='',lastSnapshot='',inflight=false;
+const unique=a=>[...new Set(a)];
+const slim=t=>t.replace(/编码$/,'');
+function rowChoice(id,title,items,selected,key){
+ $(id).innerHTML='<strong>'+title+'</strong><div class="tokens">'+['',...items].map((v,i)=>'<button data-choose="'+key+'" data-value="'+e(v)+'" aria-pressed="'+(v===selected)+'">'+e(v?slim(v):'全部')+'</button>').join('')+'</div>';
+}
+function matrix(){
+ const all=overview.filter(r=>r.kind==='vaccine'&&(!scopedBatch||r.multiplicity?.id===scopedBatch));
+ show('map',!!all.length);
+ if(!all.length){$('heat').replaceChildren();return}
+ const vax=unique(all.map(r=>r.exposure)),out=unique(all.map(r=>r.outcome));
+ const x=$('by-exposure').value,y=$('by-outcome').value;
+ const scope=all.filter(r=>fields.slice(2).every(([k])=>!$('by-'+k).value||choices(r,k).includes($('by-'+k).value)));
+ rowChoice('vLine','疫苗',vax,x,'exposure');rowChoice('oLine','疾病',out,y,'outcome');
+ const cells=new Map();
+ for(const r of scope){
+  const k=r.exposure+'|'+r.outcome;
+  if(!cells.has(k))cells.set(k,[]);
+  cells.get(k).push(r)
+ }
+ $('mapCount').textContent=(scopedBatch?'已筛选批次 '+scopedBatch.slice(0,8)+'　·　':'')+vax.length+' 种疫苗　×　'+out.length+' 个结局　 ·　'+cells.size+' 个组合有结果';
+ const box=(v,o)=>{
+  const rows=cells.get(v+'|'+o)||[],r=rows[0];
+  const off=(x&&x!==v)||(y&&y!==o),active=x===v&&y===o;
+  if(!r)return '<td><div class="cell absent" aria-label="暂无已签发结果">—</div></td>';
+  const many=rows.length>1;
+  const tone=many?'multi':r.ci[1]<1?'low':r.ci[0]>1?'high':'mid';
+  const desc=many?rows.length+' 个方案':r.metric+' '+fmt(r.estimate);
+  const ext=many?'逐项比较 →':r.ci.map(a=>Number(a.toPrecision(3))).join(' – ');
+  return '<td><button class="cell '+tone+(off?' attenuate':'')+'" data-pair data-v="'+e(v)+'" data-o="'+e(o)+'" aria-pressed="'+active+'" aria-label="'+e(v+'与'+o+'，'+desc+'，'+ext)+'"><b>'+e(desc)+'</b><small>'+e(ext)+'</small></button></td>'
+ };
+ $('heat').style.setProperty('--cols',out.length);$('heat').innerHTML='<div class="gridScroll"><table class="crossGrid"><thead><tr><th>疫苗 ＼ 疾病</th>'+out.map(o=>'<th scope="col"><button data-choose="outcome" data-value="'+e(o)+'" class="'+(o===y?'accent':'')+'">'+e(slim(o))+'</button></th>').join('')+'</tr></thead><tbody>'+vax.map(v=>'<tr><th scope="row"><button data-choose="exposure" data-value="'+e(v)+'" class="'+(v===x?'accent':'')+'">'+e(v)+'</button></th>'+out.map(o=>box(v,o)).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+$('map').onclick=evt=>{
+ const c=evt.target.closest('[data-choose]'),pair=evt.target.closest('[data-pair]');
+ if(!c&&!pair)return;
+ const chosen=Object.fromEntries(fields.map(([k])=>[k,$('by-'+k).value]));
+ if(pair){chosen.exposure=pair.dataset.v;chosen.outcome=pair.dataset.o}
+ else{
+  const key=c.dataset.choose,val=c.dataset.value;
+  chosen[key]=chosen[key]===val?'':val;
+  if(key==='exposure')chosen.outcome='';
+  if(key==='outcome'&&chosen.exposure&&!overview.some(r=>r.exposure===chosen.exposure&&r.outcome===chosen.outcome))chosen.exposure='';
+ }
+ filterTo(chosen);
+ if(pair)$('boardArea').scrollIntoView({block:'start'});
+};
+$('matrixPlan').onclick=()=>task(async()=>{
+ const v=$('by-exposure').value,o=$('by-outcome').value;
+ const row=overview.find(r=>r.kind==='vaccine'&&(!v||r.exposure===v)&&(!o||r.outcome===o));
+ if(DEMO&&row&&row.dataset!==FIXTURE.dataset.id)throw Error('所选组合来自另一数据源。离线批次只含区域基准库，其他数据源请在本机服务中编排。');
+ if(!DEMO&&row&&$('ds').value!==row.dataset){$('ds').value=row.dataset;await loadData()}
+ await switchView('batch');
+ if(row&&batchCatalog&&batchCatalog.vaccines.some(i=>i.id===row.vid)){
+   selectAll();
+   if(v)chosenV=[row.vid];if(o)chosenO=[row.oid];paintPlan();window.scrollTo(0,0);
+ }
+});
+function adjustLine(m){
+ return m?'<p class="adjLine">批次 '+e(m.id.slice(0,8))+' · Holm 校正 P '+(m.adjusted<.001?'&lt; 0.001':'= '+fmt(m.adjusted))+'<br><small>预设 '+m.size+' 项，'+m.valid+' 项可估计 · 区间为单项 95% CI</small></p>':''
+}
+let batchCatalog=null,chosenV=[],chosenO=[],families=[],batchId='',batchTick=0,batchSession=0,handoffRead=false;
+const batchStage={...stages,QUEUED:'等待计算',COMPUTED:'已计算 · 待校正',BLOCKED:'暂不可估'};
+const bLabel=(items,id)=>items.find(a=>a.id===id)?.label||id;
+function multi(id,label,options,selected,k){
+ $(id).innerHTML='<strong>'+label+'</strong><div class="tokens">'+options.map(o=>'<button data-which="'+k+'" data-key="'+e(o.id)+'" aria-pressed="'+selected.includes(o.id)+'">'+(selected.includes(o.id)?'✓ ':'')+e(slim(o.label))+'</button>').join('')+'</div>';
+}
+function paintPlan(){
+ if(!batchCatalog)return;
+ const V=batchCatalog.vaccines,O=batchCatalog.outcomes.filter(o=>o.present);
+ multi('pickVaccines','疫苗',V,chosenV,'v');multi('pickOutcomes','疾病',O,chosenO,'o');
+ const n=chosenV.length*chosenO.length,cols=O.filter(o=>chosenO.includes(o.id));
+ $('combinationCount').textContent=chosenV.length+' 种疫苗　×　'+chosenO.length+' 个疾病结局　=　'+n+' 项主分析';
+ $('preview').style.setProperty('--cols',cols.length);$('preview').innerHTML=n?'<div class="gridScroll"><table class="crossGrid"><thead><tr><th>预设设计</th>'+cols.map(o=>'<th>'+e(slim(o.label))+'</th>').join('')+'</tr></thead><tbody>'+chosenV.map(v=>'<tr><th scope="row">'+e(bLabel(V,v))+'</th>'+cols.map(o=>o.default_design==='SCCS'?'<td><div class="designTile self">自身对照 <b>RI</b></div></td>':'<td><div class="designTile">队列 <b>HR</b></div></td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">请至少选择一种疫苗和一个结局。</p>';
+ $('submitBatch').disabled=!n||(!DEMO&&!batchCatalog.allowed);
+ $('handoff').disabled=!n;
+ $('planNote').textContent=DEMO?'离线页按选择回看已运行的 3 × 7 合成批次，校正范围仍为原 21 项。重新计算请先启动 start_v3.cmd，再将选择带入本机演示服务。':'只列出本数据源有记录的项目。各组合分别核查观察期、事件数和调整条件，计算失败或披露受限时保留原因。Holm 校正按整批预设项目数计算。'+(batchCatalog.allowed?'':'当前数据源未通过质量检查。');
+}
+function selectAll(){
+ $('pairText').value='';chosenV=batchCatalog.vaccines.map(v=>v.id);chosenO=batchCatalog.outcomes.filter(o=>o.present).map(o=>o.id);paintPlan()
+}
+$('autoPlan').onclick=()=>{$('pairText').value='';selectAll()};
+function fromList(){
+ const parts=$('pairText').value.trim().split(/\s*(?:×|\*|与|对应|对|[xX])\s*/);
+ if(parts.length!==2)throw Error('按“疫苗列表 × 疾病列表”填写，多个名称用顿号分隔。');
+ function choose(text,items,axis){
+  const terms=text.split(/[、，,；;]/).map(s=>s.trim().toLowerCase());
+  if(terms.length===1&&['全部','全部'+axis,'所有'+axis].includes(terms[0]))return items.map(x=>x.id);
+  return unique(terms.map(s=>{
+    const match=items.filter(i=>[i.label,slim(i.label),...(batchCatalog.aliases?.[i.id]||[])].some(name=>name.toLowerCase()===s));
+    if(match.length!==1)throw Error('有'+axis+'名称未收录、当前数据源没有记录或含义不明确。请核对列表后重新编排。');
+    return match[0].id
+  }))
+ }
+ const v=choose(parts[0],batchCatalog.vaccines,'疫苗'),o=choose(parts[1],batchCatalog.outcomes.filter(item=>item.present),'疾病');
+ chosenV=v;chosenO=o;paintPlan();
+}
+$('pairText').oninput=()=>{if($('pairText').value){$('submitBatch').disabled=true;$('handoff').disabled=true}else paintPlan()};
+$('readPairs').onclick=()=>task(async()=>{fromList();return '已编排候选方案，请核对下方组合与调整变量。'});
+$('pairText').onkeydown=evt=>{if(evt.key==='Enter'&&!evt.isComposing)$('readPairs').click()};
+$('composer').addEventListener('click',evt=>{
+ const btn=evt.target.closest('[data-which]');if(!btn)return;
+ $('pairText').value='';const set=btn.dataset.which==='v'?chosenV:chosenO,key=btn.dataset.key;
+ if(set.includes(key))set.splice(set.indexOf(key),1);else set.push(key);
+ paintPlan()
+});
+$('bSex').onchange=()=>{
+ const el=$('bCov').querySelector('input[value="person.gender_source_value"]');if(!el)return;
+ const fixed=$('bSex').value!=='ALL';if(el.disabled===fixed)return;
+ if(fixed){el.dataset.prior=String(el.checked);el.checked=false}else el.checked=el.dataset.prior==='true';
+ el.disabled=fixed
+};
+$('handoff').onclick=()=>{
+ const params=new URLSearchParams({v:chosenV.join(','),o:chosenO.join(',')});
+ window.open((location.protocol==='file:'?'http://127.0.0.1:8773':location.origin)+'/batch#'+params,'_blank','noopener')
+};
+function stopWatch(){clearTimeout(batchTick);batchSession++}
+async function setupBatch(){
+ stopWatch();
+ const c=DEMO?FIXTURE:cat;
+ show('composer',!!c&&(!!DEMO||role==='analyst'));show('batchConditions',!DEMO);
+ show('batchLog',false);show('noBatch',!c);
+ show('refreshBatch',!DEMO);show('newBatch',!!c&&(!!DEMO||role==='analyst'));show('handoff',!!DEMO);
+ $('batchSource').innerHTML=DEMO?opt(c.dataset.id,c.dataset.label):$('ds').innerHTML;
+ $('batchSource').disabled=!!DEMO;
+ if(!c){batchCatalog=null;$('noBatch').textContent='请先从研究工作台导入有权使用的数据。';return}
+ $('batchSource').value=c.dataset.id;
+ if(batchCatalog!==c){
+  batchCatalog=c;
+  $('bSex').value='ALL';for(const id of ['bMin','bMax','bStart','bEnd'])$(id).value='';
+  $('bCov').innerHTML=(c.variables||[]).filter(o=>o.adjust).map(o=>'<label><input type="checkbox" value="'+e(o.id)+'" '+(o.default_adjust?'checked':'')+'>'+e(o.name)+'</label>').join('');
+  selectAll();
+  if(!handoffRead&&mode==='demo'&&location.pathname==='/batch'){
+   const request=new URLSearchParams(location.hash.slice(1));
+   const V=chosenV.filter(x=>(request.get('v')||'').split(',').includes(x)),O=chosenO.filter(x=>(request.get('o')||'').split(',').includes(x));
+   if(V.length&&O.length){chosenV=V;chosenO=O;paintPlan()}
+   handoffRead=true
+  }
+ }
+ $('submitBatch').textContent=DEMO?'回看所选组合 ↓':'冻结整批协议并提交 →';
+ if(!DEMO)await fetchFamilies(batchId);
+ else if(families.length)renderBatch(families[0]);
+}
+$('batchSource').onchange=()=>task(async()=>{stopWatch();$('ds').value=$('batchSource').value;batchId='';await loadData();await setupBatch()});
+$('newBatch').onclick=()=>{if(!batchCatalog)return;$('bSex').value='ALL';$('bSex').onchange();for(const id of ['bMin','bMax','bStart','bEnd'])$(id).value='';for(const field of $('bCov').querySelectorAll('input'))field.checked=field.defaultChecked;selectAll();$('composer').scrollIntoView({block:'start'})};
+$('submitBatch').onclick=()=>task(async()=>{
+ if(DEMO){
+  const b=FIXTURE.batch;
+  families=[{...b,rows:b.rows.filter(r=>chosenV.includes(r.vid)&&chosenO.includes(r.oid))}];
+  renderBatch(families[0]);
+ }else{
+  const f={sex:$('bSex').value,min_age:$('bMin').value,max_age:$('bMax').value,date_start:$('bStart').value,date_end:$('bEnd').value,adjustment_covariates:Array.from($('bCov').querySelectorAll('input:checked'),el=>el.value)};
+  const j=await api('batches',{dataset_id:cat.dataset.id,source_sha:cat.source_sha,vaccines:chosenV,outcomes:chosenO,filters:f});
+  await historyList();await fetchFamilies(j.id)
+ }
+ $('batchLog').scrollIntoView({block:'start'});
+});
+async function fetchFamilies(id){
+ stopWatch();const session=batchSession;
+ const a=await api('batches?dataset_id='+encodeURIComponent($('ds').value));
+ if(tab!=='batch'||batchSession!==session)return;
+ families=a;
+ const current=a.find(x=>x.id===id)||a[0];
+ show('batchLog',!!current);show('noBatch',!current&&role!=='analyst');
+ $('noBatch').textContent='当前数据源还没有批次。';
+ if(!current)return;
+ renderBatch(current);
+ if(current.running)batchTick=setTimeout(()=>{if(tab==='batch'&&batchSession===session)fetchFamilies(current.id).catch(err=>msg(err.message))},1600);
+}
+$('refreshBatch').onclick=()=>task(async()=>{if(cat)await fetchFamilies(batchId)});
+$('historyBatch').onchange=()=>task(()=>fetchFamilies($('historyBatch').value));
+function renderBatch(b){
+ batchId=b.id;show('batchLog');show('historyBatch',!DEMO);
+ $('historyBatch').innerHTML=families.map(f=>opt(f.id,f.id.slice(0,8)+'　·　'+f.rows.length+' 项　·　'+new Date(f.created).toLocaleString('zh-CN'))).join('');
+ $('historyBatch').value=b.id;
+ const rows=b.rows,count=stage=>rows.filter(j=>j.stage===stage).length;
+ const total=rows.length,done=total-count('QUEUED')-count('PROTOCOL_REVIEW'),waiting=count('RESULT_REVIEW'),approved=count('SIGNED');
+ const f=b.filters,V=batchCatalog.vaccines,O=batchCatalog.outcomes;
+ const label=[f.sex==='ALL'?'全部性别':f.sex==='1'?'男性':'女性',...f.where_rules.map(x=>x.label),f.date_start?f.date_start+' 至 '+f.date_end:'全观察期'];
+ const act=(k,name,sub=false)=>'<button class="'+(sub?'':'main')+'" data-gate="'+k+'">'+name+'</button>';
+ let controls='';
+ if(!DEMO&&!b.running){
+  if(count('PROTOCOL_REVIEW'))controls=role==='reviewer'?act('approve','审核整批并开始计算')+act('reject','驳回',true):'等待协议审核员确认';
+  else if(count('QUEUED')||count('COMPUTED'))controls=role==='reviewer'?act('resume','继续上次计算'):'请联系审核员继续计算';
+  else if(waiting)controls=role==='signer'?act('sign','复算并签发 '+waiting+' 项')+act('decline','驳回待签项',true):'等待结果签发员复核';
+ }
+ if(approved)controls+='<button id="batchBoard">查看本批签发结果 →</button>';
+ const vars=unique(rows.flatMap(r=>r.adjustment)).map(v=>batchCatalog.variables?.find(c=>c.id===v)?.name||v);
+ const n=DEMO?FIXTURE.batch.rows.length:total;
+ $('batchProgress').innerHTML='<div class="row sp"><span class="tag">'+(DEMO?'历史回放':b.running?'正在逐项计算':count('PROTOCOL_REVIEW')?'等待协议审核':waiting?'结果待复核':approved?'已签发':count('REJECTED')?'已驳回':'请查看计算状态')+'　·　'+e(b.id.slice(0,8))+'</span><div class="flex">'+controls+'</div></div>'+
+ '<p>'+e(label.join(' · '))+'　/　队列调整 '+e(vars.join('、')||'无')+'　/　Holm 校正共 '+n+' 项</p>'+
+ '<p class="muted">'+e((b.notices||[]).join('。'))+'</p><code>数据快照 '+e(b.source.slice(0,18))+'…　·　审核摘要 '+e(b.binding.slice(0,18))+'…</code>'+
+ (b.problem?'<p class="notice">'+e(b.problem)+'</p>':'')+
+ '<div class="progress" role="status"><span style="width:'+100*done/total+'%"></span></div><div class="row"><b>处理进度　'+done+' / '+total+'</b><span>暂不可估 '+count('BLOCKED')+'　·　待复核 '+waiting+'　·　已签发 '+approved+'</span></div>';
+ $('batchRows').innerHTML=drawRows(['疫苗','疾病结局','设计','状态','主估计 [95% CI]','原始 P','Holm P','操作或说明'],rows.map(r=>[
+  e(bLabel(V,r.vid)),e(bLabel(O,r.oid)),r.method==='SCCS'?'自身对照':'队列',
+  '<span class="badge '+r.stage+'">'+e(batchStage[r.stage])+'</span>',
+  r.ci?e(r.metric)+' '+fmt(r.estimate)+' ['+r.ci.map(fmt).join(', ')+']':'—',fmt(r.p),fmt(r.adjusted),
+  r.reason?e(r.reason):['QUEUED','COMPUTED'].includes(r.stage)?'等待批次完成':'<button data-inspect="'+e(r.id)+'">查看'+(r.ci?'计算':'协议')+' →</button>'
+ ]));
+ if($('batchBoard'))$('batchBoard').onclick=()=>task(async()=>{
+  await switchView('board');scopedBatch=b.id;filterTo({});window.scrollTo(0,0)
+ });
+}
+$('batchLog').onclick=evt=>{
+ const t=evt.target.closest('button');if(!t)return;
+ if(t.dataset.inspect)task(async()=>{
+  const id=t.dataset.inspect;
+  if(DEMO)list(id);else await historyList(id);
+  if(active?.id!==id)throw Error('找不到对应研究档案。');
+  selectTab('work');$('result').scrollIntoView({block:'start'})
+ });
+ if(t.dataset.gate)task(async()=>{
+  const b=families.find(x=>x.id===batchId),action=t.dataset.gate;
+  if(!confirm(action==='approve'?'已核对本批次所有配对、统计设计、调整变量和多重检验计划，确认整批计算？':action==='sign'?'已逐项检查所有待签结果的诊断与限制，确认逐项复算并签发？若只签一项，请进入该项计算。':action==='resume'?'确认继续前次已审核的计算？':'确认驳回所有待审核项目？'))return;
+  await api('batches/'+b.id+'/gate',{binding:b.binding,action});await historyList();await fetchFamilies(b.id)
+ });
+};
+async function initView(){
+ show('toolbar');
+ const firstOpen=!tab;
+ if(!tab){
+  $('facets').innerHTML=fields.map(([k,name])=>'<label>'+name+'<select id="by-'+k+'"></select></label>').join('');
+  $('facets').onchange=evt=>{reconcile();drawFigure()};
+  tab=(location.hash==='#overview'||/\/dashboard(?:\.html)?$/.test(location.pathname))?'board':/\/batch(?:\.html)?$/.test(location.pathname)?'batch':'work';
+ }
+ await switchView(tab);
+ if(firstOpen){
+   let seen=false;try{seen=!!localStorage.getItem(memoryKey())}catch{}
+   if(!seen)pendingGuide=true
+ }
+}
+function selectTab(name){
+ if(name!=='batch')stopWatch();tab=name;
+ const dash=tab==='board';document.body.classList.toggle('over',dash);show('demoBoard',mode==='demo');
+ show('board',dash);show('work',tab==='work');show('batch',tab==='batch');
+ $('title').textContent=dash?'结果总控台':tab==='batch'?'疫苗 × 疾病交叉分析':DEMO?'合成数据研究示例':'研究与复核';
+ $('kicker').textContent=dash?'RESULTS OVERVIEW':tab==='batch'?'BATCH ANALYSIS':'VACCINE SURVEILLANCE';
+ $('openStudy').setAttribute('aria-pressed',String(tab==='work'));$('openBatch').setAttribute('aria-pressed',String(tab==='batch'));$('openBoard').setAttribute('aria-pressed',String(dash));
+ $('notice').textContent=dash?(mode==='research'?'当前项目 · 仅展示已签发的汇总数据，限授权范围使用。':'合成数据演示 · 仅展示已签发结果，不能据此判断疫苗的实际效果或安全性。'):DEMO?'已复算的合成数据示例，仅供演示。新建分析请启动本地工作台。':mode==='demo'?'本机使用合成数据。请在右上角切换身份，依次体验协议审核和结果签发。':'仅限探索性分析，不可直接用于医疗决策或监管上报。';
+}
+async function switchView(name){
+ selectTab(name);
+ if(tab==='board')await refreshOverview();
+ if(tab==='batch')await setupBatch();
+}
+$('openBatch').onclick=()=>task(()=>switchView('batch'));
+$('openBoard').onclick=()=>task(()=>switchView('board'));
+$('openStudy').onclick=()=>task(()=>switchView('work'));
+$('refreshBoard').onclick=()=>task(()=>refreshOverview(true));
+$('clear').onclick=()=>{scopedBatch='';filterTo({})};
+function filterTo(values){
+ for(const [k] of fields)$('by-'+k).value='';
+ reconcile();
+ for(const [k,val] of Object.entries(values))$('by-'+k).value=val;
+ reconcile();drawFigure();
+}
+const choices=(r,k)=>k==='adjust'?(r.adjust.length?r.adjust:['无调整变量']):[r[k]];
+function reconcile(){
+ let candidates=scopedBatch?overview.filter(r=>r.multiplicity?.id===scopedBatch):overview;
+ for(const [k] of fields){
+  const el=$('by-'+k),old=el.value;
+  const opts=[...new Set(candidates.flatMap(r=>choices(r,k)))];
+  el.innerHTML=opt('','全部')+opts.map(v=>opt(v,v)).join('');
+  if(opts.includes(old))el.value=old;
+  if(el.value)candidates=candidates.filter(r=>choices(r,k).includes(el.value));
+ }
+}
+async function refreshOverview(force=false){
+ if(inflight)return;
+ inflight=true;
+ try{
+  const rows=DEMO?[...DEMO.map(j=>j.overview),...METHOD_ROWS]:await api('board');
+  const sign=rows.map(x=>x.id+x.hash).join('|')+'#';
+  if(lastSnapshot!==sign||force){
+   overview=rows;lastSnapshot=sign;
+   $('coverage').textContent='已签发 '+rows.length+' 项　·　疫苗研究 '+rows.filter(x=>x.kind==='vaccine').length+' 项　·　通用分析 '+rows.filter(x=>x.kind==='method').length+' 项';
+   show('refreshBoard',!DEMO);reconcile();drawFigure();
+  }
+  $('asOf').textContent=DEMO?'离线快照':'更新于 '+new Date().toLocaleTimeString('zh-CN')+' · 每 15 秒刷新';
+ }catch(error){
+  overview=[];lastSnapshot='';$('coverage').textContent='未能更新';$('asOf').textContent='';reconcile();drawFigure();
+  $('figure').textContent='暂时无法读取签发档案，请检查项目权限或服务状态。';throw error;
+ }finally{inflight=false}
+}
+function syncVisible(){
+ if(!DEMO&&!busy&&!anchor&&tab==='board'&&!document.hidden)refreshOverview().catch(err=>msg(err.message));
+}
+if(!DEMO){setInterval(syncVisible,15000);document.addEventListener('visibilitychange',syncVisible);window.addEventListener('focus',syncVisible)}
+const fmt=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumSignificantDigits:4,useGrouping:false});
+function facet(rows){
+ const r=rows[0],ratio=r.null===1,transform=ratio?Math.log:x=>x,inverse=ratio?Math.exp:x=>x;
+ let span=ratio ? .14 : .001;
+ for(const x of rows)for(const v of [x.estimate,...x.ci])span=Math.max(span,Math.abs(transform(v)));
+ span*=1.14;
+ const pos=v=>50+50*transform(v)/span;
+ const label=r.metric+(r.unit?' · '+r.unit:'');
+ let s='<div class="facet"><div class="axisHead"><span><b>'+e(label)+'</b>　'+(ratio?'对数':'线性')+'刻度</span><div class="scale">'+[-span,0,span].map(x=>'<span>'+fmt(inverse(x))+'</span>').join('')+'</div><span>估计值 [95% CI]</span></div>';
+ for(const x of rows){
+  const [lo,hi]=x.ci.map(pos);
+  const title=(x.kind==='vaccine'?x.exposure+' · ':'')+x.outcome;
+  const description=(x.kind==='vaccine'?x.group:x.source)+'　/　'+(x.adjust.length?'调整 '+x.adjust.length+' 项':x.metric==='RI'?'自身对照':'未调整');
+  s+='<button class="estimate" data-row="'+e(x.id)+'" aria-pressed="'+(x.id===picked)+'"><span>'+e(title)+'<small>'+e(description)+'</small></span><span class="rail" aria-hidden="true"><i style="left:'+lo+'%;width:'+(hi-lo)+'%"></i><b style="left:'+pos(x.estimate)+'%"></b></span><span class="point"><b>'+fmt(x.estimate)+'</b><small>['+x.ci.map(fmt).join(', ')+']</small></span></button>';
+ }
+ return s+'</div>';
+}
+function drawFigure(){
+ $('filterSummary').textContent=fields.map(([k])=>$('by-'+k).value).filter(Boolean).join(' / ');
+ matrix();
+ const subset=overview.filter(r=>(!scopedBatch||r.multiplicity?.id===scopedBatch)&&fields.every(([k])=>{const v=$('by-'+k).value;return !v||choices(r,k).includes(v)}));
+ const groups=new Map();
+ for(const r of subset){
+  const k=JSON.stringify([r.kind,r.metric,r.null,r.unit]);
+  if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);
+ }
+ const first=subset.find(r=>r.id===picked)||subset[0];picked=first?.id||'';
+ $('shown').textContent=(scopedBatch?'批次 '+scopedBatch.slice(0,8)+' · ':'')+'显示 '+subset.length+' / '+overview.length;
+ $('figure').innerHTML=[...groups.values()].map(facet).join('')||'<div class="empty"><h3>还没有可展示的结果</h3><p>完成协议审核和结果签发后，主分析会自动出现在这里。</p></div>';
+ show('detail',!!first);
+ show('variations',false);
+ if(first&&first.kind==='vaccine'&&subset.length>1&&subset.every(r=>r.outcome===first.outcome&&r.exposure===first.exposure)){
+  show('variations');
+  $('variations').innerHTML='<h3>同一结局的方案对照</h3><p class="muted">点选编号可查看对应结果。调整变量用于模型控制，不能把各行的差异当作该变量的独立效应。</p>'+
+  drawRows(['编号','研究人群与时期','调整变量','效应量'],subset.map(r=>['<button data-version="'+e(r.id)+'">'+e(r.id.slice(0,8))+'</button>',e(r.group)+'<br>'+e(r.period),e(r.adjust.join('、')||'无'),e(r.metric)+' '+fmt(r.estimate)]));
+ }else $('variations').replaceChildren();
+ if(first)detail(first);else $('detail').replaceChildren();
+}
+$('variations').onclick=evt=>{
+ const key=evt.target.closest('[data-version]')?.dataset.version;
+ if(key)Array.from($('figure').querySelectorAll('[data-row]')).find(b=>b.dataset.row===key)?.click();
+};
+$('figure').onclick=evt=>{
+ const b=evt.target.closest('[data-row]');if(!b)return;
+ picked=b.dataset.row;
+ for(const btn of $('figure').querySelectorAll('[data-row]'))btn.setAttribute('aria-pressed',String(btn===b));
+ detail(overview.find(r=>r.id===picked));
+ if(matchMedia('(max-width:940px)').matches){$('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'})}
+};
+function detail(r){
+ document.querySelectorAll('[data-version]').forEach(b=>b.closest('tr').classList.toggle('current',b.dataset.version===r.id));
+ const vac=r.kind==='vaccine';
+ const head=vac?r.exposure+'与'+r.outcome:r.outcome;
+ const same=overview.filter(x=>x.exposure===r.exposure&&x.outcome===r.outcome).length;
+ const prob=r.p==null?'未报告':r.p<.001?'&lt; 0.001':'= '+fmt(r.p);
+ let box='<div class="row"><span class="kicker">选中分析</span><code>'+e(r.id.slice(0,8))+'</code></div><h2>'+e(head)+'</h2><p class="muted">'+e(r.method)+'</p>'+
+ '<div class="big">'+e(r.metric)+' '+fmt(r.estimate)+'</div><small>95% CI　'+r.ci.map(fmt).join(' – ')+'　·　P '+prob+'</small>'+
+ adjustLine(r.multiplicity)+'<p class="brief">'+e(r.note)+'</p>'+(r.warning?'<p style="color:#8c4712">请先查看统计报告中的估计限制。</p>':'')+
+ '<h3 class="sep">人群与变量</h3><p>'+e(r.group)+' · '+e(r.period)+'</p><p class="muted">'+e(r.source)+'</p>'+
+ '<div class="chips">'+r.adjust.map(v=>'<span>'+e(v)+'</span>').join('')+'</div>'+
+ (r.adjust.length?'<small>模型调整项 · '+r.adjust.length+' 项</small>':'<p class="muted">'+(r.metric==='RI'?'固定窗口自身对照，无额外调整项。':'本方案未调整其他变量。')+'</p>')+
+ '<small>签发时间　'+e(new Date(r.at).toLocaleString('zh-CN',{hour12:false}))+'</small>';
+ if(vac)box+='<button class="full main" id="drill">查看完整计算 →</button><button class="full" id="downloadBoard">下载综合报告 ↓</button>'+
+ '<div class="sep"><button class="full" id="others">查看该疫苗全部结局</button>'+(same>1?'<button class="full" id="versions">比较同一结局的 '+same+' 个方案</button>':'')+'</div>';
+ else box+='<a id="drillLab" href="'+(DEMO?'lab.html':'/lab')+'#'+e(r.id)+'" target="_blank" rel="noopener">'+(DEMO?'查看方法案例':'查看完整计算')+' ↗</a><button class="full main" id="downloadBoard">下载综合报告 ↓</button>';
+ $('detail').innerHTML=box+'<button class="full" id="backPlot">返回图表 ↑</button>';
+ $('detail').scrollTop=0;
+ $('backPlot').onclick=()=>{$('figure').scrollIntoView({block:'start'});$('figure').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+ $('downloadBoard').onclick=()=>task(async()=>{
+  if(vac)return downloadStudy(r.id);
+  if(DEMO)return saveReport(r.file,r.id);
+  const res=await fetch('/api/lab/report',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({jid:r.id}),cache:'no-store'});
+  if(!res.ok)throw Error('复算或权限校验未通过，请到方法工作台核查。');
+  saveReport(await res.text(),r.id);
+ });
+ if(vac){
+  const compare=values=>{filterTo(values);$('board').scrollIntoView({block:'start'})};
+  $('others').onclick=()=>compare({exposure:r.exposure});
+  if($('versions'))$('versions').onclick=()=>compare({exposure:r.exposure,outcome:r.outcome});
+  $('drill').onclick=()=>task(async()=>{
+   if(DEMO)list(r.id);
+   else if($('ds').value===r.dataset)await historyList(r.id);
+   else await boot(r.dataset,r.id);
+   if(active?.id!==r.id)throw Error('对应档案已不可用，请刷新结果。');
+   selectTab('work');($('chain')||$('result')).scrollIntoView({block:'start'});
+  });
+ }
+}
+$('login').onclick=()=>task(async()=>{token=$('token').value.trim();$('token').value='';await boot()});
+$('ds').onchange=()=>task(()=>loadData());$('reload').onclick=()=>task(()=>boot($('ds').value,active?.id));
+$('vx').onchange=$('ox').onchange=selection;
+$('query').oninput=reset;
+$('plan').onclick=()=>task(async()=>{
+ reset();const p=await api('plan',{query:$('query').value});
+ if(!cat.vaccines.some(x=>x.id===p.vaccine_id)||!cat.outcomes.some(x=>x.present&&x.id===p.outcome_id))throw Error('当前数据源未记录指定疫苗或结局，请核对数据源。');
+ $('vx').value=p.vaccine_id;$('ox').value=p.outcome_id;$('sex').value=p.filters.sex||'ALL';$('min').value=p.filters.min_age??'';$('hint').textContent=p.notice;selection();return '已填入候选条件。请核对每个字段，确认后再提交。'
+});
+$('submit').onclick=()=>task(async()=>{
+ const f={sex:$('sex').value,min_age:$('min').value,max_age:$('max').value,date_start:$('start').value,date_end:$('end').value,adjustment_covariates:$('adjust').hidden?[]:Array.from($('cov').querySelectorAll('input:checked')).map(x=>x.value)};
+ const j=await api('workflow/run',{dataset_id:cat.dataset.id,source_sha:cat.source_sha,vaccine_id:$('vx').value,outcome_id:$('ox').value,filters:f});
+ await historyList(j.id);return '协议已冻结，等待审核。'
+});
+$('ingest').onclick=()=>task(async()=>{
+ const f=$('file').files[0];if(!f||f.size>96*1024**2)throw Error('请先选择 96 MiB 以内的文件，超限请在本地投影字段。');
+ const r=await api('datasets/import',f,{'X-File-Type':f.name.split('.').pop().toLowerCase()});$('file').value='';await boot(r.dataset_id);return '已导入　质检 '+r.dq
+});
+$('find').onclick=()=>task(async()=>{
+ const rows=await api('dictionary?q='+encodeURIComponent($('term').value));$('hits').innerHTML=rows.map(r=>'<p class="sep">'+e(r.label)+'　'+e(r.unit)+'<br><code>'+e(r.field_id)+'</code><br><small>'+e(r.source)+' / '+e(r.timing)+'</small></p>').join('')||'<p>无结果，请确认已构建项目目录。</p>'
+});
+task(async()=>{
+ if(DEMO){
+  mode='static';document.body.classList.add('snap');jobs=DEMO;$('title').textContent='合成数据研究示例';$('mode').textContent='● 离线快照';$('notice').textContent='这里展示已复算的模拟研究。所有人数和结果均来自合成数据，仅供演示。新建分析请启动本地工作台。';
+  show('work');list();$('ledger').innerHTML='<h3>如何运行自己的研究</h3><p class="muted">使用完整工程中的 start_v3.cmd 启动本地演示。研究模式须单独初始化，按角色审核后方可导出。</p>';show('ledger');await initView();return
+ }
+ const info=await api('health');mode=info.mode;
+ if(mode==='demo'){
+  token='analyst';$('mode').textContent='● 本机 · 合成演练';$('notice').textContent='演示区只使用合成数据。可切换角色体验两次审核，模拟签发仅供方法演练。';await boot()
+ } else if(mode==='research'){$('mode').textContent='● 本机 · 研究项目';show('unlock')}
+ else throw Error('工作区模式错误')
+});
+</script></body></html>

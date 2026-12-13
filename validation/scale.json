@@ -1,0 +1,108 @@
+{
+  "synthetic": true,
+  "environment": {
+    "version": "3.2.0",
+    "code": "3d3fdbf513563813859e49f98e4b38c0da502f4c9df0c7c1130f97b5bc7eca70",
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sqlite": "3.45.3"
+  },
+  "cohort": {
+    "rows": 150000,
+    "columns": 14,
+    "catalog": 8,
+    "input_csv_bytes": 11547847,
+    "import_s": 8.96,
+    "profile_s": 1.06,
+    "single_analysis_s": 7.85,
+    "process_peak_MiB": 531.1,
+    "design": "COHORT_TTE",
+    "adjusted": 7,
+    "expected": [
+      47581,
+      102419,
+      1859,
+      4116
+    ],
+    "actual": [
+      47581,
+      102419,
+      1859,
+      4116
+    ],
+    "agree": true,
+    "independent_crude_irr": 0.971,
+    "engine_crude_irr": 0.971,
+    "repeat_s": 7.36,
+    "repeat_agreement": {
+      "primary_effect": true,
+      "primary_ci": true,
+      "primary_p": true,
+      "estimators": true,
+      "covariate_balance": true,
+      "clinical_translation": true,
+      "signature": true
+    }
+  },
+  "independent_metadata": {
+    "rows": 150000,
+    "build_s": 1.195,
+    "four_queries_ms": 9.34,
+    "hits": {
+      "收缩压": [
+        "f149999"
+      ],
+      "SBP": [
+        "f149999"
+      ],
+      "体检 收缩压": [
+        "f149999"
+      ],
+      "无此字段": []
+    }
+  },
+  "linked_sparse": {
+    "event_rows": 600000,
+    "distinct_field_ids": 150000,
+    "selected_id": "f149999",
+    "correct_baselines": 150000,
+    "stage_s": 0.82,
+    "rows": 150000,
+    "columns": 15,
+    "catalog": 9,
+    "input_csv_bytes": 12126668,
+    "import_s": 6.73,
+    "profile_s": 1.19,
+    "single_analysis_s": 7.9,
+    "process_peak_MiB": 656.4,
+    "design": "COHORT_TTE",
+    "adjusted": 8,
+    "expected": [
+      47581,
+      102419,
+      1859,
+      4116
+    ],
+    "actual": [
+      47581,
+      102419,
+      1859,
+      4116
+    ],
+    "agree": true,
+    "independent_crude_irr": 0.971,
+    "engine_crude_irr": 0.971,
+    "repeat_s": 8.2,
+    "repeat_agreement": {
+      "primary_effect": true,
+      "primary_ci": true,
+      "primary_p": true,
+      "estimators": true,
+      "covariate_balance": true,
+      "clinical_translation": true,
+      "signature": true
+    }
+  }
+}
