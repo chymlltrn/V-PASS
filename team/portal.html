@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-PASS · 团队资料库</title>
+<style>
+:root{--navy:#11384a;--dim:#506b77;--teal:#006e63;--line:#d7e4e6;--pale:#e6f4ef}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f8f8;color:var(--navy);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:var(--navy);color:white}
+main,.nav{width:min(1200px,94%);margin:auto}
+.nav,.line,.end,.actions,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav,.line{justify-content:space-between}
+.nav{min-height:72px;padding:12px 0}
+.brand{font-size:20px;font-weight:650;letter-spacing:.4px}
+.brand svg{vertical-align:middle;margin-right:9px}
+nav a,nav button{color:white;text-decoration:none;background:transparent;border:0;font-size:14px;padding:6px}
+nav a:hover{color:#8fe2c9}
+nav button{border:1px solid #80a3af}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;letter-spacing:.4px}
+h2{font-size:19px}
+h3{font-size:16px}
+p,small,.sub{color:var(--dim);font-size:14px}
+.label,.badge{font-size:12px;letter-spacing:1px;color:var(--teal);font-weight:650}
+.badge{display:inline-block;border-radius:5px;padding:3px 8px;background:var(--pale);letter-spacing:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.panel,dialog{border:1px solid var(--line);border-radius:15px;background:white;padding:22px;box-shadow:0 5px 15px #09344204}
+.head{margin:30px 0 20px}
+.welcome{display:grid;grid-template-columns:1fr 390px;align-items:center;max-width:930px;margin:9vh auto;gap:70px}
+.welcome h1{font-size:34px;margin:6px 0 16px}
+.step{display:flex;gap:14px;align-items:baseline;margin:20px 0}
+.step i{display:inline-block;font:600 15px Consolas;padding:9px;background:var(--pale);color:var(--teal);border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}
+.stats button{text-align:left;background:white;padding:15px;border:1px solid var(--line);border-radius:12px}
+.stats b{display:block;font-size:26px;line-height:1.35}
+.stats .selected{border-color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+.stats button:hover,.quiet:hover{background:#edf8f5}
+input,select,button,.btn{font:inherit;border-radius:8px;outline-offset:3px}
+input,select{background:white;color:var(--navy);border:1px solid #b6ced3;padding:9px 11px;width:100%;min-width:0}
+label{display:block;font-size:14px;font-weight:600;margin:13px 0 5px}
+button,.btn{background:var(--teal);border:1px solid transparent;color:white;padding:8px 15px;cursor:pointer;text-decoration:none;font-size:14px;font-weight:550}
+button:hover,.btn:hover{background:#04554f}
+button:disabled{opacity:.55;cursor:progress}
+.quiet,.stats button{background:white;color:var(--teal);border-color:#c3d7d9}
+.small{font-size:13px;padding:5px 9px}
+.full{width:100%;margin:16px 0 0}
+div.divider{height:1px;background:var(--line);margin:20px 0}
+#filter{width:200px;font-size:14px}
+.row{border-top:1px solid var(--line);padding:15px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere}
+.row:last-child{padding-bottom:0}
+#list{margin-top:16px}
+#empty{text-align:center;padding:55px 10px;border-top:1px solid var(--line)}
+#empty svg{width:64px;height:64px;margin-bottom:8px}
+#message{position:sticky;top:10px;z-index:2;padding:12px 15px;margin:14px 0;border:1px solid #afdfd0;color:#075243;background:#e7f8ef;border-radius:10px;overflow-wrap:anywhere}
+#message.bad{background:#fff2e6;color:#8e3812;border-color:#f1ccad}
+.foot{margin:26px 0;padding:15px 0;border-top:1px solid var(--line)}
+#editor{width:min(760px,94%);max-height:92vh;color:var(--navy)}#editText{width:100%;height:44vh;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;font:15px/1.6 Consolas,"Microsoft YaHei",monospace}#history{width:min(650px,90%);color:var(--navy);max-height:80vh}
+dialog::backdrop{background:#0a273d77}
+#history code{font-size:12px;overflow-wrap:anywhere}
+#accountBox{margin-top:24px}
+#events{max-height:240px;overflow:auto;font-size:13px}
+#members{margin-top:10px}
+#ok{width:auto}#form label[for=ok]{font-weight:400}
+#uploadFile{font-size:13px;border-style:dashed;background:#f5faf9;padding:13px 9px}
+a{color:var(--teal)}
+@media(max-width:840px){.grid,.welcome{grid-template-columns:1fr;gap:14px}.welcome{margin:20px auto}.intro .step{display:none}.welcome h1{font-size:26px}.stats{grid-template-columns:1fr 1fr}.nav{gap:4px}.stats b{font-size:20px}.head{margin:15px 0}.panel{padding:16px}nav a{font-size:13px}.links{gap:5px}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand"><svg width="30" height="34" viewBox="0 0 32 34" fill="none"><path d="M2 3L16 31L30 3" stroke="#83e2ca" stroke-width="4"/><path d="M3 15H11L15 7L19 21L23 15H30" stroke="white" stroke-width="2"/></svg>V-PASS <span style="font-size:14px;color:#aad9d5">　开发者工作台</span></div>
+<nav id="links" class="links" hidden><a href="/">疫苗分析</a><a href="/batch">交叉分析</a><a href="/lab">方法与检索</a><a href="/dashboard">总控台</a><button id="logout">退出</button></nav></div></header>
+<main><div id="message" role="status" hidden></div>
+<div id="signin" class="welcome" hidden>
+<section class="intro"><span class="label">V-PASS　/　TEAM</span><h1>团队资料库</h1><p>共同维护研究资料，在同一版数据上核对分析与报告。</p>
+<div class="step"><i>01</i><div><h3>发布与更新</h3><p>教材、知识文本、字典和数据在机构盘分版保存。</p></div></div>
+<div class="step"><i>02</i><div><h3>检索与分析</h3><p>按页查教材，按字段查字典，按版本导入数据。</p></div></div>
+<div class="step"><i>03</i><div><h3>复算与核查</h3><p>切换角色走完开发流程，报告注明开发验证。</p></div></div></section>
+<form class="panel" id="login"><h2 id="heading">登录团队网站</h2><p id="loginNote">请使用站点管理员分配的个人账号。</p>
+<div id="first" hidden><label for="pin">首次初始化码</label><input type="password" id="pin" autocomplete="off" placeholder="见本机启动窗口"></div>
+<label for="name">账号</label><input id="name" required maxlength="32" autocomplete="username" placeholder="以字母开头，3 至 32 位">
+<label for="password">密码</label><input type="password" id="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="至少 12 位">
+<button id="sign" class="full">登录</button></form></div>
+<div id="desk" hidden>
+<div class="line head"><div><h1>团队资料库</h1><p id="who"></p></div><div class="actions"><button class="quiet" id="refresh">刷新列表</button><button class="quiet" id="reindex">刷新索引</button><button id="manage" hidden>管理账号</button></div></div>
+<div class="grid"><div><section class="stats" id="stats" aria-label="按类别筛选"></section>
+<section class="panel"><div class="line"><h2 id="scope">全部资料</h2><input id="filter" type="search" placeholder="搜索编号或标题" aria-label="搜索编号或标题"></div>
+<div id="list"></div><div id="empty" hidden><svg viewBox="0 0 60 60" fill="none"><rect x="13" y="7" width="31" height="39" rx="4" fill="#e1f4ee" stroke="#117669" stroke-width="2"/><path d="M20 17H36 M20 24H34 M20 31H27" stroke="#117669" stroke-width="2"/><circle cx="40" cy="39" r="10" fill="white" stroke="#117669" stroke-width="3"/><path d="M47 46L55 54" stroke="#117669" stroke-width="3"/></svg><h3 id="emptyTitle">从第一份资料开始</h3><p id="emptyText">在“发布资料”中选择类别并填写编号。发布后，这里会列出最新版本。</p></div>
+<p id="missing"></p></section>
+<section class="panel" style="margin-top:18px"><div class="line"><h2>文件中转</h2><a class="btn quiet small" id="drive" target="_blank" rel="noopener noreferrer" hidden>打开 Google Drive ↗</a></div>
+<p id="transfer" style="margin-top:9px"></p><p>仅中转已获授权的材料。研究项目、账号、凭据和运行中的数据库留在机构内。</p></section>
+</div>
+<form id="form" class="panel"><div class="line"><h2 id="publishTitle">发布资料</h2><button class="quiet small" type="button" id="cancel" hidden>返回新增</button></div>
+<label for="kind">资料类别</label><select id="kind"><option value="BK">教材</option><option value="KB">私有知识</option><option value="DD">字段字典</option><option value="DS">研究数据</option></select>
+<label for="number">编号</label><input id="number" pattern="[A-Z]{2}-[0-9]{4,8}" required maxlength="11">
+<label for="title">机构内标题</label><input id="title" required maxlength="60" placeholder="便于团队识别的名称">
+<label for="uploadFile">从本机或已同步的文件夹选择</label><input id="uploadFile" type="file" required><p id="spec"></p>
+<details style="margin-top:12px"><summary>核对中转指纹（可选）</summary><label for="digest">发送方提供的 SHA-256</label><input id="digest" pattern="[a-fA-F0-9]{64}" maxlength="64" autocomplete="off"></details>
+<label for="ok"><input type="checkbox" required id="ok"> 已核对资料范围和团队使用授权</label><button class="full" id="publish">发布至机构资料库</button><p style="margin-top:8px">不会自动上传到 GitHub 或 Google Drive。</p></form></div>
+<section class="panel" id="accountBox" hidden><div class="line"><h2>账号与操作记录</h2><button class="quiet small" id="closeAccounts">收起</button></div>
+<div class="grid"><div><div id="members"></div><div class="divider"></div><h3>最近操作 · UTC</h3><div id="events"></div></div>
+<form id="account"><label for="operation">操作</label><select id="operation"><option value="create">新建全权限开发账号</option><option value="reset">重置密码并启用</option><option value="disable">停用账号</option></select>
+<label for="username">账号</label><input id="username" required autocomplete="off" maxlength="32">
+<div id="secret"><label for="newSecret">新密码</label><input type="password" id="newSecret" required autocomplete="new-password" minlength="12" maxlength="128"></div>
+<button class="full">确认操作</button><p style="margin-top:12px">所有开发账号都能读写团队资料、导入数据、分析、模拟审核和签发。仅站点管理员可以管理账号。</p></form></div></section>
+<div class="foot"><p>开发验证专用　·　允许同一账号切换角色　·　结果不作正式签发</p></div>
+</div>
+<dialog id="history"><div class="line"><h2>版本记录</h2><button class="quiet" id="close">关闭</button></div><div id="versions"></div></dialog>
+<dialog id="editor"><form id="editForm"><div class="line"><h2 id="editHeading"></h2><button class="quiet" type="button" id="abandon">关闭</button></div>
+<p>保留历史版本。发布后重新生成检索索引。</p><label for="editText">修改正文或字典 CSV</label>
+<textarea id="editText" required spellcheck="false"></textarea><p role="status" id="editStatus"></p>
+<button class="full">保存为新版本</button></form></dialog>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const kinds={BK:['教材','pdf','含文字层的 PDF，最大 256 MiB。'],KB:['私有知识','md,txt,pdf','UTF-8 文本、Markdown 或文本 PDF。'],DD:['字段字典','csv','UTF-8 CSV 表头为 variable,label,kind,missing。'],DS:['研究数据','csv,tsv,xlsx,parquet,dta,jsonl','发布上限 2 GiB，直接分析上限 96 MiB。超限请在机构内先投影字段。']};
+let items=[],scope='',version=0,me;
+const elem=(tag,text,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+function notice(text='',bad=false){$('message').textContent=text;$('message').hidden=!text;$('message').className=bad?'bad':''}
+async function action(fn){
+ try{notice();await fn()}catch(e){notice(e.message||'操作未完成，请刷新。',true)}
+}
+async function api(path,data,headers){
+ const r=await fetch('/team/'+path,{method:headers?'PUT':data?'POST':'GET',headers:{'X-VPASS':'team','Content-Type':headers?'application/octet-stream':'application/json',...headers},body:headers?data:data?JSON.stringify(data):undefined});
+ if(r.status===401){location.replace('/team');throw Error('登录已过期。')}
+ const result=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(result.detail||'操作未完成，请检查当前状态。');
+ return result;
+}
+function button(text,fn){const b=elem('button',text,'quiet small');b.onclick=()=>action(fn);return b}
+function bind(id,fn){$(id).onsubmit=e=>{e.preventDefault();const b=e.submitter;b.disabled=true;action(fn).finally(()=>b.disabled=false)}}
+function reset(r){
+ version=r?.revision||0;
+ $('form').reset();$('kind').disabled=$('number').readOnly=!!r;$('cancel').hidden=!r;
+ $('publishTitle').textContent=r?'发布 v'+(version+1):'发布资料';
+ if(r){$('kind').value=r.id.slice(0,2);$('number').value=r.id;$('title').value=r.title}
+ const k=$('kind').value;
+ $('number').placeholder=k+'-0001';$('spec').textContent=kinds[k][2];$('uploadFile').accept='.'+kinds[k][1].split(',').join(',.');
+ if(r){$('form').scrollIntoView({block:'nearest'});$('title').focus()}
+}
+$('kind').onchange=()=>{const k=$('kind').value;$('number').value='';$('number').placeholder=k+'-0001';$('spec').textContent=kinds[k][2];$('uploadFile').accept='.'+kinds[k][1].split(',').join(',.');$('uploadFile').value=''};
+$('cancel').onclick=()=>reset();$('filter').oninput=render;
+function render(){
+ $('stats').replaceChildren();$('list').replaceChildren();
+ for(const [k,[label]] of Object.entries(kinds)){
+   const b=button(label,()=>{scope=scope===k?'':k;render()});b.className=scope===k?'selected':'';b.append(elem('b',items.filter(x=>x.id.startsWith(k)).length));$('stats').append(b)
+ }
+ $('scope').textContent=scope?kinds[scope][0]:'全部资料';
+ const q=$('filter').value.trim().toLowerCase();
+ const visible=items.filter(x=>x.id.startsWith(scope)&&(x.id+x.title).toLowerCase().includes(q));
+ $('empty').hidden=!!visible.length;$('emptyTitle').textContent=items.length?'当前条件下没有资料':'从第一份资料开始';$('emptyText').hidden=!!items.length;
+ for(const x of visible){
+  const row=elem('div','','row'),left=elem('div',''),right=elem('div','','actions');
+  left.append(elem('strong',x.title+'　'),elem('span','v'+x.revision,'badge'),elem('p',x.id+' · '+x.format.toUpperCase()+' · '+(x.id.startsWith('DS')?'按版本导入':x.indexed?'可检索':'待索引')+' · 目录'+x.catalog));
+  const card=elem('a','目录卡 ↓','btn quiet small');card.href='/team/card/'+x.id;card.download=x.id+'.json';
+  right.append(button('版本',async()=>{
+   $('versions').replaceChildren();
+   for(const rec of await api('history/'+x.id)){
+    const d=elem('div','','row');
+    d.append(elem('strong',rec.id+' v'+rec.revision+' · '+rec.title),elem('p',rec.utc+' · '+rec.size.toLocaleString()+' 字节'),elem('code',rec.relative),elem('code',rec.sha256));$('versions').append(d)
+   }
+   $('history').showModal()
+  }),card,button('更新',()=>reset(x)));
+  if(['KB','DD'].includes(x.id.slice(0,2))&&['md','txt','csv'].includes(x.format)&&x.size<=1048576)
+    right.append(button('编辑',()=>editItem(x)));
+  row.append(left,right);$('list').append(row)
+ }
+}
+let editing;
+async function editItem(x){
+ const rec=await api('text/'+x.id+'/'+x.revision);
+ if(rec.sha256!==x.sha256)throw Error('内容已更改，请刷新。');
+ editing={...x,...rec};$('editHeading').textContent=x.id+' · '+x.title+' · v'+x.revision;
+ $('editText').value=rec.text;$('editStatus').textContent='';$('editor').showModal()
+}
+$('abandon').onclick=()=>$('editor').close();
+$('editor').onclose=()=>{editing=null;$('editText').value=''};
+bind('editForm',async()=>{
+ const x=editing;
+ try{
+  const text=(x.bom?'\uFEFF':'')+$('editText').value.replace(/\n/g,x.crlf?'\r\n':'\n');
+  const file=new Blob([text]);
+  if(file.size>1048576)throw Error('超出 1 MiB，请通过文件更新。');
+  const result=await api('publish',file,{'X-Id':x.id,'X-Format':x.format,'X-Title':encodeURIComponent(x.title),'X-Version':String(x.revision)});
+  $('editor').close();reset();await load();notice(result.note)
+ }catch(e){$('editStatus').textContent=e.message}
+});
+async function load(){const result=await api('list');items=result.items;$('missing').textContent=result.missing.length?'仅在 Git 目录登记的编号　'+result.missing.join('、'):'';render()}
+$('refresh').onclick=()=>action(load);
+$('reindex').onclick=()=>action(async()=>{notice('正在重新生成检索索引…');await api('index',{});await load();notice('索引已更新。')});
+$('close').onclick=()=>$('history').close();
+bind('form',async()=>{
+ const f=$('uploadFile').files[0],id=$('number').value,k=$('kind').value;
+ if(!id.startsWith(k+'-'))throw Error('编号前缀应为 '+k+'-');
+ const fmt=f.name.split('.').pop().toLowerCase();
+ if(!kinds[k][1].split(',').includes(fmt))throw Error('文件类型不匹配。');
+ notice('正在发布并校验文件，请等待…');
+ const result=await api('publish',f,{'X-Id':id,'X-Format':fmt,'X-Title':encodeURIComponent($('title').value.trim()),'X-Version':String(version),'X-SHA256':$('digest').value.toLowerCase()});
+ reset();scope='';$('filter').value='';await load();notice(result.note)
+});
+bind('login',async()=>{try{await api('login',{name:$('name').value,password:$('password').value,code:$('pin').value});location.replace('/team')}finally{$('password').value='';$('pin').value=''}});
+async function logout(){await api('logout',{});location.replace('/team')}
+$('logout').onclick=()=>action(logout);
+async function accounts(){
+ const value=await api('accounts');
+ $('members').replaceChildren();$('events').replaceChildren();
+ for(const [user,admin,active] of value.members){
+  const row=elem('div','','row');
+  row.append(elem('strong',user),elem('span',admin?'站点管理员':active?'全权限开发者':'已停用','badge'),button('管理',()=>{$('operation').value='reset';$('operation').onchange();$('username').value=user;$('newSecret').focus()}));$('members').append(row)
+ }
+ for(const e of value.recent)$('events').append(elem('div',e.join('　')));
+ $('accountBox').hidden=false;
+}
+$('manage').onclick=()=>action(async()=>{await accounts();$('accountBox').scrollIntoView()});$('closeAccounts').onclick=()=>$('accountBox').hidden=true;
+$('operation').onchange=()=>{$('secret').hidden=$('operation').value==='disable';$('newSecret').disabled=$('secret').hidden;$('newSecret').value=''};
+bind('account',async()=>{
+ const name=$('username').value,op=$('operation').value;
+ if(!confirm('确认对 '+name+' 执行“'+$('operation').selectedOptions[0].textContent+'”？'))return;
+ try{await api('accounts',{name,op,password:$('newSecret').value});if(name===me.user[0]){location.replace('/team');return}
+ $('account').reset();$('operation').onchange();await accounts();notice('账号已更新。')}finally{$('newSecret').value=''}
+});
+action(async()=>{
+ me=await api('me');
+ if(location.hash==='#exit'){if(me.user)await logout();else location.replace('/team');return}
+ if(!me.user){
+   $('signin').hidden=false;
+   if(me.setup){$('heading').textContent='设置站点管理员';$('first').hidden=false;$('pin').required=true;$('sign').textContent='创建管理员并进入';$('loginNote').textContent='请自行设置账号与密码，初始化码仅在本机启动窗口显示。';$('password').autocomplete='new-password'}
+   return
+ }
+ $('desk').hidden=$('links').hidden=false;$('manage').hidden=!me.user[1];$('who').textContent=me.user[0]+'　·　'+(me.user[1]?'站点管理员':'全权限开发者')+'　·　机构资料库';
+ if(me.transfer){$('drive').href=me.transfer;$('drive').hidden=false}
+ $('transfer').textContent=me.transfer?'通过云端硬盘下载，或使用桌面同步目录。选择文件并核对后，在此发布。网站不会自动读取云端内容。':'可手动选取来自已授权中转文件夹的文件。';
+ reset();await load()
+});
+</script></body></html>

@@ -12,6 +12,11 @@ V3.2 将研究问题、数据源、统计方案、两次人工审核和报告关
 
 ## 团队协作
 
+**开发者网站**　[首次运行和账号管理](TEAM.md)　·　[启动脚本](start_team.cmd)　·　[资料目录](catalog/)
+
+管理员在服务器本机设置个人账号并创建全权限开发账号。团队可以发布教材、维护知识文本与字段字典、按版本导入研究数据，切换角色进行开发验证。机构共享盘保存源文件，Google Drive 普通文件夹可选作手动中转，GitHub 只接收代码和不含资料内容的目录卡。账号、角色与存储权限说明见[团队指南](TEAM.md)。
+
+
 [从克隆到提交修改](CONTRIBUTING.md)　·　[反馈问题](https://github.com/chymlltrn/V-PASS/issues)　·　[查看合并请求](https://github.com/chymlltrn/V-PASS/pulls)
 
 下载或克隆后在电脑上打开 `index.html` 即可浏览合成示例。运行新分析请按下方说明启动本机服务。修改交互界面请从 [主界面源文件](vpass/server/static/index.html) 开始。

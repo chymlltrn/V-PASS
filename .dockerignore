@@ -4,6 +4,12 @@
 !vpass/**
 !tests/
 !tests/**
+!team/
+!team/*.py
+!team/*.html
+!catalog/
+!catalog/README.md
+!requirements-team.txt
 **/*.db*
 **/*.key
 **/*.sqlite*

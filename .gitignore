@@ -37,3 +37,17 @@ tmp*/
 .vpass-v*/
 V-PASS_本地知识库/
 参考资料/
+
+# Keep institutional and developer state out of Git.
+.vpass-team*/
+.vpass-team*.json
+**/.vpass-share-v1
+**/.vpass-development-only
+**/private-index-*/
+**/.incoming-*/
+**/.publishing-*/
+**/v[0-9][0-9][0-9][0-9][0-9][0-9]/content.*
+**/v[0-9][0-9][0-9][0-9][0-9][0-9]/record.json
+/catalog/*
+!/catalog/README.md
+!/catalog/??-*.json

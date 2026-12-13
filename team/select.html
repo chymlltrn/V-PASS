@@ -1,0 +1,40 @@
+<script>
+(()=>{
+ const isLab=__LAB__, box=document.createElement('div');
+ box.style.cssText='margin:14px 0;border-top:1px solid #c7dcdd;padding:10px 0';
+ box.innerHTML='<label for="teamVersion">从团队资料库选择数据版本</label><select id="teamVersion" style="width:100%"><option value="">点击“刷新版本”加载</option></select><div style="display:flex;gap:8px;margin-top:8px"><button id="teamRefresh">刷新版本</button><button id="teamUse">导入此版</button></div><p id="teamHint" role="status" style="font-size:12px;overflow-wrap:anywhere"></p>';
+ $(isLab?'fileBox':'upload').append(box);
+ let rows=[];
+ const hint=$('teamHint'), sel=$('teamVersion');
+ async function request(path,data){
+   const r=await fetch('/team/'+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json','X-VPASS':'team'},body:data?JSON.stringify(data):undefined});
+   const body=await r.json();
+   if(!r.ok)throw Error(body.detail||'操作失败');
+   return body;
+ }
+ function bind(id,fn){
+   $(id).onclick=ev=>{
+     ev.stopPropagation();
+     (isLab?run:task)(async()=>{
+       hint.textContent='';
+       try{await fn()}catch(e){hint.textContent=e.message}
+     });
+   };
+ }
+ bind('teamRefresh',async()=>{
+   const datasets=(await request('list')).items.filter(x=>x.id.startsWith('DS-'));
+   rows=(await Promise.all(datasets.map(x=>request('history/'+x.id)))).flat().filter(x=>isLab||['csv','xlsx','parquet'].includes(x.format));
+   sel.replaceChildren(new Option(rows.length?'选择版本':'暂无适配格式的数据',''));
+   rows.forEach((r,i)=>sel.add(new Option(r.id+' · v'+r.revision+' · '+r.title+' ('+r.format+')',String(i))));
+ });
+ bind('teamUse',async()=>{
+   if(sel.value==='')throw Error('请先选择数据版本。');
+   if(isLab&&!$('design').value)throw Error('请先选择研究设计。');
+   const r=rows[+sel.value];
+   if(!confirm('导入 '+r.id+' v'+r.revision+' 至独立开发项目？仅使用已授权的最小化数据。本次导入会在服务器保留副本。'))return;
+   const value=await request('import',{id:r.id,revision:r.revision,sha256:r.sha256,target:isLab?'lab':'vaccine'});
+   if(isLab){$('source').value='local';mapFile(value)}else{await boot(value.dataset_id)}
+   hint.textContent='已导入 '+r.id+' v'+r.revision+' · '+r.sha256.slice(0,12);
+ });
+})();
+</script>

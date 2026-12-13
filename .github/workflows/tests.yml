@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.lock
+      - run: python -m pip install -r requirements-team.txt
       - run: python -m pip check
+      - run: python -B -m team --check-catalog
       - run: python -B -m unittest discover -s tests -v
       - run: python -B tools/check_local.py

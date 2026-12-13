@@ -16,12 +16,25 @@ python -m venv .venv
 
 仅查看合成示例时，在本机打开 `index.html`、`dashboard.html` 或 `batch.html` 即可。GitHub 的文件页面展示源代码。新计算要启动本机服务。仓库中不含教材原文、私有索引、研究数据或项目登录凭据。
 
+## 共同维护资料
+
+参与网站协作请阅读[团队指南](TEAM.md)。资料发布、修订和回看历史版本在开发者网站完成，只有不含私有信息的[目录卡](catalog/)需要提交到 GitHub。将网站导出的 JSON 保存为对应的编号文件，运行以下检查后，使用单独分支提交目录修改。
+
+```powershell
+.\.venv\Scripts\python.exe -B -m team --check-catalog
+git add -- catalog/KB-0001.json
+git diff --cached
+```
+
+示例编号需替换为实际编号。网页直接上传也须先在本机检查。目录卡不包含原始文件、标题、文件指纹和路径。目录卡随版本更新，由目录检查器独立验证。
+
 ## 从哪里开始修改
 
 | 目标 | 对应源文件 |
 | --- | --- |
 | 引导、交叉分析页、矩阵和森林图 | [主界面](vpass/server/static/index.html) |
 | 通用方法工作台 | [方法界面](vpass/server/static/lab.html) |
+| 团队网站、资料版本与账号 | [团队模块](team/) |
 | API 与鉴权 | [服务入口](vpass/server/app.py) |
 | 批次生成、审核与多重检验 | [批次调度](vpass/workflow/batches.py) |
 | 审计、单项复算与签发 | [工作流](vpass/workflow/service.py) |
@@ -55,4 +68,4 @@ git push -u origin HEAD
 
 ## 研究资料边界
 
-仅提交可共享的源码和合成示例。请勿将真实研究文件、患者信息、内部研究报告、含身份信息的截图、角色凭据、教材 PDF 或全文索引放入 Git、Issue、Pull Request 或 Actions 日志。使用独立的本地项目目录进行开发。协作者使用各自的账号和凭据。
+只提交可共享的代码、文档、合成示例和经审核的目录卡。请勿将真实研究文件、患者信息、内部研究报告、含身份信息的截图、角色凭据、教材 PDF 或全文索引放入 Git、Issue、Pull Request 或 Actions 日志。使用独立的本地项目目录进行开发。协作者使用各自的账号和凭据。
