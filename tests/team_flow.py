@@ -2,7 +2,6 @@
 
 import os
 import tempfile
-import json
 import secrets
 import hashlib
 from pathlib import Path
@@ -17,6 +16,7 @@ def exercise():
     from fastapi.testclient import TestClient
     from vpass.workflow.service import environment
 
+    source_before = environment()["code"]
     drive = Drive(base / "share", True)
     library = Library(drive, base / "cache")
     library.refresh()
@@ -107,11 +107,8 @@ def exercise():
         assert b.get("/team/list").status_code == 401
         assert a.post("/team/accounts", json={"name": "owner", "op": "disable"}).status_code == 403
         assert password not in (base / "runtime" / "accounts.sqlite").read_bytes().decode("latin1")
-        if Path("validation/demo.json").is_file():
-            assert (
-                environment()["code"]
-                == json.loads(Path("validation/demo.json").read_text("utf8"))["environment"]["code"]
-            )
+        # The test runs against the checked-out code, which can differ from the frozen demo.
+        assert environment()["code"] == source_before
         print("Team access, release, ingestion, simulated review and replay OK")
 
 

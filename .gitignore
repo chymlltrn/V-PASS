@@ -51,3 +51,12 @@ V-PASS_本地知识库/
 /catalog/*
 !/catalog/README.md
 !/catalog/??-*.json
+
+# Public contributions. Keep the exclusions for raw data and private storage elsewhere.
+!/references/**/*.[pP][dD][fF]
+!/references/**/*.[cC][sS][vV]
+!/references/**/*.[tT][sS][vV]
+!/references/**/*.[xX][lL][sS][xX]
+!/references/**/*.[xX][lL][sS]
+!/references/**/*.[jJ][sS][oO][nN][lL]
+*.bundle

@@ -2,6 +2,20 @@
 
 **本地研究原型　｜　3.2.0　｜　2026 年 12 月 13 日**
 
+## 直接在 GitHub 上协作
+
+[打开网页源码编辑器](https://github.dev/chymlltrn/V-PASS)　·　[编辑工作台](https://github.com/chymlltrn/V-PASS/edit/main/vpass/server/static/index.html)　·　[参考材料](references/)　·　[提交合并请求](https://github.com/chymlltrn/V-PASS/compare)　·　[协作指南](CONTRIBUTING.md)
+
+| 想做什么 | 在浏览器里操作 |
+| --- | --- |
+| 修改项目源码 | 打开 [源码目录](vpass/)，选中文件点铅笔，或在仓库首页按 `.` 编辑多个文件。 |
+| 上传讲义、PDF、字典等参考材料 | 受邀协作者可[直接上传文件](https://github.com/chymlltrn/V-PASS/upload/main/references)。其他贡献者先 [Fork](https://github.com/chymlltrn/V-PASS/fork)，在自己的 `references/` 中上传。也可[补充资料链接](references/LINKS.md)。 |
+| 提交修改 | 有写入权限的协作者可直接提交到原仓库。其他人从 Fork 提交 [Pull Request](https://github.com/chymlltrn/V-PASS/pulls)，由维护者合并。 |
+
+使用 GitHub 账号即可参与，无需部署服务或申请工作台账号。请仅提交可以公开的文件。真实研究数据、私有索引和本地备份不得上传。
+
+## 工作台概览
+
 V3.2 将研究问题、数据源、统计方案、两次人工审核和报告关联到同一次运行。默认使用合成数据。适合验证数据流程与方法，尚未经过院内安全验收、真实病例确认和独立科研验证。
 
 [交叉分析回放](batch.html)　·　[打开结果总控台](dashboard.html)　·　[打开离线示例](index.html)　·　[修复与验收说明](V3_使用与验收.md)　·　[综合报告示例](examples/VAX_FLU_OUT_MACE_all.html)　·　[规模复测](validation/scale.json)　·　[测试记录](validation/tests.txt)
@@ -9,17 +23,6 @@ V3.2 将研究问题、数据源、统计方案、两次人工审核和报告关
 在“主要结果”右侧点击“查看计算过程”，再按步骤切换。队列分析展示人时、权重、平衡、模型和敏感性分析。固定窗口分析展示病例分母、事件窗、精确区间及方法前提。下载综合报告后，在“统计技术报告”中可打印完整过程和依据。
 
 [查看疫苗模拟记录](validation/rounds/)　·　[本地参考资料定位](validation/books.json)　·　[报告模板来源](third_party/README.md)　·　[自身对照报告](examples/VAX_ROTA_OUT_INTUSS_all.html)
-
-## 团队协作
-
-**开发者网站**　[首次运行和账号管理](TEAM.md)　·　[启动脚本](start_team.cmd)　·　[资料目录](catalog/)
-
-管理员在服务器本机设置个人账号并创建全权限开发账号。团队可以发布教材、维护知识文本与字段字典、按版本导入研究数据，切换角色进行开发验证。机构共享盘保存源文件，Google Drive 普通文件夹可选作手动中转，GitHub 只接收代码和不含资料内容的目录卡。账号、角色与存储权限说明见[团队指南](TEAM.md)。
-
-
-[从克隆到提交修改](CONTRIBUTING.md)　·　[反馈问题](https://github.com/chymlltrn/V-PASS/issues)　·　[查看合并请求](https://github.com/chymlltrn/V-PASS/pulls)
-
-下载或克隆后在电脑上打开 `index.html` 即可浏览合成示例。运行新分析请按下方说明启动本机服务。修改交互界面请从 [主界面源文件](vpass/server/static/index.html) 开始。
 
 ![V-PASS 疫苗与疾病矩阵的合成演示](validation/matrix.png)
 
@@ -149,3 +152,7 @@ node tools/check_tour.cjs
 `python -B -m vpass.cli verify --mode research --id 运行编号` 在项目中从冻结快照复算。统计档案保存于项目目录内，包含内部统计、SQL 与审计信息，**不可整体发布**。保留对应代码、依赖和受控数据备份，代码、模板或环境变化会使旧项目复核停止。旧版自动审批、云凭据和固定矩阵等测试约定归档于 `migration`，当前测试集独立计数。旧运行库和旧审批不迁移。
 
 参考 [修复与验收说明](V3_使用与验收.md) 了解已验证边界和继续开发建议。
+
+## 可选的机构内部工具
+
+[内部资料管理工具](TEAM.md)适用于单独部署的受控环境。参与上方 GitHub 协作无需安装该工具。
