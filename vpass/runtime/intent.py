@@ -57,6 +57,10 @@ def _take(q, mapping):
 
 def parse(query, prior=None):
     from vpass.workflow.service import ALIASES, VACCINES, OUTCOMES
+    from vpass.longitudinal.router import specialty
+
+    if isinstance(query, str) and specialty(query):
+        raise ValueError("请打开纵向研究，使用每日接种、混杂和事件记录。")
 
     if not isinstance(query, str) or not 2 <= len(query.strip()) <= 180:
         raise ValueError("请提供一个疫苗与一个结局，不含个案信息。")

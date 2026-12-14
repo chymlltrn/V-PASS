@@ -88,7 +88,42 @@ def method_row(j):
     )
 
 
-def reviewed(service, lab, role):
+def daily_row(j):
+    from vpass.longitudinal.workflow import METHODS
+
+    p, r = j["plan"], j["result"]
+    if j["stage"] != "SIGNED" or digest(p) != j["plan_hash"] or digest(r) != j["result_hash"]:
+        raise Conflict("纵向结果核对未通过")
+    cohort = p["design"] == "sequential"
+    return dict(
+        kind="vaccine",
+        daily=True,
+        id=j["id"],
+        at=j["signed_at"],
+        hash=j["result_hash"],
+        source="纵向日表 · " + p["source_sha"][:8],
+        dataset="longitudinal",
+        vid=p["vaccine"],
+        oid=p["outcome"],
+        exposure=VACCINES[p["vaccine"]],
+        outcome=OUTCOMES[p["outcome"]],
+        group="每日合格人群" if cohort else "接种且发生事件的病例",
+        period="每 7 天入组，随访 14 天" if cohort else "主窗 1–7 天",
+        adjust=["年龄", "日历日", "每日接种前风险"] if cohort else ["个体", "年龄段", "月份"],
+        method=METHODS[p["design"]][0],
+        metric=r["metric"],
+        estimate=r["effect"],
+        ci=r["ci"],
+        p=None,
+        null=1,
+        unit="",
+        note=" ".join(r["warnings"]),
+        warning=True,
+        multiplicity=None,
+    )
+
+
+def reviewed(service, lab, role, daily=None):
     if role not in ROLES:
         raise PermissionError()
     service.integrity()
@@ -111,4 +146,8 @@ def reviewed(service, lab, role):
             if digest(j["plan"]) != j["plan_hash"] or digest(j["result"]) != j["result_hash"]:
                 raise Conflict("通用分析结果核对未通过")
             rows.append(method_row(j))
+        if daily is not None:
+            for j in daily.state(db)[0].values():
+                if j["stage"] == "SIGNED" and j["plan"]["demo"] == (service.mode == "demo"):
+                    rows.append(daily_row(j))
     return sorted(rows, key=lambda r: r["at"], reverse=True)

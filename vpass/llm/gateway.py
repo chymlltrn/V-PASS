@@ -15,7 +15,7 @@ OFFICIAL = {
     "deepseek": "https://api.deepseek.com/chat/completions",
     "anthropic": "https://api.anthropic.com/v1/messages",
 }
-LOCAL = {"ollama": "/api/chat", "compatible": "/v1/chat/completions"}
+LOCAL = {"llamacpp": "/v1/chat/completions", "ollama": "/api/chat", "compatible": "/v1/chat/completions"}
 AUDIENCES = {"all": "综合", "policy": "决策简报", "cdc": "疾控报告", "technical": "统计技术报告"}
 PROMPT = (
     "Choose the single most important review check for this study design and audience. "
@@ -111,6 +111,29 @@ class Adviser:
             if self.provider == "responses":
                 payload = dict(
                     model=self.model, instructions=PROMPT, input=packet, max_output_tokens=512, store=False
+                )
+            elif self.provider == "llamacpp":
+                payload.update(
+                    temperature=0,
+                    seed=1214,
+                    max_tokens=48,
+                    response_format={
+                        "type": "json_schema",
+                        "json_schema": {
+                            "name": "review",
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "priority": {
+                                        "type": "string",
+                                        "enum": list(json.loads(packet)["allowed"]),
+                                    }
+                                },
+                                "required": ["priority"],
+                                "additionalProperties": False,
+                            },
+                        },
+                    },
                 )
             elif self.provider == "ollama":
                 payload.update(format="json", options={"num_predict": 256})

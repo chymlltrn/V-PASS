@@ -178,9 +178,9 @@
     }
   ],
   "batch": {
-    "id": "0550eb793f00484bb4e388693f61aba3",
-    "created": "2026-12-13T16:00:23+00:00",
-    "binding": "1a025ac6a8ff7f05a0bf1fe9f5a687b641ad22bc22c628099d5c4f74aa465efa",
+    "id": "6a83b04a24b0452d9bc2aed3a34cf868",
+    "created": "2026-12-14T01:34:56+00:00",
+    "binding": "ae8b7899ebdd46e33d9f53c307c2772fc133999e68c7ec63dea5a6a05594c74f",
     "source": "6958bf035cde463f39530fcbe537eef42bfda10569387df297fa16389369c4fb",
     "filters": {
       "adjustment_covariates": [
@@ -208,13 +208,13 @@
     "problem": "",
     "rows": [
       {
-        "id": "8b6ff9f7584b481da16837ce103e9c16",
+        "id": "352969ac67ed41a4b06b41defa3ca0db",
         "vid": "VAX_FLU",
         "oid": "OUT_MACE",
         "stage": "SIGNED",
         "method": "COHORT_TTE",
         "reason": "",
-        "protocol_sha256": "80effe8258664843bcf67956a5d18b71d39ec751c756f0ff45503d1f146d1fc2",
+        "protocol_sha256": "ed1742d44c3119ab27cc07f68331f5812a203aea88638a172fe40ab7777e545c",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -233,13 +233,13 @@
         "adjusted": 2.092486631320375e-05
       },
       {
-        "id": "9c70647fbcb24acc95c4f24ccfcf0dab",
+        "id": "b8ee12d98dc74f2194d2b8cfbe3f5ae5",
         "vid": "VAX_FLU",
         "oid": "OUT_FLU_CONF",
         "stage": "SIGNED",
         "method": "COHORT_TTE",
         "reason": "",
-        "protocol_sha256": "e87e1a89ad88fbb36a22572383f614871677812fd7fa1f79bb4433ac49b38ee0",
+        "protocol_sha256": "2f262f23832073fb70014ed34ac8005169d440f16647a6d75cafe5050bb63b67",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -258,13 +258,13 @@
         "adjusted": 0.0004107029443110897
       },
       {
-        "id": "4e44e4f3607742249e182610f2081809",
+        "id": "384608d8f566485d96cdc6cbe644bf49",
         "vid": "VAX_FLU",
         "oid": "OUT_HCC",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "e4f335da7d2a6384239342ddf2b539fbc8ab5e6135c65e06145dbf429d38ef57",
+        "protocol_sha256": "774da6b9a9ad3609a6b92354edb0e58758a5ba62e70b7ae8f2bee49882a11166",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -275,43 +275,43 @@
         ]
       },
       {
-        "id": "c61dd24d3dd744f6a78c864caf1fc653",
+        "id": "da403d6a2e254815a839d58607ddd251",
         "vid": "VAX_FLU",
         "oid": "OUT_INTUSS",
         "stage": "BLOCKED",
         "method": "SCCS",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "f5a6bc2606340fee430f9c1270d6ac6af5b8f52428f9da148d4257c8d75d8b8a",
+        "protocol_sha256": "95dc015ab273bc9e2ffbdbbebef80c41b101a3c31b74a06f0b9121bff7a15915",
         "adjustment": []
       },
       {
-        "id": "06076fb3a59243d29c90ab046d83e154",
+        "id": "c100f2d96bb044be8ebfa9676a93448c",
         "vid": "VAX_FLU",
         "oid": "OUT_FEBRILE_SZ",
         "stage": "BLOCKED",
         "method": "SCCS",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "177c45860338c9fc998cbd2aa7e07e7b8e0d02f4a94145f4bb118e4475f42884",
+        "protocol_sha256": "5d2884d0398f362e04ac96159fcad7ea2c883be7a55e561a2201a60af9d4a2ee",
         "adjustment": []
       },
       {
-        "id": "e0137fe8b21e41569d7d29a9093ab879",
+        "id": "039e35f4d80a4ccbbbd6a876cbfdc6ee",
         "vid": "VAX_FLU",
         "oid": "OUT_CELLULITIS",
         "stage": "BLOCKED",
         "method": "SCCS",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "54bd00072a3afaeaba2c97964f9db30e3e9b45cb9aeaf0575eea56f1c1e460b4",
+        "protocol_sha256": "3a53d440c55933a638ec9006bac16203a5c1373179c8c2953e15c5f2e34973fa",
         "adjustment": []
       },
       {
-        "id": "5d2707d07b424cd2add972064193ac86",
+        "id": "6d68bd8b001d4dee842c590724b458f6",
         "vid": "VAX_FLU",
         "oid": "OUT_URI",
         "stage": "SIGNED",
         "method": "COHORT_TTE",
         "reason": "",
-        "protocol_sha256": "79986c5835a820e921c6f3a18a9ebef31e335a43da8ed71d0c10feabef004c86",
+        "protocol_sha256": "f1dad77a6bb37b4b5f80804846b64d2ef8805bacad3dca1d7bce15426f2786d6",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -330,13 +330,13 @@
         "adjusted": 0.011936659954132714
       },
       {
-        "id": "2a2015c9325946639afd5cd723a762e9",
+        "id": "5180f5432ef04a24b95f569274f9c221",
         "vid": "VAX_HBV",
         "oid": "OUT_MACE",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "876425bdbab98fa23ba4d8121c30b261900412cbb4c9881ebe5ed10972c4a0ec",
+        "protocol_sha256": "fc30c6c8df8d499fbd001edd31643e6f6844273a28079278725d93e89f8974c8",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -347,13 +347,13 @@
         ]
       },
       {
-        "id": "ef614dbe92cd4ecaa1e01ce3860c916a",
+        "id": "eeb4044ecf2243d3bafaa902c6528c32",
         "vid": "VAX_HBV",
         "oid": "OUT_FLU_CONF",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "77f02245709127218e915fb4e53afa49e10866d3edc97e2f2adb3d3c5f9c20a9",
+        "protocol_sha256": "87325cf8be4e92d3c2947b1924a6378105f2f2fbfd46f4c9e2160aee6cbec13e",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -364,13 +364,13 @@
         ]
       },
       {
-        "id": "f1f37c2055af4ba68381193c6f5b5451",
+        "id": "7a9f5fa187254ad1a0d1205b1d876e9f",
         "vid": "VAX_HBV",
         "oid": "OUT_HCC",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "预设协变量未全部纳入，请修订方案后重新审核",
-        "protocol_sha256": "c80a58a8aa06abe0be3bb03f6c9ff844cf43e79613dbf4ea325cd919e5670ea3",
+        "protocol_sha256": "38135f93572a518598da411b9c2caf76d2be1ae6c6f0bde7dfbd793093293d13",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -381,43 +381,43 @@
         ]
       },
       {
-        "id": "4e980e48198e41e182b761ec1bec497c",
+        "id": "c6aa86f46a574029892e45f7b1ffd102",
         "vid": "VAX_HBV",
         "oid": "OUT_INTUSS",
         "stage": "BLOCKED",
         "method": "SCCS",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "555c32384a872d6d4243449f65d3536f42b3a34b3e11faf867d3f2a470d9a118",
+        "protocol_sha256": "d267d28ac59d608ce8bbf832ae8d6308e0fb26e9daf6559774c2a2726a65889a",
         "adjustment": []
       },
       {
-        "id": "6744aa28aa1c46e780e5a2110fe959a6",
+        "id": "3f4682a46e264ec984b98ef1cfe66bfa",
         "vid": "VAX_HBV",
         "oid": "OUT_FEBRILE_SZ",
         "stage": "BLOCKED",
         "method": "SCCS",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "01427b85edcb4e7717e6d105375382224a2bfd2b8991dc26205a9e31b4f07173",
+        "protocol_sha256": "9418c3ebfe19bbf168c56b48ca8c8b8dd0c02cbfa9b90e60705a7aeda8fa0a3c",
         "adjustment": []
       },
       {
-        "id": "2269ed54b97449028e6ba974ace95277",
+        "id": "3dd5502932cc445b875160a7c1a954e4",
         "vid": "VAX_HBV",
         "oid": "OUT_CELLULITIS",
         "stage": "BLOCKED",
         "method": "SCCS",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "e972c5554cbecd45ccfe5cf7b5f6a22bfb08750e45523d73b4cfb74d4f7dc20c",
+        "protocol_sha256": "060c0d828666d588a83fa63fb362e1fb65f2720018258ec2ee0bb436f07e5c4b",
         "adjustment": []
       },
       {
-        "id": "c477eef5dadd44d6a0bdd2482ccca3c5",
+        "id": "5bdb9ad5a8ce4e7786e89a81bbe19259",
         "vid": "VAX_HBV",
         "oid": "OUT_URI",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "052b33fe61d781f630427ae6d13ec7c46e3ba5b4ef8a6ed30ed0d23fd12a8226",
+        "protocol_sha256": "be3ed69632010cb1e5cd6608da63cee984f38d360b21b77ce93f37c6c08793fe",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -428,13 +428,13 @@
         ]
       },
       {
-        "id": "94b3d6446acc4cf7a558ca9ce614a2eb",
+        "id": "4b9b278707544c7486d3fead8e1edd2e",
         "vid": "VAX_ROTA",
         "oid": "OUT_MACE",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "4f810c0290f2bb0a7b80dd39861dcb7a4d9e539c5866113cc8e43158540cd455",
+        "protocol_sha256": "ad84d867fd8ebc7cc5a904d519ef42f97f43ed6f708375a092338b07ccdac0a4",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -445,13 +445,13 @@
         ]
       },
       {
-        "id": "ee58dd5709ac412682cd9a5596e6fea9",
+        "id": "0bdb4322bedc44d0bc37ff44de904bbe",
         "vid": "VAX_ROTA",
         "oid": "OUT_FLU_CONF",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "57248e5a5d735b2dd581d870331ab8523db40db1d53f04f0edde87437d9cfdc0",
+        "protocol_sha256": "4fa4631583514de8771790c182b2bb5595cbc9b36de6b2d09ddfc6043805f303",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -462,13 +462,13 @@
         ]
       },
       {
-        "id": "3d911545833141c59e656551acdbde38",
+        "id": "6c9c0e4b8ac2468f800b5f9e9e30513a",
         "vid": "VAX_ROTA",
         "oid": "OUT_HCC",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "c0067b35055de56bde21b4a45f98d45ac17abf72c08b2fe89de6bf548ec2af43",
+        "protocol_sha256": "da9257dea9e1a7b626d5873a251c2ba821d677dc31879c09579f2f30e6cc270b",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",
@@ -479,13 +479,13 @@
         ]
       },
       {
-        "id": "f6965eea0e4d4a93b521ff680840949c",
+        "id": "5ac221fc4f114049b94bb9c1c1b7d32e",
         "vid": "VAX_ROTA",
         "oid": "OUT_INTUSS",
         "stage": "SIGNED",
         "method": "SCCS",
         "reason": "",
-        "protocol_sha256": "28adfaae46983342ff3a41e1d7dd29b192aa2d5418f6231d79aa1792d6ebf4b4",
+        "protocol_sha256": "6da6543815cc0105d579003d4250a0699fd79ae2bfcf8e412978cbc45558fdf2",
         "adjustment": [],
         "estimate": 8.307692307692308,
         "metric": "RI",
@@ -497,13 +497,13 @@
         "adjusted": 8.078181856474548e-07
       },
       {
-        "id": "5dc676e8e3c7419abf8fb2c1afb08394",
+        "id": "fa6dbf95fa274ba7b2c55a24bd792a42",
         "vid": "VAX_ROTA",
         "oid": "OUT_FEBRILE_SZ",
         "stage": "SIGNED",
         "method": "SCCS",
         "reason": "",
-        "protocol_sha256": "9d8381514e0991845a31f912934d17aac6a5664296f81d5787d0f46468be976c",
+        "protocol_sha256": "d4947a998b0e0ebdd2e2464ac1021f68b97e5ccce8ca21b88a32d23ecaf47573",
         "adjustment": [],
         "estimate": 4.645161290322581,
         "metric": "RI",
@@ -515,23 +515,23 @@
         "adjusted": 5.481856824818941e-06
       },
       {
-        "id": "40506ea7f17c4db787a686e2c904cc10",
+        "id": "f3d054f0ea0b4f138b43c994f1a7643c",
         "vid": "VAX_ROTA",
         "oid": "OUT_CELLULITIS",
         "stage": "BLOCKED",
         "method": "SCCS",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "206b4219e8d32a12bb1d5c798ce01be238d075e9ae55bb7d32717a95f76c50b0",
+        "protocol_sha256": "1bf8d7e4a671b41040b3254a5584ea7dabb31d82c3043bb5270922fd6a812096",
         "adjustment": []
       },
       {
-        "id": "61b94d125ea74b7b8accc533fe1d22bf",
+        "id": "3c74bf65b34b4fda93eea5038c579f4a",
         "vid": "VAX_ROTA",
         "oid": "OUT_URI",
         "stage": "BLOCKED",
         "method": "COHORT_TTE",
         "reason": "当前样本、事件数或完整观察不足，不满足预设估计条件",
-        "protocol_sha256": "1f1bcfb83d4c920e464241294ad489913c4873f13d52edf4297e141c25686608",
+        "protocol_sha256": "fa4ec9f0756dbb2317303724cf8db0c66560258b7f6b2cf87427e6514c2d2c6a",
         "adjustment": [
           "derived.age_years",
           "person.gender_source_value",

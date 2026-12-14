@@ -106,6 +106,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    await click('#submit');await role('reviewer');await click('#approve');await role('signer');await click('#approve');
    await click('#openBoard');assert.equal(await pg.locator('[data-row]').count(),2);
    await pg.click('#advanced summary');await pg.selectOption('#by-group',{label:'女性'});assert.equal(await pg.locator('[data-row]').count(),1);assert.match(await pg.innerText('#detail'),/5 项/);
+   await click('#openStudy');await role('analyst');
+   await click('#dailyBox > summary');await pg.check('#dailyCheck');await click('#dailySend');
+   await role('reviewer');await click('[data-daily="0"][data-act="yes"]');
+   await role('signer');await click('[data-daily="0"][data-act="yes"]');
+   const [daily]=await Promise.all([pg.waitForEvent('download'),click('[data-daily="0"][data-act="download"]')]);
+   assert.match(fs.readFileSync(await daily.path(),'utf8'),/序贯目标试验模拟/);
+   await click('#openBoard');await pg.selectOption('#by-group','');assert.equal(await pg.locator('[data-row]').count(),3);
+   await pg.click('[data-row^="'+daily.suggestedFilename().slice(-13,-5)+'"]');
+   await click('#drill');assert.ok(await pg.isVisible('#dailyList'));
+   record.longitudinal='submit, review, sign and verified report OK';
    record.subgroup='automatic exclusion of constant sex, full second signing, female filter OK';
    assert.deepEqual(failures,[]);
    record.local='unsupported question, draft, review, sign, replay, report, dataset switch OK';

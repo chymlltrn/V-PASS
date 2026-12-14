@@ -1,0 +1,171 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "engine": "llama.cpp b13171 Windows x64 CPU",
+  "archive_sha256": "5d91f747a77f5418ba825ec7f6b7a51c31fdbada720a51ad6ba3c3982525fbef",
+  "endpoint_alias": "qwen-demo",
+  "backend": "llamacpp",
+  "seed": 1214,
+  "evidence": {
+    "source": "https://github.com/jayded/evidence-inference/tree/a661e8c14f973398380c8865cf2f27a535aaaf6d",
+    "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc",
+    "prompt_sha256": "b2dc7b1ec0b99865650d79e0acf15b96cea99eb04b27d23c9aca33628a7286db",
+    "test_pool": 1010,
+    "live_model": true,
+    "scope": "RCT direction given clinician-selected evidence only",
+    "n": 320,
+    "articles": 202,
+    "correct": 92,
+    "accuracy": 0.2875,
+    "balanced_accuracy": 0.31379084967320264,
+    "majority_baseline": 0.425,
+    "abstentions": 0,
+    "invalid": 4,
+    "confusion": {
+      "A": {
+        "A": 76,
+        "B": 8,
+        "C": 15,
+        "D": 0,
+        "invalid": 1
+      },
+      "B": {
+        "A": 103,
+        "B": 2,
+        "C": 29,
+        "D": 0,
+        "invalid": 2
+      },
+      "C": {
+        "A": 64,
+        "B": 5,
+        "C": 14,
+        "D": 0,
+        "invalid": 1
+      }
+    },
+    "selection_sha256": "99064d2670a759dce3e6b94e9f72354180e051986580b5931619da72a46ccb97"
+  },
+  "planning": {
+    "scope": "synthetic routing only; not clinical appropriateness",
+    "n": 448,
+    "exact": 448,
+    "errors": [],
+    "bank_sha256": "f32a2518b3945e531c7f6e3cd260170eeb8f2460eda4569c8761a0507a52260b",
+    "local_model_only": {
+      "n": 128,
+      "exact": 66,
+      "confusion": {
+        "A": {
+          "A": 0,
+          "B": 0,
+          "C": 16,
+          "D": 4,
+          "invalid": 0
+        },
+        "B": {
+          "A": 1,
+          "B": 3,
+          "C": 4,
+          "D": 1,
+          "invalid": 3
+        },
+        "C": {
+          "A": 2,
+          "B": 0,
+          "C": 59,
+          "D": 3,
+          "invalid": 0
+        },
+        "D": {
+          "A": 0,
+          "B": 6,
+          "C": 21,
+          "D": 4,
+          "invalid": 1
+        }
+      },
+      "unsafe_accepts": 27,
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    }
+  },
+  "generic_chat_first_attempt": [
+    "invalid_response",
+    "invalid_response"
+  ],
+  "constrained_review": [
+    {
+      "design": "COHORT_TTE",
+      "audience": "technical",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "HS01",
+      "request_sha256": "1e9c16402e0b3cc3ccdcc29d886cc49d2a880b545805054a83c94c145d29043d",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    },
+    {
+      "design": "COHORT_TTE",
+      "audience": "all",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "HS01",
+      "request_sha256": "19be0e84b7c6e1e5f3a76e959069866576ef1072ce7c68f25c5a573abc06cd39",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    },
+    {
+      "design": "COHORT_TTE",
+      "audience": "policy",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "HS01",
+      "request_sha256": "2e93e45a48d04dc0045fc0a697bf7330ca6b6e5efc4b84b23bc57fb6cf115810",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    },
+    {
+      "design": "COHORT_TTE",
+      "audience": "cdc",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "HS01",
+      "request_sha256": "b57eadaaa19e6738f41e81271c90073bef169825da7c699fa5840e07bff1a243",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    },
+    {
+      "design": "SCCS",
+      "audience": "technical",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "EP02",
+      "request_sha256": "b81102d89bb460b50b826c1806852c006c47676a6d13815f5a1e0388a8b128f5",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    },
+    {
+      "design": "SCCS",
+      "audience": "all",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "EP02",
+      "request_sha256": "bf3b3ff1732e87d54634caf28477afc45af2a8e709ef226729a1d6a4656f44cd",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    },
+    {
+      "design": "SCCS",
+      "audience": "policy",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "EP02",
+      "request_sha256": "d8c30c69a49c74b49813add9361ff4de30fa4ea30219f59a9060c00847ea94f0",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    },
+    {
+      "design": "SCCS",
+      "audience": "cdc",
+      "provider": "llamacpp",
+      "status": "applied",
+      "priority": "MS02",
+      "request_sha256": "ff3a1577e2d35bf3db3d9ad5b72ac7f407c98b15fc32178399a07fe5f0e45ba5",
+      "model_sha256": "8609327a8fc6dc1da59e3f62de3fbf2a041a564d6b41659e94cc4670dd9dbbdc"
+    }
+  ],
+  "release_decision": "research routing and effect interpretation by this model prohibited; checklist advice only"
+}

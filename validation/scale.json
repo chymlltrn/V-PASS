@@ -1,8 +1,8 @@
 {
   "synthetic": true,
   "environment": {
-    "version": "3.2.1",
-    "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
+    "version": "3.3.0",
+    "code": "8fdc3879caf437e6244793f5b8e4988f39c58a280a3116ed20df2f56fc4ec34e",
     "python": "3.12.7",
     "numpy": "1.26.4",
     "pandas": "2.3.3",
@@ -14,10 +14,10 @@
     "columns": 14,
     "catalog": 8,
     "input_csv_bytes": 11547847,
-    "import_s": 6.95,
-    "profile_s": 0.98,
-    "single_analysis_s": 9.48,
-    "process_peak_MiB": 535.9,
+    "import_s": 26.52,
+    "profile_s": 3.17,
+    "single_analysis_s": 35.81,
+    "process_peak_MiB": 535.8,
     "design": "COHORT_TTE",
     "adjusted": 7,
     "expected": [
@@ -36,7 +36,7 @@
     "independent_crude_irr": 0.9713808942785481,
     "irr_abs_difference": 2.2315482794965646e-14,
     "engine_crude_irr": 0.9713808942785258,
-    "repeat_s": 9.35,
+    "repeat_s": 33.95,
     "repeat_agreement": {
       "primary_effect": true,
       "primary_ci": true,
@@ -49,8 +49,8 @@
   },
   "independent_metadata": {
     "rows": 150000,
-    "build_s": 1.279,
-    "four_queries_ms": 9.12,
+    "build_s": 4.494,
+    "four_queries_ms": 27.81,
     "hits": {
       "收缩压": [
         "f149999"
@@ -69,15 +69,15 @@
     "distinct_field_ids": 150000,
     "selected_id": "f149999",
     "correct_baselines": 150000,
-    "stage_s": 0.93,
+    "stage_s": 2.4,
     "rows": 150000,
     "columns": 15,
     "catalog": 9,
     "input_csv_bytes": 12126668,
-    "import_s": 7.4,
-    "profile_s": 1.25,
-    "single_analysis_s": 10.37,
-    "process_peak_MiB": 667.1,
+    "import_s": 25.98,
+    "profile_s": 3.9,
+    "single_analysis_s": 37.79,
+    "process_peak_MiB": 662.2,
     "design": "COHORT_TTE",
     "adjusted": 8,
     "expected": [
@@ -96,7 +96,7 @@
     "independent_crude_irr": 0.9713808942785481,
     "irr_abs_difference": 2.2315482794965646e-14,
     "engine_crude_irr": 0.9713808942785258,
-    "repeat_s": 10.44,
+    "repeat_s": 38.58,
     "repeat_agreement": {
       "primary_effect": true,
       "primary_ci": true,

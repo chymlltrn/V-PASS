@@ -1,7 +1,7 @@
 {
   "environment": {
-    "version": "3.2.1",
-    "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
+    "version": "3.3.0",
+    "code": "8fdc3879caf437e6244793f5b8e4988f39c58a280a3116ed20df2f56fc4ec34e",
     "python": "3.12.7",
     "numpy": "1.26.4",
     "pandas": "2.3.3",
@@ -17,8 +17,8 @@
       "key": "cohort",
       "overview": {
         "kind": "method",
-        "id": "b519f1512d1b4bcabbfc172c48af41e6",
-        "at": "2026-12-13T16:00:14+00:00",
+        "id": "6d99070f052348cdb6b8cef08e6d7926",
+        "at": "2026-12-14T01:34:25+00:00",
         "hash": "1d6d7a042acab7623cbff718685d9320f1a260f1dbb45e236b60905d23a8e8ee",
         "source": "LOCAL",
         "dataset": "cohort",
@@ -42,7 +42,7 @@
       },
       "format": "csv",
       "reviewed": true,
-      "plan_hash": "fb102a337f7afe39829d9906eb3c92efc97a17c98873b92c1da040e59ea16222",
+      "plan_hash": "3062068cafb011d0a3a4303f08a1f153811f7884d635b404f3e54137f96ac894",
       "result_hash": "1d6d7a042acab7623cbff718685d9320f1a260f1dbb45e236b60905d23a8e8ee",
       "result": {
         "beta": 0.21130909366721062,
@@ -89,8 +89,8 @@
       "key": "cross",
       "overview": {
         "kind": "method",
-        "id": "ac3661a6d775481885463b0c46b1307a",
-        "at": "2026-12-13T16:00:14+00:00",
+        "id": "a8870bf5c9154a7facad066e2e5f601c",
+        "at": "2026-12-14T01:34:26+00:00",
         "hash": "86a07176d556bcf0baae6b7cc72d2454799fbdae871bfc30fe5d43a922cca462",
         "source": "LOCAL",
         "dataset": "cross",
@@ -114,7 +114,7 @@
       },
       "format": "tsv",
       "reviewed": true,
-      "plan_hash": "fe46f54a6ef15d6547423bc9ea44d9d55f531285342b02446ae2b35914b31783",
+      "plan_hash": "e25f1b27353abf282b950aa84a002c22a2af6e6cf852d8da98711c5a8428431c",
       "result_hash": "86a07176d556bcf0baae6b7cc72d2454799fbdae871bfc30fe5d43a922cca462",
       "result": {
         "beta": 0.21130909366721062,
@@ -161,8 +161,8 @@
       "key": "case_control",
       "overview": {
         "kind": "method",
-        "id": "8746c5ec47b14b2b9520013d126925b4",
-        "at": "2026-12-13T16:00:15+00:00",
+        "id": "adef55b875ad41739d3c86007c74d791",
+        "at": "2026-12-14T01:34:28+00:00",
         "hash": "8837f799d1a8b7a6322bf173e516e999241847ccb89baaf72247ba88adec89c6",
         "source": "LOCAL",
         "dataset": "case_control",
@@ -186,7 +186,7 @@
       },
       "format": "xlsx",
       "reviewed": true,
-      "plan_hash": "63b44c6189fcacbd80e986defd5e04a7a35b129d97299aea5619b7eee1a0f3de",
+      "plan_hash": "d983bb552967cf0e66f192acb62add07758a5cbd3901b364dcc5878144c33ed9",
       "result_hash": "8837f799d1a8b7a6322bf173e516e999241847ccb89baaf72247ba88adec89c6",
       "result": {
         "beta": 0.30894756322913985,
@@ -231,8 +231,8 @@
       "key": "continuous",
       "overview": {
         "kind": "method",
-        "id": "471f9aee095f4310af660ff4685341f0",
-        "at": "2026-12-13T16:00:15+00:00",
+        "id": "1b4c646e4b484b44bb509e8ff5fe6e28",
+        "at": "2026-12-14T01:34:29+00:00",
         "hash": "5efa1348abe20377a50d650341dd93439c345385af570915f2fcf99a01a0ef2d",
         "source": "LOCAL",
         "dataset": "continuous",
@@ -256,7 +256,7 @@
       },
       "format": "parquet",
       "reviewed": true,
-      "plan_hash": "81d0df744aded81f3afc82cccfaf4565f3792c0d0e81b76c874d26f797dcabb9",
+      "plan_hash": "0477352feaa5f153a95861e6b9906d1dc7cc0d47ff728ea2e392516a411c5cc1",
       "result_hash": "5efa1348abe20377a50d650341dd93439c345385af570915f2fcf99a01a0ef2d",
       "result": {
         "beta": 1.6112500000000125,
@@ -299,8 +299,8 @@
       "key": "paired",
       "overview": {
         "kind": "method",
-        "id": "369da9fc6bb846b2af366fe785224180",
-        "at": "2026-12-13T16:00:15+00:00",
+        "id": "1e367918ea8344228a103d58cc63e646",
+        "at": "2026-12-14T01:34:30+00:00",
         "hash": "e64286a190c64e6fcf8589ab195c01ef66e0273ef36a3a74a8eb64a9ba171573",
         "source": "LOCAL",
         "dataset": "paired",
@@ -324,7 +324,7 @@
       },
       "format": "dta",
       "reviewed": true,
-      "plan_hash": "3788d4fa77e56b5a5914ed43f796a0b1d2e5e16b52c1cc957738fa259c896c1a",
+      "plan_hash": "b355035bcd13d98ac3b1a7a1eefc7f551dbd6339b63c4d6beee6c9afee921740",
       "result_hash": "e64286a190c64e6fcf8589ab195c01ef66e0273ef36a3a74a8eb64a9ba171573",
       "result": {
         "beta": 0.4143124999999996,
@@ -367,8 +367,8 @@
       "key": "paired_binary",
       "overview": {
         "kind": "method",
-        "id": "89bc3637d76e478288e41b2852674e2d",
-        "at": "2026-12-13T16:00:16+00:00",
+        "id": "13f286497d2d43eeb4a1082052bf7b42",
+        "at": "2026-12-14T01:34:31+00:00",
         "hash": "3c3c7823dc8c65c5b20fabda506204e097f6f34e4b85373aa048ab1f2bac1f4a",
         "source": "LOCAL",
         "dataset": "paired_binary",
@@ -392,7 +392,7 @@
       },
       "format": "jsonl",
       "reviewed": true,
-      "plan_hash": "3ffa28b9b86a616a2386dfc8d250996d073bd2364f60ba12c2aceace39800d23",
+      "plan_hash": "8a0899e8a20ceaec012ee21cb76ef0ecdbd6c841349182ee4d4c28d35841800d",
       "result_hash": "3c3c7823dc8c65c5b20fabda506204e097f6f34e4b85373aa048ab1f2bac1f4a",
       "result": {
         "beta": 0.5237290286018985,
@@ -434,8 +434,8 @@
       "key": "rate",
       "overview": {
         "kind": "method",
-        "id": "6dfbf2ba0f634ba892b2d76608755eda",
-        "at": "2026-12-13T16:00:16+00:00",
+        "id": "451dd38cc5d44f5e8300697fca4f6cea",
+        "at": "2026-12-14T01:34:32+00:00",
         "hash": "1893c90a44872280501942712a408f4190c8b64d1a1639c449716949ca75229e",
         "source": "LOCAL",
         "dataset": "rate",
@@ -459,7 +459,7 @@
       },
       "format": "csv",
       "reviewed": true,
-      "plan_hash": "d0e546902df9433a3e7538d94014a3eaff1413f4bc622a998113eeb9058a1bad",
+      "plan_hash": "62d0a2dd7390217c245d73c724df2261b6cf0100f76960811a912c68e2d02f56",
       "result_hash": "1893c90a44872280501942712a408f4190c8b64d1a1639c449716949ca75229e",
       "result": {
         "beta": 0.17635658792205877,
@@ -505,8 +505,8 @@
       "key": "survival",
       "overview": {
         "kind": "method",
-        "id": "834584c71edd427e872c45ce88f97be4",
-        "at": "2026-12-13T16:00:17+00:00",
+        "id": "2686a1c2d465434a96a09a2291822520",
+        "at": "2026-12-14T01:34:34+00:00",
         "hash": "96528da74c8708b2b851151dc8e1d4c6852d08e82bd7744c63e838b37f976ee0",
         "source": "LOCAL",
         "dataset": "survival",
@@ -530,7 +530,7 @@
       },
       "format": "tsv",
       "reviewed": true,
-      "plan_hash": "4d772554575f5485a97e2fd186b263811a33963e6b88b4a6ae29023abb2a0722",
+      "plan_hash": "2b3bcfa9eea49c6e3ade23bed7dd56aea1563f7f4df436c10e598c33cb8eaae7",
       "result_hash": "96528da74c8708b2b851151dc8e1d4c6852d08e82bd7744c63e838b37f976ee0",
       "result": {
         "beta": 0.1378324076754192,
@@ -573,8 +573,8 @@
       "key": "panel",
       "overview": {
         "kind": "method",
-        "id": "6d5ae8e233e34696813c51d17384a655",
-        "at": "2026-12-13T16:00:17+00:00",
+        "id": "1a81f32416fe437c90c25a49a902e8d5",
+        "at": "2026-12-14T01:34:37+00:00",
         "hash": "23b4671c1c7f1ff0a2a70aea03600a3555d9f81dea7ab66785e2d8e2a4f832c2",
         "source": "LOCAL",
         "dataset": "panel",
@@ -598,7 +598,7 @@
       },
       "format": "xlsx",
       "reviewed": true,
-      "plan_hash": "39746279b9da371f46ea760f9421301de1fe0118df23fb64a1d39f08aeee5855",
+      "plan_hash": "a144232b8272bc3b97eb7b61d5369023651349ccc1d78720c668ffea2fdee2b7",
       "result_hash": "23b4671c1c7f1ff0a2a70aea03600a3555d9f81dea7ab66785e2d8e2a4f832c2",
       "result": {
         "beta": 0.8354625000000026,

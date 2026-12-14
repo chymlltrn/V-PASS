@@ -10,6 +10,15 @@ test_stale_source_and_confirmation (test_harness.Memory.test_stale_source_and_co
 test_stdio_crosscheck (test_harness.Memory.test_stdio_crosscheck) ... ok
 test_does_not_drop_constraints (test_harness.Questions.test_does_not_drop_constraints) ... ok
 test_followups (test_harness.Questions.test_followups) ... ok
+test_cannot_overwrite_verified_input (test_longitudinal.Boundaries.test_cannot_overwrite_verified_input) ... ok
+test_daily_http_roundtrip (test_longitudinal.Boundaries.test_daily_http_roundtrip) ... ok
+test_local_format_guard (test_longitudinal.Boundaries.test_local_format_guard) ... ok
+test_rule_bank (test_longitudinal.Boundaries.test_rule_bank) ... ok
+test_scoped_memory (test_longitudinal.Boundaries.test_scoped_memory) ... ok
+test_conditional_likelihood (test_longitudinal.Panels.test_conditional_likelihood) ... ok
+test_inspector_finds_incoherent_estimate (test_longitudinal.Panels.test_inspector_finds_incoherent_estimate) ... ok
+test_reject_time_errors (test_longitudinal.Panels.test_reject_time_errors) ... ok
+test_subject_order_and_late_confounder (test_longitudinal.Panels.test_subject_order_and_late_confounder) ... ok
 test_adjustment_without_support (test_method_audit.DesignAudit.test_adjustment_without_support) ... ok
 test_bilingual_designs (test_method_audit.DesignAudit.test_bilingual_designs) ... ok
 test_binary_outcome_cannot_produce_mean_or_slope (test_method_audit.DesignAudit.test_binary_outcome_cannot_produce_mean_or_slope) ... ok
@@ -126,7 +135,14 @@ test_sparse_suppression_respects_selected_threshold (test_vaccine_audit.VaccineA
 test_window_endpoints_and_exact_interval (test_vaccine_audit.VaccineAudit.test_window_endpoints_and_exact_interval) ... ok
 
 ----------------------------------------------------------------------
-Ran 125 tests in 52.479s
+Ran 134 tests in 182.484s
 
 OK
 Verified 990e5b75a814a18fca772448b257ac799b25d01c56a3476a3cf2079ea169c34e
+
+test_requires_complete_independent_labels_and_resolution (tests.test_blind_review.BlindPanel.test_requires_complete_independent_labels_and_resolution) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 22.118s
+
+OK

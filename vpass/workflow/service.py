@@ -235,6 +235,7 @@ def safe_result(run, *, lite=False):
             "insufficient_power",
         )
     }
+    summary["referee"] = run.get("referee", {})
     summary.update(vaccine=run["vaccine"]["label"], outcome=run["outcome"]["label"])
     redact = bool(run.get("review_blocks")) or not run["clinical_translation"].get("reportable", False)
     summary.update(
@@ -632,6 +633,11 @@ class StudyService:
         )
         if run["design_code"] != p["filters"]["design"]:
             raise Conflict("计算设计偏离协议")
+        from vpass.agents.referee import inspect
+
+        run["referee"] = inspect(p["filters"]["design"], run)
+        if "METRIC" in run["referee"]["blocks"]:
+            run.setdefault("review_blocks", []).append("独立复核发现主效应或区间不一致")
         self.validate(j, live=live)
         return json.loads(canonical(run))
 
@@ -704,7 +710,11 @@ class StudyService:
             result_sha256=j["result_sha256"],
             mode=self.mode,
         )
+        from html import escape
+
         html = render_brief(rr, aud)
+        checks = "".join("<li>" + escape(r["text"]) + "</li>" for r in rr["referee"]["questions"])
+        html = html.replace("</body>", "<h3>独立方法复核</h3><ul>" + checks + "</ul></body>", 1)
         planning = j["protocol"].get("planning")
         if planning:
             from html import escape

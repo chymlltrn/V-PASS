@@ -21,6 +21,11 @@ class Question(Fields):
     query: str = Field(min_length=2, max_length=180)
 
 
+class Lesson(Fields):
+    code: str = Field(min_length=1, max_length=24)
+    remove: StrictBool
+
+
 class Draft(Question):
     dataset_id: str = Field(min_length=1, max_length=128)
     source_sha: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -77,7 +82,9 @@ def create_app(data_dir=None, mode="demo"):
         if origin and origin != str(req.base_url).rstrip("/"):
             return JSONResponse({"detail": "只允许同源操作"}, 403)
         if req.method == "POST" and int(req.headers.get("content-length", "0") or 0) > (
-            96 * 1024 * 1024 if req.url.path in ("/api/datasets/import", "/api/lab/file") else 32768
+            96 * 1024 * 1024
+            if req.url.path in ("/api/datasets/import", "/api/lab/file", "/api/longitudinal/propose")
+            else 32768
         ):
             return JSONResponse({"detail": "请求过大，请先在域内投影字段"}, 413)
         response = await call(req)
@@ -153,7 +160,8 @@ def create_app(data_dir=None, mode="demo"):
     @app.get("/api/health")
     def health():
         remote_demo = (
-            mode == "demo" and harness.adviser.allow_remote_demo
+            mode == "demo"
+            and harness.adviser.allow_remote_demo
             and harness.adviser.provider in {"openai", "responses", "anthropic", "deepseek"}
             and harness.adviser.status(mode) == "configured"
         )
@@ -199,6 +207,33 @@ def create_app(data_dir=None, mode="demo"):
     def submit(data: Confirmation, req: Request, role=Depends(identity)):
         return harness.submit(role, account(req), **data.model_dump())
 
+    @app.get("/api/agent/lessons")
+    def lessons(role=Depends(identity)):
+        from vpass.agents.referee import LESSONS
+
+        if role != "reviewer":
+            raise PermissionError()
+        return dict(
+            enabled=bool(harness.memory.path),
+            items=LESSONS,
+            saved=sorted(
+                {
+                    x["code"]
+                    for k in ("SCCS", "COHORT_TTE", "sequential", "sccs")
+                    for x in harness.memory.recall(k)
+                }
+            ),
+        )
+
+    @app.post("/api/agent/lessons")
+    def learn(data: Lesson, role=Depends(identity)):
+        harness.memory.remember(role, [data.code], data.remove)
+        return {"ok": True}
+
+    from vpass.longitudinal.workflow import mount as mount_longitudinal
+
+    mount_longitudinal(app, service, identity, harness.memory)
+
     from vpass.workflow.batches import BatchRunner
 
     batches = app.state.batches = BatchRunner(service)
@@ -236,7 +271,7 @@ def create_app(data_dir=None, mode="demo"):
     def board(role=Depends(identity)):
         from vpass.workflow.overview import reviewed
 
-        return reviewed(service, app.state.lab, role)
+        return reviewed(service, app.state.lab, role, app.state.daily)
 
     @app.get("/api/reports/{jid}")
     @app.get("/api/reports/{jid}/{aud}")

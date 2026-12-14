@@ -18,6 +18,9 @@ STALE = "草案不可用、已过期或版本已更新，请重新规划。"
 class Harness:
     def __init__(self, service, adviser=None, *, clock=time.time, transport=None):
         self.s = service
+        from vpass.agents.referee import MethodMemory
+
+        self.memory = MethodMemory(service)
         self.adviser = adviser or Adviser.configured()
         self.clock = clock
         self.transport = transport or os.getenv("VPASS_ROUTE_TRANSPORT", "internal")
@@ -125,6 +128,7 @@ class Harness:
             dataset_id=dataset_id,
             source_sha=source_sha,
             intent=intent,
+            lessons=self.memory.recall(filters["design"]),
             route=route,
             advice=advice,
             environment=fingerprint,
@@ -171,6 +175,7 @@ class Harness:
                 audience=intent["audience"],
                 revision=revision,
                 advice=state["advice"],
+                lessons=state["lessons"],
                 transport=state["transport"],
                 draft_sha256=binding,
                 route_sha256=digest(state["route"]),

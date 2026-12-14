@@ -1,27 +1,37 @@
 {
   "synthetic": true,
   "environment": {
-    "version": "3.2.1",
-    "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
+    "version": "3.3.0",
+    "code": "8fdc3879caf437e6244793f5b8e4988f39c58a280a3116ed20df2f56fc4ec34e",
     "python": "3.12.7",
     "numpy": "1.26.4",
     "pandas": "2.3.3",
     "scipy": "1.13.1",
     "sqlite": "3.45.3"
   },
-  "html_sha256": "31ae79111a2ad634a1194eb9875490eddac2ef4123b85b3bcf43c67f5425338f",
+  "html_sha256": "186f514b7a5e25e6be9f5fd5a2000831c6add68538ed5e8fb66d385510d7a057",
   "verified": [
     {
-      "id": "8b6ff9f7584b481da16837ce103e9c16",
-      "protocol_sha256": "80effe8258664843bcf67956a5d18b71d39ec751c756f0ff45503d1f146d1fc2",
-      "result_sha256": "9fabad551252558719d44e0600850464ffe15d9ca927a9fc4cb6d83a2c109614",
+      "id": "352969ac67ed41a4b06b41defa3ca0db",
+      "protocol_sha256": "ed1742d44c3119ab27cc07f68331f5812a203aea88638a172fe40ab7777e545c",
+      "result_sha256": "000797213b820dd59cdd7488e88bb0c75f2d42f79445708824538fd9b1913fc1",
       "summary": {
-        "run_id": "8b6ff9f7584b481da16837ce103e9c16",
-        "computed_at": "2026-12-13T16:00:24+00:00",
+        "run_id": "352969ac67ed41a4b06b41defa3ca0db",
+        "computed_at": "2026-12-14T01:35:01+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "流感裂解疫苗",
         "outcome": "心肌梗死或脑梗死编码",
         "redacted": false,
@@ -127,16 +137,26 @@
       }
     },
     {
-      "id": "f6965eea0e4d4a93b521ff680840949c",
-      "protocol_sha256": "28adfaae46983342ff3a41e1d7dd29b192aa2d5418f6231d79aa1792d6ebf4b4",
-      "result_sha256": "7ffbffbf7f810b404aa1d24b6c9840ad1b437b881ee10253852b113f6a2450c3",
+      "id": "5ac221fc4f114049b94bb9c1c1b7d32e",
+      "protocol_sha256": "6da6543815cc0105d579003d4250a0699fd79ae2bfcf8e412978cbc45558fdf2",
+      "result_sha256": "e9d7699a93f514382db467e238f773977d3375f987e7f6e27731ca6a7152d75a",
       "summary": {
-        "run_id": "f6965eea0e4d4a93b521ff680840949c",
-        "computed_at": "2026-12-13T16:00:42+00:00",
+        "run_id": "5ac221fc4f114049b94bb9c1c1b7d32e",
+        "computed_at": "2026-12-14T01:36:06+00:00",
         "design_code": "SCCS",
         "effect_metric_name": "RI",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "WINDOW",
+              "text": "固定窗口未校正年龄和季节。检查日历分布，必要时转纵向 SCCS。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "轮状病毒疫苗",
         "outcome": "肠套叠编码",
         "redacted": false,
@@ -196,16 +216,26 @@
       }
     },
     {
-      "id": "b69597746b9f40489e0963cf7fd19d53",
-      "protocol_sha256": "0e3a8748900bc5385a5220c92c21ef6eee7eac11135e476c25c10b5cac9b8bfd",
-      "result_sha256": "079cb50286338ba39e27fa424dd76c6ddacb2d885b7a0f0fd6f2eb68309b30c9",
+      "id": "bac6ac575b414d50befd077a68655062",
+      "protocol_sha256": "7dd0fdb5b05c1a47fb1d90251b710d372b7e1d42273ea51af7000e6295ce60a2",
+      "result_sha256": "3b752f4e55d0d4c30e95cb1a32315eccc8152258c82f3d49cdaa42f2a3f36630",
       "summary": {
-        "run_id": "b69597746b9f40489e0963cf7fd19d53",
-        "computed_at": "2026-12-13T16:00:54+00:00",
+        "run_id": "bac6ac575b414d50befd077a68655062",
+        "computed_at": "2026-12-14T01:36:47+00:00",
         "design_code": "SCCS",
         "effect_metric_name": "RI",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "WINDOW",
+              "text": "固定窗口未校正年龄和季节。检查日历分布，必要时转纵向 SCCS。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "人乳头瘤病毒(HPV)疫苗",
         "outcome": "蜂窝织炎编码",
         "redacted": false,
@@ -244,16 +274,26 @@
       }
     },
     {
-      "id": "9c70647fbcb24acc95c4f24ccfcf0dab",
-      "protocol_sha256": "e87e1a89ad88fbb36a22572383f614871677812fd7fa1f79bb4433ac49b38ee0",
-      "result_sha256": "d0829217d840316cd448466a4c6493cbebc52ce676dcf5002ada1bf2da2bb35f",
+      "id": "b8ee12d98dc74f2194d2b8cfbe3f5ae5",
+      "protocol_sha256": "2f262f23832073fb70014ed34ac8005169d440f16647a6d75cafe5050bb63b67",
+      "result_sha256": "14c564dff6371a9ae9743adfd86ba7713ee4d4edc138818745254a4b891f2ee6",
       "summary": {
-        "run_id": "9c70647fbcb24acc95c4f24ccfcf0dab",
-        "computed_at": "2026-12-13T16:00:26+00:00",
+        "run_id": "b8ee12d98dc74f2194d2b8cfbe3f5ae5",
+        "computed_at": "2026-12-14T01:35:06+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "流感裂解疫苗",
         "outcome": "流感诊断编码",
         "redacted": false,
@@ -359,16 +399,26 @@
       }
     },
     {
-      "id": "5d2707d07b424cd2add972064193ac86",
-      "protocol_sha256": "79986c5835a820e921c6f3a18a9ebef31e335a43da8ed71d0c10feabef004c86",
-      "result_sha256": "4ef619d8a866d612bb8eddd64ff77416a15fd0f19ab7f350e91f8ed5c8e268ae",
+      "id": "6d68bd8b001d4dee842c590724b458f6",
+      "protocol_sha256": "f1dad77a6bb37b4b5f80804846b64d2ef8805bacad3dca1d7bce15426f2786d6",
+      "result_sha256": "7f01c90f3a592fc79351f32bbb40b5b6cc1e4c8a883df65a483649e9bd6c21bc",
       "summary": {
-        "run_id": "5d2707d07b424cd2add972064193ac86",
-        "computed_at": "2026-12-13T16:00:31+00:00",
+        "run_id": "6d68bd8b001d4dee842c590724b458f6",
+        "computed_at": "2026-12-14T01:35:27+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "流感裂解疫苗",
         "outcome": "急性上呼吸道感染编码",
         "redacted": false,
@@ -474,16 +524,26 @@
       }
     },
     {
-      "id": "5dc676e8e3c7419abf8fb2c1afb08394",
-      "protocol_sha256": "9d8381514e0991845a31f912934d17aac6a5664296f81d5787d0f46468be976c",
-      "result_sha256": "bf65f444451cb765bdea368731fc20450f274cf1236cfb8928b9baaf4e89caf0",
+      "id": "fa6dbf95fa274ba7b2c55a24bd792a42",
+      "protocol_sha256": "d4947a998b0e0ebdd2e2464ac1021f68b97e5ccce8ca21b88a32d23ecaf47573",
+      "result_sha256": "e5b105bb43a889e744a40f6f967241744d0836dbca862a500824c4bc6a4a7a0b",
       "summary": {
-        "run_id": "5dc676e8e3c7419abf8fb2c1afb08394",
-        "computed_at": "2026-12-13T16:00:43+00:00",
+        "run_id": "fa6dbf95fa274ba7b2c55a24bd792a42",
+        "computed_at": "2026-12-14T01:36:09+00:00",
         "design_code": "SCCS",
         "effect_metric_name": "RI",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "WINDOW",
+              "text": "固定窗口未校正年龄和季节。检查日历分布，必要时转纵向 SCCS。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "轮状病毒疫苗",
         "outcome": "惊厥编码",
         "redacted": false,
@@ -543,16 +603,26 @@
       }
     },
     {
-      "id": "9e7931cec4864b5d971352acc4a756b4",
-      "protocol_sha256": "443ade6769e755ed8a4d137d44efebdf69ba89e234629a5397d063b3351d5eb9",
-      "result_sha256": "f48a03d97ee8b0368f2f242343e8a4071112022137699481cc6f58676995919b",
+      "id": "ab6f6fb1bf3a45babae0cee00213f932",
+      "protocol_sha256": "64dccff94918eb982f126cea016a5d8a9b18d1e45cffa20c148fab295ceefa93",
+      "result_sha256": "3b7102991259ef59cc5dbbe3935748571ed5ca78e6a430417121735c6325ccea",
       "summary": {
-        "run_id": "9e7931cec4864b5d971352acc4a756b4",
-        "computed_at": "2026-12-13T16:00:59+00:00",
+        "run_id": "ab6f6fb1bf3a45babae0cee00213f932",
+        "computed_at": "2026-12-14T01:37:05+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "仅男性 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "流感裂解疫苗",
         "outcome": "心肌梗死或脑梗死编码",
         "redacted": false,
@@ -653,16 +723,26 @@
       }
     },
     {
-      "id": "7e742d5415ea4499bf54987020f5d16f",
-      "protocol_sha256": "bc4c7c078701877ce9a25cd6f32881829ca58e2a97a77711168c18deaf1e0361",
-      "result_sha256": "ea2503ecaaa330a0ca1cc8b3cd61c7dbd1b50765aac729516ba69acd52ad79c5",
+      "id": "b9218e8a14ae436c92d429adb18ec14e",
+      "protocol_sha256": "afd0a9bb2c7a07ee7e83caf299f9903b5e991f3b3b0de4913d6020171caeb47c",
+      "result_sha256": "8a24ac1176420208b7f05363320ab137c18f4514012bada9f1126cc5aec642ff",
       "summary": {
-        "run_id": "7e742d5415ea4499bf54987020f5d16f",
-        "computed_at": "2026-12-13T16:01:03+00:00",
+        "run_id": "b9218e8a14ae436c92d429adb18ec14e",
+        "computed_at": "2026-12-14T01:37:18+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "仅女性 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "流感裂解疫苗",
         "outcome": "心肌梗死或脑梗死编码",
         "redacted": false,
@@ -763,16 +843,26 @@
       }
     },
     {
-      "id": "71953a30f1c64790810a81403b4daf4d",
-      "protocol_sha256": "6d51439081a068d2c9a56a15462fcd51b7ff8c5f02ca46bc40c15a2b8ff5617a",
-      "result_sha256": "c91e34e05473233309e48d1023dd5110ca93178bcb0ea38e58d9bde4645f38a4",
+      "id": "2c357032ff224a6d9333d073963fdd90",
+      "protocol_sha256": "4c38514c310d8f15b691bd8a02e0576fd52399f42757c197b4b95b0661cd787a",
+      "result_sha256": "f757391bb6bdbc40d914b671aa88e70c8f4da1e34953b5954bde1c30c665a645",
       "summary": {
-        "run_id": "71953a30f1c64790810a81403b4daf4d",
-        "computed_at": "2026-12-13T16:01:07+00:00",
+        "run_id": "2c357032ff224a6d9333d073963fdd90",
+        "computed_at": "2026-12-14T01:37:31+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "年龄>=70岁 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "流感裂解疫苗",
         "outcome": "心肌梗死或脑梗死编码",
         "redacted": false,
@@ -878,16 +968,26 @@
       }
     },
     {
-      "id": "aacc2e9d68aa481e9dd8c234f7f80e7a",
-      "protocol_sha256": "d6d70642106fd6db543c876bd0e6abc1e9005b9d1b97fb536168a07f134acdef",
-      "result_sha256": "1c6fa1ab0f121ad9b792a6bf4d27ae7d7033c1b89a16b15a489e177210414bef",
+      "id": "9d63292a664745d0a29e3baedb15aebf",
+      "protocol_sha256": "8f35795cd8569619f87ccc6e6cb269f81968f47d77bad9f672ccfb65cabed2f1",
+      "result_sha256": "c63df43873d937ec228921a4debff65833306264a35a9541b9ba5494cf9cc0dc",
       "summary": {
-        "run_id": "aacc2e9d68aa481e9dd8c234f7f80e7a",
-        "computed_at": "2026-12-13T16:01:11+00:00",
+        "run_id": "9d63292a664745d0a29e3baedb15aebf",
+        "computed_at": "2026-12-14T01:37:45+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "流感裂解疫苗",
         "outcome": "心肌梗死或脑梗死编码",
         "redacted": false,
@@ -973,16 +1073,26 @@
       }
     },
     {
-      "id": "b1930d3e3729477aa7a8a806b01416bd",
-      "protocol_sha256": "4d77faa96eb5f2733755c9b085149f6849f76c3c89cd382e1c5fa1e3c20d3e06",
-      "result_sha256": "f10459da6865d8fca3a47c224dcfb60513e679e61e7d096ca696e4a2bfc2b24d",
+      "id": "b5b1d2d06805444493003be8abb06077",
+      "protocol_sha256": "d80c1132643dcee880d0445ee11850872ee795f8f2163c7fccc550a028fd060e",
+      "result_sha256": "411280e1778be28e702bc9e1f5067c1a806d18847bff8332186d29db1a93772c",
       "summary": {
-        "run_id": "b1930d3e3729477aa7a8a806b01416bd",
-        "computed_at": "2026-12-13T16:01:15+00:00",
+        "run_id": "b5b1d2d06805444493003be8abb06077",
+        "computed_at": "2026-12-14T01:38:02+00:00",
         "design_code": "COHORT_TTE",
         "effect_metric_name": "HR",
         "filter_summary": "全人群 · 全观察期",
         "insufficient_power": false,
+        "referee": {
+          "blocks": [],
+          "questions": [
+            {
+              "code": "TIME_ZERO",
+              "text": "使用全期未接种参照可能带来选择偏倚。评估同步资格与时间零点。"
+            }
+          ],
+          "version": "1"
+        },
         "vaccine": "重组乙型肝炎疫苗",
         "outcome": "肝或肝内胆管恶性肿瘤、肝纤维化或肝硬化编码",
         "redacted": false,

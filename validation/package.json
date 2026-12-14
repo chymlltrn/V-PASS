@@ -1,7 +1,7 @@
 {
-  "code": "ed1e31804f43487608381b8bf9949821f7f6a87f6343a63747d47058f58608ab",
+  "code": "8fdc3879caf437e6244793f5b8e4988f39c58a280a3116ed20df2f56fc4ec34e",
   "pinned_versions_matched": 31,
-  "tests": 125,
+  "tests": 135,
   "html_reports": 20,
   "results": 9,
   "verified_runs": 20,
@@ -12,9 +12,15 @@
   "template_matched": true,
   "fields": 753356,
   "pages": 5290,
-  "version": "3.2.1",
+  "version": "3.3.0",
   "agent_rubric": "VPASS-synthetic-1",
   "agent_cases": 50,
-  "agent_score": 100.0,
-  "live_model": false
+  "agent_score": 100,
+  "live_model": true,
+  "external_questions": 320,
+  "real_model_correct": 92,
+  "real_model_file": "validation/model_33.json",
+  "R_crosschecks": 14,
+  "independent_chinese_ratings": "pending",
+  "synthetic_routing": 448
 }

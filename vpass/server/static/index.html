@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V-PASS V3.2 · 疫苗人群研究工作台</title>
+<title>V-PASS V3.3 · 疫苗人群研究工作台</title>
 <style>
 :root{--ink:#13364a;--muted:#526e7b;--accent:#00776d;--line:#dce5e7;--pale:#e6f6f1;--gold:#97501c}
 *{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:var(--ink);font:14px/1.65 "Microsoft YaHei",system-ui,sans-serif}header{background:#102f42;color:white}
@@ -192,9 +192,20 @@ button.cell:hover,button.cell[aria-pressed=true]{background:#123f55;color:#fff;b
 <label for="start">起止日期</label><div class="two"><input type="date" id="start"><input aria-label="结束日期" type="date" id="end"></div></details>
 <details id="adjust"><summary>调整变量</summary><p class="muted" id="sexNote" hidden>单一性别组内性别恒定，已从调整变量中排除。</p><div id="cov"></div><small>请确认测量早于索引日，避免纳入结局或中介变量。</small></details>
 <button class="main full" id="submit" disabled>冻结快照并提交协议</button></div></section>
+<section hidden id="dailyArea"><details id="dailyBox"><summary>纵向研究 · 序贯试验与 SCCS</summary>
+<p class="muted">单剂、按人按日。日表单独导入，不沿用上方研究数据源。仅供探索。</p>
+<div id="dailyInput"><label for="dailyMethod">分析方案</label><select id="dailyMethod"></select>
+<p class="muted" id="dailyHelp"></p><label for="dailyV">疫苗组</label><select id="dailyV"></select>
+<label for="dailyO">结局</label><select id="dailyO"></select>
+<div id="dailyCsv"><label for="dailyFile">已授权的去标识日表 CSV</label><input type="file" id="dailyFile" accept=".csv">
+<p class="muted" id="dailySchema"></p></div>
+<label><input type="checkbox" id="dailyCheck"> 已核对单剂、端点和时序。观察期完整，事件不改变接种或可观察性。</label>
+<button id="dailySend" class="main full">提交纵向研究方案</button></div>
+<div id="dailyList"></div></details>
+<details id="lessonBox" hidden><summary>跨项目方法记忆</summary><p id="lessonIntro"></p><div id="lessonList"></div></details></section>
 <section id="dir" hidden><h3>项目字段目录</h3><p class="muted">检索已建索引的元数据。结果仅供选列，需核对来源与时点。</p><input id="term" placeholder="字段、中文名或别名"><button class="full" id="find">检索候选变量</button><div id="hits"></div></section>
 <section id="archive" hidden></section><section id="ledger" hidden></section></aside>
-<article id="result"></article></main><div class="end">V-PASS 3.2.1　·　离线研究原型　|　代码与数据版本绑定　|　仅供方法验证</div></div>
+<article id="result"></article></main><div class="end">V-PASS 3.3.0　·　离线研究原型　|　代码与数据版本绑定　|　仅供方法验证</div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText" hidden>
  <div id="light"></div>
  <section id="tip"><i id="pointer"></i>
@@ -253,6 +264,8 @@ function display(j){
  let html='<section><div class="row"><span class="kicker">'+(DEMO?'SYNTHETIC STUDY':'STUDY '+e(j.id.slice(0,8)))+'</span><span class="tag">'+(DEMO?'合成示例 · 已重算':e(stages[j.stage]))+'</span></div><h2 class="sp">'+e(p.vaccine.label)+' 与 '+e(p.outcome.label)+'</h2><p class="muted">'+e(design(f.design))+'　/　'+e(p.dataset.label)+'</p>';
  if(!DEMO&&j.stage!=='REJECTED')html+='<div class="steps">'+['协议提交','审核计算','复核签发'].map((a,i)=>'<span class="'+(idx>=i?'ok':'')+'">'+(idx>=i?'● ':'○ ')+a+'</span>').join('<i></i>')+'</div>';
  html+='<details class="sep" '+(!DEMO&&!signed?'open':'')+'><summary>研究协议与变量</summary><p>疫苗编码　'+e(p.vaccine.codes.join(' / '))+'</p><p>结局前缀　'+e(p.outcome.icd_prefixes.join(' / '))+'</p><p>'+e(filters.join(' · '))+'</p><p>随访设置　'+e(f.followup_days)+' 天　洗脱期设置　'+e(f.washout_days)+' 天</p><p>调整变量　'+e(f.adjustment_covariates.join('、')||'无')+'</p><p>质量状态　'+e(p.quality)+'　随机种子　'+e(p.random_seed)+'</p><p>'+e(p.notices.join('。'))+'</p></details>';
+ if(j.summary?.referee?.questions?.length)html+='<details class="sep" open><summary>独立统计复核</summary>'+j.summary.referee.questions.map(r=>'<p>'+e(r.text)+'</p>').join('')+'</details>';
+ if(p.planning?.lessons?.length)html+='<p>既往方法提醒　'+e(p.planning.lessons.map(r=>r.text).join(' '))+'</p>';
  if(p.tool_route)html+='<details class="sep"><summary>技能与复核依据 · '+e(p.tool_route.effect)+'</summary><p>'+e(p.tool_route.primary)+'</p><p>'+e(p.tool_route.assumptions)+'</p>'+(p.planning?'<p>草案 '+e(p.planning.revision)+' · '+e(p.planning.transport)+' · '+e(p.planning.advice.provider)+' / '+e(p.planning.advice.status)+' · 优先复核 '+e(p.planning.advice.priority)+'</p>':'')+p.tool_route.skills.map(x=>hashrow(x.name+'　'+x.version,x.sha256)).join('')+'</details>';
  if(p.batch)html+='<div class="batchBack"><button id="toBatch">交叉分析 · '+e(p.batch.id.slice(0,8))+' →</button>　'+p.batch.index+' / '+p.batch.size+'</div>'+adjustLine(j.multiplicity)+(j.reason?'<p class="notice">'+e(j.reason)+'</p>':'');
  if(canVote)html+='<div class="flex sep"><button id="approve" class="main">'+(first?'协议通过并计算':'重算一致后签发')+'</button><button id="reject">驳回</button></div>';
@@ -337,6 +350,55 @@ async function loadData(id){
  }
  await historyList(id)
 }
+let dailyState;
+function dailySelect(){
+ const k=$('dailyMethod').value, demo=mode==='demo';
+ $('dailyCheck').checked=false;$('dailyHelp').textContent=dailyState.methods[k][1];
+ $('dailySchema').textContent='字段 pid, date, birth_date, vaccinated, event'+(k==='sequential'?', risk（当日接种前风险指标）':'')+'。日期 YYYY-MM-DD，接种与事件填 0 或 1。';
+ if(demo)[$('dailyV').value,$('dailyO').value]=dailyState.pairs[k];
+ $('dailyV').disabled=$('dailyO').disabled=demo;show('dailyCsv',!demo)
+}
+async function dailyRefresh(jid=""){
+ const state=dailyState=await api('longitudinal'+(jid?'?jid='+encodeURIComponent(jid):''));
+ show('dailyArea');show('dailyInput',role==='analyst');
+ $('dailyMethod').innerHTML=Object.entries(state.methods).map(([k,v])=>opt(k,v[0])).join('');
+ for(const [sel,items] of [['dailyV',state.vaccines],['dailyO',state.outcomes]])$(sel).innerHTML=Object.entries(items).map(([k,v])=>opt(k,v)).join('');
+ dailySelect();$('dailyFile').value='';
+ $('dailyList').innerHTML=state.jobs.map((j,i)=>{
+  const first=j.stage==='PROTOCOL_REVIEW', can=first?role==='reviewer':j.stage==='RESULT_REVIEW'&&role==='signer',r=j.result;
+  return '<details id="daily-'+e(j.id)+'" class="sep" '+(i===0?'open':'')+'><summary>'+e(j.title)+' · '+e(stages[j.stage]||j.stage)+'</summary><p>'+e(j.plan.method)+'</p><code>'+e(j.plan.source_sha)+'</code>'+
+  j.plan.lessons.map(v=>'<p>'+e(v.text)+'</p>').join('')+
+  (r?'<p><b>'+e(r.metric)+' '+r.effect.toPrecision(4)+'</b>　95% CI '+r.ci.map(x=>x.toPrecision(4)).join(' – ')+'</p>'+r.warnings.concat(r.referee.questions.map(q=>q.text)).map(t=>'<p>'+e(t)+'</p>').join('')+'<details><summary>中间计算与诊断</summary><code>'+e(JSON.stringify(r))+'</code></details>':'')+
+  (can?'<button data-daily="'+i+'" data-act="yes">'+(first?'审核并计算':'复算并签发')+'</button> <button data-daily="'+i+'" data-act="no">退回</button>':'')+
+  (j.stage==='SIGNED'?'<button data-daily="'+i+'" data-act="download">复算并下载综合报告 ↓</button>':'')+'</details>'
+ }).join('')||'<small>暂无纵向研究</small>';
+ show('lessonBox',role==='reviewer');$('lessonList').innerHTML='';
+ if(role==='reviewer'){
+  const m=await api('agent/lessons');
+  $('lessonIntro').textContent=m.enabled?'仅保存方法代码，供同一部署下的后续方案参考。':'未启用。由部署者设置 VPASS_LESSONS_DIR。';
+  if(m.enabled)$('lessonList').innerHTML=Object.entries(m.items).map(([k,v])=>'<p>'+e(v[1])+'</p><button data-lesson="'+e(k)+'" data-clear="'+m.saved.includes(k)+'">'+(m.saved.includes(k)?'移除':'记住此项')+'</button>').join('')
+ }
+}
+$('dailyMethod').onchange=dailySelect;
+for(const k of ['dailyV','dailyO','dailyFile'])$(k).onchange=()=>{$('dailyCheck').checked=false};
+$('dailySend').onclick=()=>task(async()=>{
+ if(!$('dailyCheck').checked)throw Error('请先核对分析条件。');
+ const data=mode==='demo'?new Blob([]):$('dailyFile').files[0];
+ if(mode!=='demo'&&!data?.size)throw Error('请提供日表。');
+ const params=new URLSearchParams({design:$('dailyMethod').value,vaccine:$('dailyV').value,outcome:$('dailyO').value});
+ await api('longitudinal/propose?'+params,data);await dailyRefresh();return '已冻结日表及方案，等待审核。'
+});
+$('dailyList').onclick=evt=>{
+ const btn=evt.target.closest('[data-daily]');if(!btn)return;
+ task(async()=>{
+  const j=dailyState.jobs[+btn.dataset.daily];
+  if(btn.dataset.act==='download'){saveReport(await api('reports/daily/'+j.id+'/combined'),j.id);return '复算一致，报告已下载。'}
+  await api('longitudinal/gate',{jid:j.id,stage:j.stage,binding:j.result_hash||j.plan_hash,approve:btn.dataset.act==='yes'});await dailyRefresh()
+ })
+};
+$('lessonList').onclick=evt=>{
+ const b=evt.target.closest('[data-lesson]');if(b)task(async()=>{await api('agent/lessons',{code:b.dataset.lesson,remove:b.dataset.clear==='true'});await dailyRefresh()})
+};
 async function boot(did,id){
  const b=await api('bootstrap');role=b.role;show('unlock',false);show('work');show('data');show('dir',mode==='research');show('upload',mode==='research'&&role==='analyst');
  $('ds').innerHTML=b.datasets.map(x=>opt(x.id,x.label)).join('');if(b.datasets.some(x=>x.id===did))$('ds').value=did;
@@ -344,7 +406,7 @@ async function boot(did,id){
   $('who').innerHTML='<span>模拟身份</span><select id="role">'+Object.keys(roles).map(r=>opt(r,roles[r])).join('')+'</select>';$('role').value=role;
   $('role').onchange=()=>task(async()=>{token=$('role').value;await boot($('ds').value,active?.id)})
  }else{$('who').innerHTML='<span class="tag">'+roles[role]+'</span><button id="logout">退出</button>';$('logout').onclick=()=>location.reload()}
- await loadData(id);await initView()
+ await loadData(id);await initView();if(!DEMO)await dailyRefresh()
 }
 async function downloadStudy(id){
  const body=DEMO?DEMO.find(j=>j.id===id).files.combined:await api('reports/'+id);
@@ -521,7 +583,7 @@ $('map').onclick=evt=>{
 };
 $('matrixPlan').onclick=()=>task(async()=>{
  const v=$('by-exposure').value,o=$('by-outcome').value;
- const row=overview.find(r=>r.kind==='vaccine'&&(!v||r.exposure===v)&&(!o||r.outcome===o));
+ const row=overview.find(r=>r.kind==='vaccine'&&!r.daily&&(!v||r.exposure===v)&&(!o||r.outcome===o));
  if(DEMO&&row&&row.dataset!==FIXTURE.dataset.id)throw Error('所选组合来自另一数据源。离线批次只含区域基准库，其他数据源请在本机服务中编排。');
  if(!DEMO&&row&&$('ds').value!==row.dataset){$('ds').value=row.dataset;await loadData()}
  await switchView('batch');
@@ -830,6 +892,7 @@ function detail(r){
  $('detail').scrollTop=0;
  $('backPlot').onclick=()=>{$('figure').scrollIntoView({block:'start'});$('figure').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
  $('downloadBoard').onclick=()=>task(async()=>{
+  if(r.daily)return saveReport(await api('reports/daily/'+r.id+'/combined'),r.id);
   if(vac)return downloadStudy(r.id);
   if(DEMO)return saveReport(r.file,r.id);
   const res=await fetch('/api/lab/report',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({jid:r.id}),cache:'no-store'});
@@ -841,6 +904,11 @@ function detail(r){
   $('others').onclick=()=>compare({exposure:r.exposure});
   if($('versions'))$('versions').onclick=()=>compare({exposure:r.exposure,outcome:r.outcome});
   $('drill').onclick=()=>task(async()=>{
+   if(r.daily){
+    await dailyRefresh(r.id);selectTab('work');$('dailyBox').open=true;
+    const item=$('daily-'+r.id);if(!item)throw Error('未找到纵向研究');
+    item.open=true;item.scrollIntoView({block:'center'});return
+   }
    if(DEMO)list(r.id);
    else if($('ds').value===r.dataset)await historyList(r.id);
    else await boot(r.dataset,r.id);
@@ -876,6 +944,11 @@ function applyDraft(d){
 function planStudy(follow){
  return task(async()=>{
   reset();
+  const special=await api('longitudinal/route',{query:$('query').value});
+  if(special.design){
+   $('dailyMethod').value=special.design;dailySelect();$('dailyBox').open=true;$('dailyBox').scrollIntoView({block:'center'});
+   return '此问题需要纵向日表。请另行确认疫苗、结局与全部条件，不继承上方草案。'
+  }
   const d=await api('agent/plan',{dataset_id:cat.dataset.id,source_sha:cat.source_sha,query:$('query').value,...(follow?pointer:{})});
   return applyDraft(d)
  })
